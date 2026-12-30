@@ -3,6 +3,8 @@
 **An interpolation proof of the Carnicer–Mainar–Peña conjecture**  
 Shahar Gigi · v1.0.0 · Revised 30 December 2026 · Open for independent review
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25793183.svg)](https://doi.org/10.5281/zenodo.25793183)
+
 ![The CMP critical length equals the first positive zero of the spherical Bessel function of order m. The graph shows the first zeros for orders 0 through 3.](figures/CMP-GitHub-Preview.png)
 
 [Theorem index](THEOREMS.md) · [Standalone challenge](Challenge.lean) · [Solution](Solution.lean) · [Lean4Lean replay](INDEPENDENT.md) · [Semantic audit](verification/semantic/README.md)
@@ -91,3 +93,10 @@ The paper, LaTeX, original figures and explanatory documentation are licensed un
 ## Verification record
 
 See the [original build report](VERIFICATION.md), [independent replay report](INDEPENDENT.md) and [semantic audit](verification/semantic/README.md) for the scope of each check.
+
+## Citation
+
+Gigi, S. (2026). *The critical length of polynomial multiples of sine and cosine: Lean verification materials* (v1.0.0). Zenodo.
+
+- [Archived release v1.0.0](https://doi.org/10.5281/zenodo.25793184)
+- [All versions](https://doi.org/10.5281/zenodo.25793183)
