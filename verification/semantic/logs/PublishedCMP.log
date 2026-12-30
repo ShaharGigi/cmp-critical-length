@@ -1,0 +1,8 @@
+replaying PublishedCMP
+adding defnDecl PublishedCMP.short
+adding defnDecl PublishedCMP.statement
+adding thmDecl PublishedCMP.geometry
+adding thmDecl PublishedCMP.extract
+adding thmDecl PublishedCMP.closed
+adding thmDecl PublishedCMP.boundary
+adding thmDecl PublishedCMP.uniqueThreshold

@@ -1,0 +1,6 @@
+RootData
+TightData
+'TightGrid.both' depends on axioms: [propext, Quot.sound]
+Shooting
+'FiniteShoot.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteShoot.room' depends on axioms: [propext, Classical.choice, Quot.sound]

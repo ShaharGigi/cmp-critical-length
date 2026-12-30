@@ -1,0 +1,2652 @@
+replaying Challenge
+adding thmDecl CMPChallenge.term._proof_1
+adding defnDecl CMPChallenge.term
+adding defnDecl CMPChallenge.space
+adding defnDecl CMPChallenge.zeroBound
+adding defnDecl CMPChallenge.length
+adding defnDecl CMPChallenge.firstRoot
+adding defnDecl CMPChallenge.interpolation
+adding defnDecl CMPChallenge.intervals
+adding defnDecl CMPChallenge.oddEndpoints
+adding defnDecl CMPChallenge.target
+PASS
+replaying Imports
+PASS
+replaying Transfer
+adding thmDecl Audit75.centered
+adding thmDecl Audit75.propagate
+adding thmDecl Audit75.phase_budget
+adding thmDecl Audit75.diagonal_balance
+adding thmDecl Audit75.centered_defect
+adding thmDecl Audit75.diagonal_balance._proof_1
+adding thmDecl Audit75.offdiag
+adding thmDecl Audit75.singleton_weight
+PASS
+replaying Estimates
+adding thmDecl Constants75.slope
+adding thmDecl Constants75.exp42
+adding thmDecl Constants75.leakage
+adding thmDecl Constants75.large_moment
+adding thmDecl Constants75.interior_decay
+adding thmDecl Constants75.exp82
+adding thmDecl Constants75.flip_label
+adding thmDecl Constants75.small_moment
+adding thmDecl Constants75.endpoint
+adding thmDecl Constants75.shifted_slit
+PASS
+replaying Slit
+adding thmDecl Constants75.q._proof_1
+adding thmDecl Constants75.q._proof_2
+adding defnDecl Constants75.q
+adding thmDecl Constants75.q.eq_1
+adding thmDecl Constants75.rho._proof_4
+adding thmDecl Constants75.rho._proof_5
+adding thmDecl Constants75.r._proof_3
+adding defnDecl Constants75.r
+adding defnDecl Constants75.rho
+adding defnDecl Constants75.phi
+adding thmDecl Constants75.qpos
+adding thmDecl Constants75.algebra
+adding thmDecl Constants75.derivative_bound
+adding thmDecl Constants75.exponent_bound
+PASS
+replaying Leakage
+adding thmDecl Constants75.half_mass
+adding thmDecl Constants75.slit_mass
+adding thmDecl Constants75.many_zeros
+PASS
+replaying Combined
+adding inductDecl [Audit75.Pole]
+adding defnDecl Audit75.Pole.recOn
+adding defnDecl Audit75.Pole.T
+adding defnDecl Audit75.Pole.N
+adding thmDecl Audit75.Pole.poincare
+adding defnDecl Audit75.Pole.g
+adding thmDecl Audit75.Pole.cont
+adding defnDecl Audit75.Pole._sizeOf_1
+adding defnDecl Audit75.Pole._sizeOf_inst
+adding thmDecl Audit75.Pole.mk.sizeOf_spec
+adding defnDecl Audit75.Pole.casesOn
+adding defnDecl Audit75.Pole.noConfusionType
+adding defnDecl Audit75.Pole.noConfusion
+adding thmDecl Audit75.Pole.mk.inj
+adding defnDecl Audit75.Pole.M
+adding thmDecl Audit75.Pole.mass
+adding thmDecl Audit75.Pole.triangle
+adding thmDecl Audit75.Pole.offsites
+adding thmDecl Audit75.Pole.outside
+adding defnDecl Audit75.Pole.B
+adding thmDecl Audit75.Pole.reproduction
+adding thmDecl Audit75.Pole.disk
+adding thmDecl Audit75.Pole.zinside
+adding thmDecl Audit75.Pole.moment
+adding thmDecl Audit75.Pole.defect
+adding thmDecl Audit75.Pole.npos
+adding thmDecl Audit75.pole_bound
+adding thmDecl Audit75.transfer_from_estimates
+adding defnDecl Audit75.Pole.mk._flat_ctor
+adding thmDecl Audit75.Pole.mk.injEq
+PASS
+replaying Width
+adding thmDecl Audit76.no_chord
+adding thmDecl Audit76.cube_contact
+adding thmDecl Audit76.projection_error
+adding thmDecl Audit76.slack
+adding thmDecl Audit76.uniform_bound
+adding thmDecl Audit76.contact_rigidity
+adding thmDecl Audit76.separating_witness
+PASS
+replaying Gap
+adding thmDecl Audit76.strict_gap
+adding thmDecl Audit76.survivor
+PASS
+replaying Quant
+adding thmDecl Next76.contact_cost
+adding thmDecl Next76.rank_null
+adding thmDecl Next76.two_bessel
+adding thmDecl Next76.witness_bound
+adding thmDecl Next76.sample_gap
+adding thmDecl Next76.optimal_normal
+PASS
+replaying Spacing
+adding thmDecl Next76.missing
+adding thmDecl Next76.spaced_gap
+PASS
+replaying Rigidity
+adding thmDecl Next76.information_kernel._proof_1
+adding thmDecl Next76.information_kernel._proof_2
+adding thmDecl Next76.information_kernel
+adding thmDecl Next76.boundary_three
+PASS
+replaying Expansion
+adding thmDecl Next76.Q._proof_3
+adding thmDecl Next76.B._proof_4
+adding thmDecl Next76.phi._proof_1
+adding defnDecl Next76.B
+adding defnDecl Next76.logM
+adding thmDecl Next76.Q._proof_2
+adding defnDecl Next76.Q
+adding defnDecl Next76.phi
+adding defnDecl Next76.C
+adding thmDecl Next76.Fourier_terms
+adding thmDecl Next76.combine
+adding thmDecl Next76.log_squeeze
+adding thmDecl Next76.relative_limit
+PASS
+replaying Critical
+adding thmDecl Next75.rayleigh
+adding thmDecl Next75.cross_zero
+adding thmDecl Next75.angular
+adding thmDecl Next75.moment_defect
+adding thmDecl Next75.transfer_pole
+PASS
+replaying Flip
+adding thmDecl Next75.simple_root
+adding defnDecl Next75.alt
+adding defnDecl Next75.energy
+adding thmDecl Next75.cofactor
+adding thmDecl Next75.flip_block
+PASS
+replaying Transition
+adding thmDecl Next75.exact_cutoff
+adding thmDecl Next75.negative_split
+adding thmDecl Next75.certificate_sum
+adding thmDecl Next75.tangent
+adding thmDecl Next75.cluster_eventual
+PASS
+replaying Edge
+adding thmDecl Next75.exp_majorant
+adding thmDecl Next75.tail_other
+adding thmDecl Next75.dilation
+adding thmDecl Next75.slit_change
+adding thmDecl Next75.exp07
+adding thmDecl Next75.edge_budget
+adding thmDecl Next75.edge_moment
+adding thmDecl Next75.cubic_edge
+adding thmDecl Next75.alternate_slit
+adding thmDecl Next75.jac_bound
+adding thmDecl Next75.near_center
+adding thmDecl Next75.tail_edge
+PASS
+replaying Cells
+adding defnDecl Next75.Grid.D
+adding defnDecl Next75.Grid.W
+adding thmDecl Next75.Grid.compact_bound._proof_1
+adding defnDecl Next75.Grid.total.match_1
+adding defnDecl Next75.Grid.S
+adding defnDecl Next75.Grid.cost
+adding defnDecl Next75.Grid.total
+adding defnDecl Next75.Grid.rows
+adding thmDecl Next75.Grid.compact_rows._proof_1
+Cells:thmDecl Next75.Grid.compact_rows._proof_1: lean4lean took 3414
+adding thmDecl Next75.Grid.compact_rows
+adding thmDecl Next75.Grid.compact_bound
+adding defnDecl Next75.Grid.rows._sunfold
+adding defnDecl Next75.Grid.total._sunfold
+PASS
+replaying Inertia
+adding thmDecl SplitTest.positive_complement
+adding thmDecl SplitTest.krylov._proof_1
+adding thmDecl SplitTest.cancel_powers
+adding thmDecl SplitTest.move_pow
+adding thmDecl SplitTest.krylov._proof_2
+adding thmDecl SplitTest.krylov
+adding thmDecl SplitTest.green_positive._proof_1
+adding thmDecl SplitTest.green_positive
+adding thmDecl SplitTest.energy_null
+PASS
+replaying Narrow
+adding thmDecl SplitTest.barrier._proof_1
+adding defnDecl SplitTest.barrier
+adding thmDecl SplitTest.half_bound
+adding thmDecl SplitTest.band_sufficient
+adding thmDecl SplitTest.backward
+adding thmDecl SplitTest.negative_second
+adding thmDecl SplitTest.barrier_step
+adding thmDecl SplitTest.pivot_square
+adding thmDecl SplitTest.riccati_second
+PASS
+replaying Ten
+adding thmDecl SplitTest.ten_steps._proof_8
+adding thmDecl SplitTest.ten_ratio
+adding thmDecl SplitTest.ten_steps._proof_10
+adding thmDecl SplitTest.ten_steps._proof_4
+adding thmDecl SplitTest.ten_steps._proof_9
+adding thmDecl SplitTest.ten_steps._proof_3
+adding thmDecl SplitTest.ten_steps._proof_2
+adding thmDecl SplitTest.ten_steps._proof_1
+adding thmDecl SplitTest.ten_steps._proof_5
+adding thmDecl SplitTest.ten_steps._proof_7
+adding thmDecl SplitTest.ten_steps._proof_6
+adding thmDecl SplitTest.ten_steps
+adding thmDecl SplitTest.ten_end
+PASS
+replaying OrderFive
+adding thmDecl SplitTest.poly._proof_12
+adding thmDecl SplitTest.poly._proof_6
+adding thmDecl SplitTest.v1._proof_1
+adding defnDecl SplitTest.v1
+adding thmDecl SplitTest.poly._proof_7
+adding thmDecl SplitTest.v3._proof_3
+adding defnDecl SplitTest.v2
+adding thmDecl SplitTest.scalar_shortcut_fails
+adding thmDecl SplitTest.v3._proof_2
+adding defnDecl SplitTest.v3
+adding thmDecl SplitTest.poly._proof_5
+adding thmDecl SplitTest.poly._proof_9
+adding thmDecl SplitTest.poly._proof_13
+adding thmDecl SplitTest.poly._proof_11
+adding thmDecl SplitTest.poly._proof_10
+adding thmDecl SplitTest.poly._proof_8
+adding defnDecl SplitTest.poly
+adding thmDecl SplitTest.v4._proof_4
+adding defnDecl SplitTest.v4
+adding thmDecl SplitTest.order_five_identity
+adding thmDecl SplitTest.order_five
+PASS
+replaying Cubic
+adding thmDecl CubicCheck.absorb
+adding thmDecl CubicCheck.pair_variance._proof_2
+adding thmDecl CubicCheck.pair_variance._proof_1
+adding thmDecl CubicCheck.pair_variance
+adding thmDecl CubicCheck.cubic_relative
+adding thmDecl CubicCheck.contact
+adding thmDecl CubicCheck.cancellation
+adding thmDecl CubicCheck.trace_remainder
+adding thmDecl CubicCheck.cubic_shift
+PASS
+replaying Caps
+adding defnDecl CMP.Caps.fac.match_1
+adding defnDecl CMP.Caps.fac
+adding defnDecl CMP.Caps.fac._sunfold
+adding defnDecl CMP.Caps.fsum.match_1
+adding defnDecl CMP.Caps.fsum
+adding thmDecl CMP.Caps.finite_range._proof_9
+adding defnDecl CMP.Caps.downProd
+adding defnDecl CMP.Caps.linearProd
+adding defnDecl CMP.Caps.valid
+adding defnDecl CMP.Caps.block
+adding thmDecl CMP.Caps.run250._proof_1
+Caps:thmDecl CMP.Caps.run250._proof_1: lean4lean took 2796
+adding thmDecl CMP.Caps.run250
+adding thmDecl _private.Caps.0.CMP.Caps.fac.match_1.eq_1
+adding defnDecl CMP.Caps.linearProd._sunfold
+adding thmDecl CMP.Caps.run150._proof_1
+Caps:thmDecl CMP.Caps.run150._proof_1: lean4lean took 1653
+adding thmDecl CMP.Caps.block.eq_1
+adding thmDecl CMP.Caps.run2._proof_1
+adding thmDecl CMP.Caps.run2
+adding thmDecl CMP.Caps.run400._proof_1
+Caps:thmDecl CMP.Caps.run400._proof_1: lean4lean took 3855
+adding thmDecl CMP.Caps.finite_range._proof_5
+adding thmDecl CMP.Caps.finite_range._proof_8
+adding thmDecl CMP.Caps.run400
+adding defnDecl CMP.Caps.downProd._sunfold
+adding thmDecl CMP.Caps.run350._proof_1
+Caps:thmDecl CMP.Caps.run350._proof_1: lean4lean took 3595
+adding thmDecl CMP.Caps.run350
+adding thmDecl CMP.Caps.finite_range._proof_1
+adding thmDecl CMP.Caps.start._proof_1
+adding thmDecl CMP.Caps.start
+adding defnDecl CMP.Caps.block._sunfold
+adding thmDecl CMP.Caps.finite_range._proof_6
+adding thmDecl CMP.Caps.run200._proof_1
+Caps:thmDecl CMP.Caps.run200._proof_1: lean4lean took 2330
+adding thmDecl _private.Caps.0.CMP.Caps.fac.match_1.eq_2
+adding defnDecl CMP.Caps.fsum._sunfold
+adding thmDecl CMP.Caps.run50._proof_1
+adding thmDecl CMP.Caps.run50
+adding thmDecl CMP.Caps.run450._proof_1
+Caps:thmDecl CMP.Caps.run450._proof_1: lean4lean took 4231
+adding thmDecl CMP.Caps.finite_range._proof_3
+adding thmDecl CMP.Caps.run150
+adding thmDecl CMP.Caps.finite_range._proof_7
+adding thmDecl CMP.Caps.finite_range._proof_4
+adding thmDecl CMP.Caps.finite_range._proof_10
+adding thmDecl CMP.Caps.covers._proof_2
+adding thmDecl CMP.Caps.covers._proof_1
+adding thmDecl CMP.Caps.covers
+adding thmDecl CMP.Caps.finite_range._proof_2
+adding thmDecl CMP.Caps.run450
+adding thmDecl CMP.Caps.run300._proof_1
+Caps:thmDecl CMP.Caps.run300._proof_1: lean4lean took 2833
+adding thmDecl CMP.Caps.run300
+adding thmDecl CMP.Caps.run200
+adding thmDecl CMP.Caps.run100._proof_1
+Caps:thmDecl CMP.Caps.run100._proof_1: lean4lean took 1299
+adding thmDecl CMP.Caps.run100
+adding thmDecl CMP.Caps.finite_range
+adding defnDecl _private.Caps.0.CMP.Caps.fac.match_1.splitter
+adding thmDecl CMP.Caps.rate._proof_1
+adding thmDecl CMP.Caps.rate
+adding thmDecl CMP.Caps.block.eq_2
+PASS
+replaying Envelopes
+adding thmDecl CMP.geometric_start
+adding thmDecl CMP.rate
+adding defnDecl CMP.F
+adding thmDecl CMP.F_step
+adding thmDecl CMP.F_le
+adding thmDecl CMP.F_exp
+adding thmDecl CMP.geometric
+PASS
+replaying Factors
+adding thmDecl CMP.exterior_small
+adding thmDecl CMP.trial_bound
+adding thmDecl CMP.oscillation_small
+adding thmDecl CMP.oscillation
+adding thmDecl CMP.oscillation_mid
+adding thmDecl CMP.exterior
+adding thmDecl CMP.positive_factor
+adding thmDecl CMP.negative_cross
+adding thmDecl CMP.positive_cross
+PASS
+replaying Interpolate
+adding thmDecl CMP.row_estimate
+adding thmDecl CMP.leakage
+adding thmDecl CMP.positive_tail
+PASS
+replaying Threshold
+adding thmDecl CMP.decay._proof_3
+adding thmDecl CMP.decay._proof_8
+adding thmDecl CMP.decay._proof_4
+adding thmDecl CMP.decay._proof_1
+adding thmDecl CMP.decay._proof_7
+adding thmDecl CMP.decay._proof_5
+adding thmDecl CMP.decay._proof_2
+adding thmDecl CMP.decay._proof_6
+adding defnDecl CMP.decay
+adding thmDecl CMP.decay_bound
+adding thmDecl CMP.strict_loss
+adding thmDecl CMP.from_budget
+PASS
+replaying Bridge
+adding thmDecl CMP.Caps.downProd.eq_1
+adding thmDecl Audit.af._proof_8
+adding defnDecl Audit.l
+adding thmDecl CMP.Caps.linearProd.eq_2
+adding defnDecl Audit.v
+adding defnDecl Audit.u
+adding defnDecl Audit.w
+adding defnDecl Audit.n
+adding thmDecl Audit.d._proof_3
+adding defnDecl Audit.d
+adding thmDecl Audit.R._proof_2
+adding defnDecl Audit.R
+adding defnDecl Audit.bf
+adding defnDecl Audit.B
+adding thmDecl Audit.sig._proof_5
+adding thmDecl Audit.sig._proof_4
+adding defnDecl Audit.sig
+adding thmDecl Audit.g._proof_1
+adding defnDecl Audit.g
+adding defnDecl Audit.af
+adding defnDecl Audit.A
+adding thmDecl Audit.rho._proof_6
+adding thmDecl Audit.rho._proof_7
+adding defnDecl Audit.rho
+adding defnDecl Audit.h
+adding defnDecl Audit.T
+adding thmDecl Audit.S₀._proof_9
+adding defnDecl Audit.S₀
+adding defnDecl Audit.S
+adding defnDecl Audit.E
+adding thmDecl Audit.E.eq_1
+adding thmDecl CMP.Caps.linearProd.eq_1
+adding thmDecl Audit.T.eq_1
+adding thmDecl CMP.F.eq_1
+adding thmDecl CMP.Caps.fac.eq_2
+adding thmDecl Audit.fac_eq
+adding thmDecl Audit.d.eq_1
+adding thmDecl CMP.Caps.fsum.eq_2
+adding thmDecl Audit.sum_eq._proof_10
+adding thmDecl Audit.sum_eq._proof_11
+adding thmDecl Audit.sum_eq
+adding thmDecl Audit.nd
+adding thmDecl Audit.F_eq
+adding thmDecl Audit.B.eq_1
+adding thmDecl _private.Bridge.0.CMP.Caps.fac.match_1.eq_1
+adding thmDecl Audit.A.eq_1
+adding thmDecl CMP.Caps.fsum.eq_1
+adding thmDecl Audit.lp
+adding thmDecl CMP.Caps.downProd.eq_2
+adding thmDecl Audit.dp
+adding thmDecl Audit.B_eq._proof_10
+adding thmDecl Audit.B_eq
+adding thmDecl _private.Bridge.0.CMP.Caps.fac.match_1.eq_2
+adding thmDecl Audit.T_eq
+adding thmDecl Audit.nd'
+adding defnDecl _private.Bridge.0.CMP.Caps.fac.match_1.splitter
+adding thmDecl _private.Bridge.0.CMP.Caps.fsum.match_1.eq_2
+adding thmDecl Audit.S_eq._proof_10
+adding thmDecl Audit.A_eq._proof_10
+adding thmDecl Audit.d_eq
+adding thmDecl Audit.A_eq
+adding thmDecl Audit.S_eq
+adding defnDecl _private.Bridge.0.CMP.Caps.fsum.match_1.splitter
+adding thmDecl Audit.transport
+adding thmDecl Audit.finite
+adding thmDecl CMP.Caps.fac.eq_1
+adding thmDecl _private.Bridge.0.CMP.Caps.fsum.match_1.eq_1
+PASS
+replaying Pairs
+adding thmDecl Audit.B_pair._proof_2
+adding thmDecl Audit.lmin._proof_1
+adding thmDecl Audit.n_eq._proof_2
+adding thmDecl Audit.r_eq._proof_2
+adding thmDecl Audit.r_eq._proof_1
+adding thmDecl Audit.r_eq
+adding thmDecl Audit.g_eq
+adding thmDecl Audit.d_formula
+adding thmDecl Audit.aff._proof_1
+adding thmDecl Audit.ncap._proof_1
+adding thmDecl Audit.pairprod._proof_2
+adding thmDecl Audit.pairprod._proof_1
+adding thmDecl Audit.pairprod
+adding thmDecl Audit.af.eq_1
+adding thmDecl Audit.sig.eq_1
+adding thmDecl Audit.aff
+adding thmDecl Audit.apos
+adding thmDecl Audit.B_pair._proof_4
+adding thmDecl Audit.A_pair._proof_2
+adding thmDecl Audit.F_pos
+adding thmDecl Audit.B_pair._proof_1
+adding thmDecl Audit.B_pair._proof_3
+adding thmDecl Audit.lmin
+adding thmDecl Audit.A_pair._proof_1
+adding thmDecl Audit.A_pair
+adding thmDecl Audit.n_eq._proof_1
+adding thmDecl Audit.n_eq
+adding thmDecl Audit.ncap
+adding thmDecl Audit.bpos
+adding thmDecl Audit.F_cap
+adding thmDecl Audit.B_pair
+PASS
+replaying AllLoss
+adding thmDecl Audit.all_loss._proof_1
+adding thmDecl Audit.A_cap._proof_1
+adding thmDecl Audit.A_cap
+adding thmDecl Audit.regroup._proof_1
+adding thmDecl Audit.regroup
+adding thmDecl Audit.S.eq_1
+adding thmDecl Audit.E_cap._proof_1
+adding thmDecl Audit.T_cap._proof_2
+adding thmDecl Audit.T_pos
+adding thmDecl Audit.rho.eq_1
+adding thmDecl Audit.T_cap._proof_1
+adding thmDecl Audit.T_cap
+adding thmDecl Audit.B_cap._proof_1
+adding thmDecl Audit.B_cap
+adding thmDecl Audit.E_cap
+adding thmDecl Audit.large._proof_1
+adding thmDecl Audit.large
+adding thmDecl Audit.all_loss
+adding thmDecl Audit.all_budget
+PASS
+replaying Cheb
+adding defnDecl Audit.C.match_1
+adding thmDecl Audit.C._proof_1
+adding defnDecl Audit.C
+adding thmDecl Audit.C.eq_3
+adding thmDecl Audit.hyp
+adding thmDecl Audit.χ._proof_2
+adding defnDecl Audit.χ
+adding thmDecl Audit.χ.eq_1
+adding defnDecl Audit.C._sunfold
+adding thmDecl Audit.growth
+adding thmDecl Audit.outside
+adding thmDecl Audit.trig
+adding thmDecl Audit.unit
+adding defnDecl Audit.pole
+adding thmDecl Audit.suppress
+adding defnDecl _private.Cheb.0.Audit.C.match_1.splitter
+adding thmDecl _private.Cheb.0.Audit.C.match_1.eq_1
+adding thmDecl _private.Cheb.0.Audit.C.match_1.eq_2
+adding thmDecl _private.Cheb.0.Audit.C.match_1.eq_3
+adding thmDecl Audit.C.eq_2
+adding thmDecl Audit.C.eq_1
+PASS
+replaying Products
+adding inductDecl [Audit.Nodes]
+adding defnDecl Audit.Nodes.X
+adding thmDecl Audit.rp
+adding defnDecl Audit.G
+adding defnDecl Audit.Nodes.casesOn
+adding defnDecl Audit.Nodes.noConfusionType
+adding defnDecl Audit.Nodes.noConfusion
+adding defnDecl Audit.Nodes._sizeOf_1
+adding thmDecl Audit.G.eq_1
+adding thmDecl Audit.Nodes.big
+adding defnDecl Audit.Nodes.y
+adding thmDecl Audit.Nodes.spacing
+adding thmDecl Audit.Nodes.first
+adding thmDecl Audit.yn._proof_1
+adding thmDecl Audit.yn
+adding thmDecl Audit.Gp._proof_1
+adding thmDecl Audit.Gp
+adding thmDecl Audit.relative
+adding thmDecl Audit.sigbounds
+adding defnDecl Audit.Nodes.t
+adding thmDecl Audit.Nodes.sep
+adding thmDecl Audit.Nodes.tp
+adding thmDecl Audit.Nodes.yp
+adding defnDecl Audit.Nodes.mk._flat_ctor
+adding thmDecl Audit.plen
+adding thmDecl Audit.Nodes.mk.inj
+adding thmDecl Audit.Nodes.top
+adding thmDecl Audit.Nodes.x0
+adding thmDecl Audit.negOne
+adding thmDecl Audit.Nodes.mk.injEq
+adding thmDecl Audit.gp
+adding defnDecl Audit.Nodes._sizeOf_inst
+adding thmDecl Audit.Nodes.mk.sizeOf_spec
+adding defnDecl Audit.z
+adding thmDecl Audit.posOne
+adding defnDecl Audit.Nodes.recOn
+PASS
+replaying Cardinal
+adding thmDecl Audit.minus_bound._proof_2
+adding defnDecl Audit.term
+adding defnDecl Audit.omitAt
+adding defnDecl Audit.minus
+adding thmDecl Audit.minus.eq_1
+adding thmDecl Audit.bprod._proof_2
+adding thmDecl Audit.bprod._proof_1
+adding thmDecl Audit.bprod
+adding defnDecl Audit.diff
+adding thmDecl Audit.diff.eq_1
+adding thmDecl Audit.distances._proof_2
+adding thmDecl Audit.distances._proof_3
+adding thmDecl Audit.factprod
+adding thmDecl Audit.omitAt.eq_1
+adding thmDecl Audit.distances._proof_4
+adding thmDecl Audit.distances._proof_1
+adding thmDecl Audit.distances
+adding thmDecl Audit.minus_bound._proof_1
+adding thmDecl Audit.minus_bound
+adding defnDecl Audit.plus
+adding thmDecl Audit.survives._proof_1
+adding defnDecl Audit.survives
+adding defnDecl Audit.M
+adding thmDecl Audit.Q_bound._proof_2
+adding defnDecl Audit.degree
+adding defnDecl Audit.Q
+adding thmDecl Audit.plus.eq_1
+adding thmDecl Audit.Q.eq_1
+adding thmDecl Audit.Q_bound
+adding thmDecl Audit.A_pos
+adding thmDecl Audit.B_pos
+adding thmDecl Audit.envelope
+PASS
+replaying Mass
+adding thmDecl Audit.S_dominates._proof_5
+adding thmDecl Audit.S_dominates._proof_4
+adding thmDecl Audit.S₀.eq_1
+adding thmDecl Audit.S_dominates
+adding defnDecl Audit.a₂
+adding defnDecl Audit.a₃
+adding thmDecl Audit.root_mass
+adding thmDecl Audit.potential._proof_3
+adding thmDecl Audit.mirror._proof_2
+adding thmDecl Audit.mirror._proof_1
+adding defnDecl Audit.mirror
+adding defnDecl Audit.potential
+adding thmDecl Audit.telescope
+adding thmDecl Audit.series
+adding thmDecl Audit.mass._proof_4
+adding thmDecl Audit.mass
+PASS
+replaying Assembly
+adding thmDecl Audit.different._proof_4
+adding thmDecl Audit.different._proof_1
+adding thmDecl Audit.cardinal._proof_1
+adding thmDecl Audit.pole.eq_1
+adding thmDecl Audit.same._proof_1
+adding thmDecl Audit.same._proof_2
+adding thmDecl Audit.same
+adding thmDecl Audit.different._proof_2
+adding thmDecl Audit.different._proof_3
+adding thmDecl Audit.different
+adding thmDecl Audit.cardinal._proof_2
+adding thmDecl Audit.cardinal
+adding thmDecl Audit.assembled._proof_1
+adding thmDecl Audit.assembled
+adding thmDecl Audit.fits._proof_1
+adding thmDecl Audit.fits
+adding thmDecl Audit.cancelled
+PASS
+replaying RootData
+adding thmDecl Audit.scaled._proof_1
+adding thmDecl Audit.scaled._proof_4
+adding thmDecl Audit.scaled._proof_3
+adding thmDecl Audit.scaled._proof_5
+adding thmDecl Audit.scaled._proof_2
+adding thmDecl Audit.scaled._proof_6
+adding thmDecl Audit.scaled._proof_8
+adding thmDecl Audit.scaled._proof_7
+adding defnDecl Audit.scaled
+adding thmDecl Audit.mirror.eq_1
+adding thmDecl Audit.mirror_bound
+adding thmDecl Audit.root_bounds
+PASS
+replaying Balls
+adding thmDecl Audit.Balls.plus
+adding thmDecl Audit.Balls.times
+adding thmDecl Audit.Balls.rounded
+adding thmDecl Audit.Balls.floor_both
+adding thmDecl Audit.Balls.mul_scaled
+adding thmDecl Audit.Balls.reciprocal
+adding thmDecl Audit.Balls.tight_rounding
+adding thmDecl Audit.Balls.scale
+adding thmDecl Audit.Balls.sign
+PASS
+replaying Spherical
+adding thmDecl CMP6.odd._proof_1
+adding thmDecl CMP6.odd._proof_2
+adding defnDecl CMP6.odd.match_1
+adding defnDecl CMP6.odd
+adding thmDecl CMP6.odd.eq_2
+adding thmDecl CMP6.odd_fact
+adding defnDecl CMP6.major
+adding thmDecl CMP6.major_sum
+adding defnDecl CMP6.coeff
+adding defnDecl CMP6.sph
+adding thmDecl CMP6.odd_pos
+adding thmDecl CMP6.odd_mono
+adding thmDecl CMP6.coeff_bound
+adding thmDecl CMP6.sph_bound._proof_3
+adding thmDecl CMP6.coeff_sum._proof_3
+adding thmDecl CMP6.coeff_sum
+adding thmDecl CMP6.sph.eq_1
+adding thmDecl CMP6.sph_bound
+adding thmDecl CMP6.adjacent._proof_3
+adding thmDecl CMP6.odd_next
+adding thmDecl _private.Spherical.0.CMP6.odd.match_1.eq_2
+adding defnDecl _private.Spherical.0.CMP6.odd.match_1.splitter
+adding defnDecl CMP6.odd._sunfold
+adding thmDecl CMP6.odd.eq_1
+adding thmDecl CMP6.adjacent._proof_4
+adding thmDecl CMP6.coeff.eq_1
+adding thmDecl CMP6.step._proof_3
+adding thmDecl CMP6.step._proof_4
+adding thmDecl CMP6.step._proof_5
+adding thmDecl CMP6.step
+adding thmDecl CMP6.rec_sph
+adding thmDecl _private.Spherical.0.CMP6.odd.match_1.eq_1
+adding thmDecl CMP6.adjacent
+adding thmDecl CMP6.sph_zero
+PASS
+replaying Lommel
+adding thmDecl CMP6.wave_norm._proof_6
+adding defnDecl CMP6.flux
+adding thmDecl CMP6.flux_zero
+adding thmDecl CMP6.D._proof_1
+adding thmDecl CMP6.D._proof_2
+adding defnDecl CMP6.D
+adding defnDecl CMP6.W
+adding thmDecl CMP6.D.eq_1
+adding thmDecl CMP6.dp
+adding thmDecl CMP6.ws
+adding thmDecl CMP6.flux.eq_1
+adding thmDecl CMP6.lommel
+adding thmDecl CMP6.norm_series._proof_3
+adding defnDecl CMP6.component
+adding thmDecl CMP6.norm_series
+adding thmDecl CMP6.wave._proof_5
+adding thmDecl CMP6.wave._proof_4
+adding thmDecl CMP6.wp
+adding thmDecl CMP6.wave._proof_3
+adding defnDecl CMP6.wave
+adding thmDecl CMP6.wave.eq_1
+adding thmDecl CMP6.wave_entry
+adding thmDecl CMP6.wave_norm
+adding thmDecl CMP6.zero_norm
+adding thmDecl CMP6.component.eq_1
+PASS
+replaying CompactMode
+adding thmDecl CMP6.mode
+PASS
+replaying Jacobi
+adding thmDecl CMP6.Jacobi.trivial_kernel._proof_3
+adding inductDecl [CMP6.Jacobi]
+adding defnDecl CMP6.Jacobi._sizeOf_1
+adding thmDecl CMP6.coord_ext
+adding defnDecl CMP6.Jacobi.e
+adding defnDecl CMP6.Jacobi.J
+adding thmDecl CMP6.Jacobi.row
+adding thmDecl CMP6.Jacobi.first
+adding thmDecl CMP6.Jacobi.cyclic
+adding defnDecl CMP6.Jacobi.casesOn
+adding defnDecl CMP6.Jacobi.noConfusionType
+adding defnDecl CMP6.Jacobi.mk._flat_ctor
+adding defnDecl CMP6.Jacobi.noConfusion
+adding thmDecl CMP6.Jacobi.mk.inj
+adding defnDecl CMP6.Jacobi.recOn
+adding thmDecl CMP6.Jacobi.L._proof_1
+adding defnDecl CMP6.Jacobi.L
+adding thmDecl CMP6.Jacobi.sym
+adding thmDecl CMP6.Jacobi.symmetric
+adding thmDecl CMP6.Jacobi.trivial_kernel._proof_2
+adding thmDecl CMP6.Jacobi.trivial_kernel
+adding thmDecl CMP6.Jacobi.mk.injEq
+adding defnDecl CMP6.Jacobi._sizeOf_inst
+adding thmDecl CMP6.Jacobi.apply_L
+adding thmDecl CMP6.Jacobi.forced._proof_2
+adding thmDecl CMP6.Jacobi.forced._proof_3
+adding thmDecl CMP6.Jacobi.forced
+adding thmDecl CMP6.Jacobi.pole_of_mode
+adding thmDecl CMP6.Jacobi.inverse_entry
+adding thmDecl CMP6.Jacobi.mk.sizeOf_spec
+PASS
+replaying Resolution
+adding defnDecl CMP6.Roots
+adding defnDecl CMP6.Jacobi.V
+adding thmDecl CMP6.Jacobi.mass_sum._proof_1
+adding thmDecl CMP6.Jacobi.V.eq_1
+adding thmDecl CMP6.Jacobi.eigen
+adding thmDecl CMP6.Jacobi.V_entry
+adding thmDecl CMP6.Jacobi.same_mode
+adding thmDecl CMP6.Jacobi.complete
+adding thmDecl CMP6.Jacobi.V_norm
+adding thmDecl CMP6.Jacobi.orth
+adding thmDecl CMP6.Jacobi.parseval
+adding thmDecl CMP6.Jacobi.mass_sum
+PASS
+replaying Green
+adding defnDecl CMP6.lam
+adding defnDecl CMP6.s
+adding thmDecl CMP6.Jacobi.resolvent_bound
+adding thmDecl CMP6.lam.eq_1
+adding thmDecl CMP6.s.eq_1
+adding thmDecl CMP6.pole_eq
+adding defnDecl CMP6.Jacobi.eval
+adding defnDecl CMP6.Regular
+adding thmDecl CMP6.reg
+adding thmDecl CMP6.Jacobi.diagonal
+adding thmDecl CMP6.Jacobi.inverse_power
+adding defnDecl CMP6.Jacobi.combo
+adding thmDecl CMP6.Jacobi.combo.eq_1
+adding thmDecl CMP6.Jacobi.eval.eq_1
+adding thmDecl CMP6.Jacobi.projection
+adding thmDecl CMP6.Jacobi.signed
+adding thmDecl CMP6.Jacobi.invertible._proof_1
+adding thmDecl CMP6.Jacobi.invertible
+adding thmDecl CMP6.Jacobi.spectral_power._proof_1
+adding thmDecl CMP6.Jacobi.diagonal_pow
+adding thmDecl CMP6.Jacobi.spectral_power
+adding thmDecl CMP6.Jacobi.transfer
+PASS
+replaying Sections
+adding defnDecl CMP6.link
+adding thmDecl CMP6.lp0
+adding thmDecl CMP6.link.eq_1
+adding thmDecl CMP6.link_sq
+adding thmDecl CMP6.link_tail
+adding thmDecl CMP6.rank._proof_3
+adding thmDecl CMP6.rank._proof_1
+adding thmDecl CMP6.rank._proof_5
+adding thmDecl CMP6.rank._proof_4
+adding thmDecl CMP6.rank._proof_2
+adding thmDecl CMP6.rank._proof_6
+adding defnDecl CMP6.rank
+adding thmDecl CMP6.rank_compact
+adding thmDecl CMP6.part._proof_8
+adding thmDecl CMP6.part._proof_7
+adding thmDecl CMP6.part._proof_9
+adding defnDecl CMP6.part
+adding thmDecl CMP6.part.eq_1
+adding thmDecl CMP6.part_compact
+adding defnDecl CMP6.sect
+adding thmDecl CMP6.sect_first._proof_11
+adding thmDecl CMP6.sect_first._proof_10
+adding thmDecl CMP6.sect_first
+adding thmDecl CMP6.rank_apply
+adding thmDecl CMP6.sect_row._proof_11
+adding thmDecl CMP6.sect_row._proof_10
+adding thmDecl CMP6.sect_row._proof_12
+adding thmDecl CMP6.sect_row
+adding thmDecl CMP6.sect_sym._proof_10
+adding thmDecl CMP6.sect_sym
+adding thmDecl CMP6.part_tail
+adding thmDecl CMP6.part_cauchy
+adding thmDecl CMP6.construct
+adding thmDecl CMP6.sect.eq_1
+PASS
+replaying Legendre
+adding thmDecl CMP6.Fourier.P._proof_2
+adding defnDecl CMP6.Fourier.P.match_1
+adding thmDecl CMP6.Fourier.P._proof_1
+adding defnDecl CMP6.Fourier.P
+adding thmDecl CMP6.Fourier.P.eq_3
+adding defnDecl CMP6.Fourier.primitive
+adding thmDecl CMP6.Fourier.prim_deriv
+adding thmDecl CMP6.Fourier.prim_cont
+adding defnDecl CMP6.Fourier.dP.match_1
+adding defnDecl CMP6.Fourier.dP
+adding defnDecl CMP6.Fourier.P._sunfold
+adding thmDecl _private.Legendre.0.CMP6.Fourier.dP.match_1.eq_1
+adding thmDecl _private.Legendre.0.CMP6.Fourier.dP.match_1.eq_2
+adding thmDecl CMP6.Fourier.nc._proof_3
+adding thmDecl CMP6.Fourier.nc
+adding thmDecl CMP6.Fourier.edge
+adding thmDecl CMP6.Fourier.deriv_cast
+adding thmDecl CMP6.Fourier.dP.eq_2
+adding thmDecl CMP6.Fourier.dstep
+adding thmDecl CMP6.Fourier.deriv_gap
+adding thmDecl CMP6.Fourier.hasP
+adding thmDecl CMP6.Fourier.contP
+adding defnDecl CMP6.Fourier.moment
+adding thmDecl CMP6.Fourier.primitive_moment
+adding defnDecl _private.Legendre.0.CMP6.Fourier.dP.match_1.splitter
+adding thmDecl _private.Legendre.0.CMP6.Fourier.P.match_1.eq_2
+adding thmDecl CMP6.Fourier.P.eq_2
+adding thmDecl _private.Legendre.0.CMP6.Fourier.P.match_1.eq_1
+adding defnDecl CMP6.Fourier.dP._sunfold
+adding thmDecl CMP6.Fourier.dP.eq_1
+adding defnDecl _private.Legendre.0.CMP6.Fourier.P.match_1.splitter
+adding thmDecl _private.Legendre.0.CMP6.Fourier.P.match_1.eq_3
+adding thmDecl CMP6.Fourier.P.eq_1
+PASS
+replaying FourierStep
+adding thmDecl CMP6.Fourier.truncate._proof_5
+adding defnDecl CMP6.Fourier.kernel
+adding thmDecl CMP6.Fourier.kernel.eq_1
+adding defnDecl CMP6.Fourier.advance
+adding thmDecl CMP6.Fourier.expansion
+adding thmDecl CMP6.Fourier.base_case
+adding thmDecl CMP6.Fourier.kernel_deriv
+adding thmDecl CMP6.Fourier.moment.eq_1
+adding thmDecl CMP6.Fourier.truncate._proof_2
+adding thmDecl CMP6.Fourier.truncate._proof_1
+adding defnDecl CMP6.Fourier.phase
+adding thmDecl CMP6.Fourier.neighbors
+adding thmDecl CMP6.Fourier.advance_cont
+adding thmDecl CMP6.Fourier.primitive.eq_1
+adding defnDecl CMP6.Fourier.transform
+adding thmDecl CMP6.Fourier.kernel_cont
+adding thmDecl CMP6.Fourier.primitive_transform
+adding thmDecl CMP6.Fourier.multiplier
+adding thmDecl CMP6.Fourier.truncate._proof_6
+adding thmDecl CMP6.Fourier.truncate._proof_3
+adding thmDecl CMP6.Fourier.truncate._proof_4
+adding thmDecl CMP6.Fourier.truncate
+adding thmDecl CMP6.Fourier.advance.eq_1
+adding thmDecl CMP6.Fourier.transform.eq_1
+PASS
+replaying Compression
+adding thmDecl CMP6.Fourier.paired._proof_1
+adding defnDecl CMP6.Fourier.val
+adding defnDecl CMP6.Fourier.paired
+adding thmDecl CMP6.Fourier.paired.eq_1
+adding thmDecl CMP6.Fourier.coordinates._proof_1
+adding defnDecl CMP6.Fourier.entry
+adding thmDecl CMP6.Fourier.entry.eq_1
+adding thmDecl CMP6.Fourier.update
+adding thmDecl CMP6.Fourier.one_step
+adding thmDecl CMP6.Fourier.phase.eq_1
+adding thmDecl CMP6.Fourier.null_power._proof_3
+adding thmDecl CMP6.Fourier.vanishes._proof_1
+adding thmDecl CMP6.Fourier.null_power._proof_4
+adding defnDecl CMP6.Fourier.run.match_1
+adding defnDecl CMP6.Fourier.run
+adding thmDecl CMP6.Fourier.run.eq_2
+adding thmDecl CMP6.Fourier.annihilates._proof_1
+adding thmDecl CMP6.Fourier.null_power._proof_5
+adding thmDecl _private.Compression.0.CMP6.Fourier.run.match_1.eq_2
+adding thmDecl CMP6.Fourier.coordinates._proof_2
+adding thmDecl CMP6.Fourier.vanishes._proof_2
+adding thmDecl CMP6.Fourier.run_cont
+adding thmDecl CMP6.Fourier.vanishes
+adding thmDecl CMP6.Fourier.coordinates
+adding thmDecl _private.Compression.0.CMP6.Fourier.run.match_1.eq_1
+adding defnDecl CMP6.Fourier.run._sunfold
+adding thmDecl CMP6.Fourier.annihilates._proof_2
+adding thmDecl CMP6.Fourier.annihilates
+adding thmDecl CMP6.Fourier.null_power._proof_2
+adding thmDecl CMP6.Fourier.run.eq_1
+adding defnDecl _private.Compression.0.CMP6.Fourier.run.match_1.splitter
+adding thmDecl CMP6.Fourier.null_power._proof_6
+adding thmDecl CMP6.Fourier.null_power
+adding thmDecl CMP6.Fourier.val.eq_1
+PASS
+replaying PolySpan
+adding defnDecl CMP6.Poly.Fits
+adding thmDecl CMP6.Poly.constant
+adding thmDecl CMP6.Poly.Fits.times
+adding thmDecl CMP6.Poly.cheb._proof_1
+adding thmDecl CMP6.Poly.Fits.widen
+adding thmDecl CMP6.Poly.cheb._proof_2
+adding thmDecl CMP6.Poly.Fits.scale
+adding thmDecl CMP6.Poly.identity
+adding thmDecl CMP6.Poly.Fits.plus
+adding thmDecl CMP6.Poly.Fits.div
+adding thmDecl CMP6.Poly.Fits.minus
+adding thmDecl CMP6.Poly.cheb
+adding thmDecl CMP6.Poly.coefficients._proof_2
+adding thmDecl CMP6.Poly.coefficients._proof_1
+adding thmDecl CMP6.Poly.coefficients
+adding thmDecl CMP6.Poly.prod_linear
+adding thmDecl CMP6.Poly.column
+PASS
+replaying Concrete
+adding defnDecl CMP6.wt
+adding inductDecl [CMP6.Layout]
+adding defnDecl CMP6.Layout._sizeOf_1
+adding defnDecl CMP6.Layout._sizeOf_inst
+adding thmDecl CMP6.Layout.mk.sizeOf_spec
+adding defnDecl CMP6.Layout.enum
+adding defnDecl CMP6.Layout.unit
+adding thmDecl CMP6.Layout.lower
+adding defnDecl CMP6.Layout.negW
+adding thmDecl CMP6.Layout.negW.eq_1
+adding defnDecl CMP6.Layout.casesOn
+adding defnDecl CMP6.Layout.noConfusionType
+adding thmDecl CMP6.Layout.project._proof_4
+adding defnDecl CMP6.Layout.μ
+adding thmDecl CMP6.Layout.regular
+adding thmDecl CMP6.Layout.support
+adding thmDecl CMP6.Layout.positive
+adding thmDecl CMP6.Layout.nonnegative
+adding defnDecl CMP6.Layout.noConfusion
+adding thmDecl CMP6.Layout.mk.inj
+adding defnDecl CMP6.Layout.point
+adding defnDecl CMP6.Layout.forward
+adding thmDecl CMP6.Layout.splitMass
+adding thmDecl CMP6.wt.eq_1
+adding thmDecl CMP6.weight_eq
+adding thmDecl CMP6.Layout.project._proof_3
+adding thmDecl CMP6.Layout.summable
+adding thmDecl CMP6.Layout.project._proof_1
+adding thmDecl CMP6.Layout.project._proof_2
+adding defnDecl CMP6.Layout.project
+adding thmDecl CMP6.Layout.cancel
+adding thmDecl Audit.z.eq_1
+adding thmDecl CMP6.Layout.positive_rest
+adding thmDecl CMP6.Layout.bound
+adding thmDecl CMP6.Layout.neg
+adding thmDecl CMP6.Layout.mk.injEq
+adding thmDecl CMP6.Layout.nonneg
+adding thmDecl CMP6.Layout.signed_blocks
+adding thmDecl CMP6.Layout.low
+adding defnDecl CMP6.Layout.mk._flat_ctor
+adding defnDecl CMP6.Layout.recOn
+PASS
+replaying Finish
+adding defnDecl CMP6.mix
+adding thmDecl CMP6.mix_eval
+adding thmDecl CMP6.compression._proof_3
+adding thmDecl CMP6.lift._proof_1
+adding thmDecl CMP6.lift._proof_2
+adding defnDecl CMP6.lift
+adding thmDecl CMP6.compression
+adding thmDecl CMP6.exclude
+adding thmDecl CMP6.mix.eq_1
+PASS
+replaying RootMass
+adding thmDecl CMP6.parity
+adding thmDecl CMP6.reflect._proof_1
+adding defnDecl CMP6.reflect
+adding defnDecl CMP6.scale
+adding thmDecl CMP6.scale.eq_1
+adding thmDecl CMP6.root_rule
+adding thmDecl CMP6.forward_mass
+adding thmDecl CMP6.half_mass
+adding thmDecl CMP6.scale_pos
+adding thmDecl CMP6.reverse_mass
+adding thmDecl CMP6.reflect.eq_1
+PASS
+replaying Geometry
+adding inductDecl [CMP6.Geometry]
+adding thmDecl CMP6.Geometry.big
+adding thmDecl CMP6.Geometry.win._proof_1
+adding defnDecl CMP6.Geometry.dist
+adding thmDecl CMP6.Geometry.gap
+adding thmDecl CMP6.Geometry.spacing
+adding defnDecl CMP6.Geometry.delta
+adding thmDecl CMP6.Geometry.dp0
+adding thmDecl CMP6.Geometry.positive
+adding thmDecl CMP6.Geometry.lower
+adding thmDecl CMP6.Geometry.rel
+adding thmDecl CMP6.Geometry.spacing'
+adding defnDecl CMP6.Geometry.node
+adding thmDecl CMP6.Geometry.win
+adding thmDecl CMP6.Geometry.regular._proof_1
+adding thmDecl CMP6.Geometry.layout._proof_1
+adding defnDecl CMP6.Geometry._sizeOf_1
+adding defnDecl CMP6.Geometry._sizeOf_inst
+adding thmDecl CMP6.Geometry.mk.sizeOf_spec
+adding defnDecl CMP6.Geometry.enum
+adding defnDecl CMP6.Geometry.bw
+adding thmDecl CMP6.Geometry.high
+adding defnDecl CMP6.Geometry.fw
+adding thmDecl CMP6.Geometry.far._proof_1
+adding thmDecl CMP6.Geometry.after
+adding thmDecl CMP6.Geometry.far
+adding thmDecl CMP6.Geometry.low
+adding thmDecl CMP6.Geometry.before
+adding thmDecl CMP6.Geometry.len
+adding thmDecl CMP6.Geometry.back
+adding thmDecl CMP6.Geometry.regular
+adding defnDecl CMP6.Geometry.mk._flat_ctor
+adding defnDecl CMP6.Geometry.casesOn
+adding defnDecl CMP6.Geometry.noConfusionType
+adding thmDecl CMP6.Geometry.layout._proof_2
+adding thmDecl CMP6.Geometry.layout._proof_3
+adding defnDecl CMP6.Geometry.noConfusion
+adding thmDecl CMP6.Geometry.mk.inj
+adding thmDecl CMP6.Geometry.lower_weight._proof_1
+adding thmDecl CMP6.Geometry.dim
+adding thmDecl CMP6.Geometry.layout._proof_8
+adding defnDecl CMP6.Geometry.recOn
+adding thmDecl CMP6.Geometry.layout._proof_4
+adding thmDecl CMP6.Geometry.layout._proof_6
+adding thmDecl CMP6.Geometry.neg_eq._proof_1
+adding thmDecl CMP6.Geometry.neg_eq
+adding thmDecl CMP6.Geometry.z_eq
+adding thmDecl CMP6.Geometry.cancel_eq
+adding thmDecl CMP6.Geometry.upper
+adding thmDecl CMP6.Geometry.lower_weight
+adding thmDecl CMP6.Geometry.layout._proof_5
+adding thmDecl CMP6.Geometry.layout._proof_7
+adding thmDecl CMP6.Geometry.ordered
+adding thmDecl CMP6.Geometry.support._proof_1
+adding thmDecl CMP6.Geometry.support
+adding defnDecl CMP6.Geometry.layout
+adding thmDecl CMP6.Geometry.mk.injEq
+PASS
+replaying Jets
+adding thmDecl CMP6.Fourier.jet_moments._proof_4
+adding defnDecl CMP6.Fourier.mulU
+adding thmDecl CMP6.Fourier.mulU.eq_1
+adding thmDecl CMP6.Fourier.jet_moments._proof_1
+adding defnDecl CMP6.Fourier.freq
+adding thmDecl CMP6.Fourier.freq_cont
+adding thmDecl CMP6.Fourier.freq.eq_1
+adding thmDecl CMP6.Fourier.freq_step
+adding thmDecl CMP6.Fourier.transform_jet
+adding thmDecl CMP6.Fourier.zero_jet
+adding thmDecl CMP6.Fourier.jet_moments._proof_2
+adding thmDecl CMP6.Fourier.jet_moments._proof_3
+adding thmDecl CMP6.Fourier.jet_moments
+PASS
+replaying Endpoint
+adding thmDecl CMP6.Fourier.part_energy._proof_4
+adding thmDecl CMP6.Fourier.quadrature._proof_1
+adding defnDecl CMP6.Fourier.quadrature
+adding thmDecl CMP6.Fourier.part_energy._proof_5
+adding thmDecl CMP6.Fourier.part_energy._proof_2
+adding thmDecl CMP6.Fourier.part_energy._proof_6
+adding thmDecl CMP6.Fourier.paired_nn
+adding thmDecl CMP6.Fourier.quadrature.eq_1
+adding thmDecl CMP6.Fourier.split_phase
+adding thmDecl CMP6.Fourier.part_energy._proof_7
+adding thmDecl CMP6.Fourier.part_energy._proof_8
+adding thmDecl CMP6.Fourier.part_energy._proof_3
+adding thmDecl CMP6.Fourier.part_energy
+adding thmDecl CMP6.Fourier.jet_exclusion
+PASS
+replaying LegNorm
+adding thmDecl CMP6.Fourier.off_diag._proof_6
+adding thmDecl CMP6.Fourier.off_diag._proof_7
+adding thmDecl CMP6.Fourier.leg_step._proof_1
+adding thmDecl CMP6.Fourier.normP._proof_1
+adding thmDecl CMP6.Fourier.leg_step._proof_2
+adding thmDecl CMP6.Fourier.primitive.eq_1
+adding thmDecl CMP6.Fourier.primP
+adding thmDecl CMP6.Fourier.avgP._proof_1
+adding thmDecl CMP6.Fourier.avgP
+adding thmDecl CMP6.Fourier.leg_step
+adding thmDecl CMP6.Fourier.realP
+adding thmDecl CMP6.Fourier.off_diag._proof_3
+adding thmDecl CMP6.Fourier.off_diag._proof_1
+adding thmDecl CMP6.Fourier.off_diag._proof_4
+adding thmDecl CMP6.Fourier.off_diag._proof_5
+adding thmDecl CMP6.Fourier.off_diag._proof_2
+adding thmDecl CMP6.Fourier.off_diag
+adding thmDecl CMP6.Fourier.moment.eq_1
+adding thmDecl CMP6.Fourier.normP._proof_2
+adding thmDecl CMP6.Fourier.normP
+PASS
+replaying LegBasis
+adding thmDecl CMP6.Fourier.Space._proof_2
+adding thmDecl CMP6.Fourier.Space._proof_1
+adding defnDecl CMP6.Fourier.seg
+adding defnDecl CMP6.Fourier.Space
+adding thmDecl CMP6.Fourier.segFin
+adding thmDecl CMP6.Fourier.lift2._proof_4
+adding thmDecl CMP6.Fourier.lift2._proof_5
+adding thmDecl CMP6.Fourier.lift2._proof_3
+adding defnDecl CMP6.Fourier.lift2
+adding thmDecl CMP6.Fourier.lift2.eq_1
+adding thmDecl CMP6.Fourier.cut._proof_6
+adding defnDecl CMP6.Fourier.cut
+adding thmDecl CMP6.Fourier.ip
+adding defnDecl CMP6.Fourier.leg
+adding thmDecl CMP6.Fourier.leg.eq_1
+adding thmDecl CMP6.Fourier.ip_leg
+adding thmDecl CMP6.Fourier.unitP._proof_8
+adding defnDecl CMP6.Fourier.sc
+adding thmDecl CMP6.Fourier.unitP._proof_7
+adding defnDecl CMP6.Fourier.unitP
+adding thmDecl CMP6.Fourier.sc.eq_1
+adding thmDecl CMP6.Fourier.sc_sq
+adding thmDecl CMP6.Fourier.unitP.eq_1
+adding thmDecl CMP6.Fourier.ip_unit
+adding thmDecl CMP6.Fourier.unit_orth
+PASS
+replaying LegDensity
+adding thmDecl CMP6.Fourier.xp._proof_1
+adding thmDecl CMP6.Fourier.up._proof_2
+adding defnDecl CMP6.Fourier.up
+adding thmDecl CMP6.Fourier.xp_mem._proof_2
+adding defnDecl CMP6.Fourier.xp
+adding defnDecl CMP6.Fourier.spanP
+adding thmDecl CMP6.Fourier.xp_mem
+adding thmDecl CMP6.Fourier.poly_mem
+adding thmDecl CMP6.Fourier.cut.eq_1
+adding thmDecl CMP6.Fourier.xp.eq_1
+adding thmDecl CMP6.Fourier.full_span
+PASS
+replaying Physical
+adding thmDecl CMP6.Fourier.energy._proof_1
+adding defnDecl CMP6.Fourier.energy
+adding thmDecl CMP6.Fourier.legendre_parseval
+adding thmDecl CMP6.Fourier.physical_positive
+PASS
+replaying FourierConclusion
+adding thmDecl CMP6.Fourier.multiplied._proof_1
+adding thmDecl CMP6.Fourier.energy.eq_1
+adding thmDecl CMP6.Fourier.nonzero_energy
+adding thmDecl CMP6.Fourier.multiplied._proof_2
+adding thmDecl CMP6.Fourier.multiplied
+adding thmDecl CMP6.Fourier.fourier_positive
+PASS
+replaying Check6
+PASS
+replaying BesselODE
+adding defnDecl CMP7.U
+adding thmDecl CMP7.U.eq_1
+adding thmDecl CMP7.series_d._proof_1
+adding thmDecl CMP7.series_d
+adding thmDecl CMP7.F_d._proof_1
+adding defnDecl CMP7.F
+adding thmDecl CMP7.F.eq_1
+adding thmDecl CMP7.F_d
+adding defnDecl CMP7.V
+adding defnDecl CMP7.pot
+adding thmDecl CMP7.pot.eq_1
+adding thmDecl CMP7.V.eq_1
+adding thmDecl CMP7.V_eq
+adding thmDecl CMP7.V_next
+adding thmDecl CMP7.U_d
+adding thmDecl CMP7.V_d
+PASS
+replaying SturmComparison
+adding inductDecl [CMP7.Sol]
+adding thmDecl CMP7.u_sol
+adding thmDecl CMP7.Sol.first
+adding thmDecl CMP7.Sol.second
+adding thmDecl CMP7.Sol.neg
+adding defnDecl CMP7.Sol.casesOn
+adding defnDecl CMP7.Sol.noConfusionType
+adding thmDecl CMP7.comparison
+adding thmDecl CMP7.sine_sol
+adding thmDecl CMP7.orient
+adding defnDecl CMP7.Sol.mk._flat_ctor
+adding thmDecl CMP7.Sol.cont
+adding defnDecl CMP7.Sol.recOn
+adding defnDecl CMP7.Sol.noConfusion
+PASS
+replaying RootGaps
+adding thmDecl CMP7.far_zero
+adding thmDecl CMP7.gap
+PASS
+replaying RootOrder
+adding thmDecl CMP7.local_fin
+adding thmDecl CMP7.next_ex
+adding defnDecl CMP7.nextRoot
+adding defnDecl CMP7.root.match_1
+adding defnDecl CMP7.root
+adding defnDecl CMP7.xi
+adding thmDecl CMP7.first
+adding thmDecl CMP7.succRoot
+adding thmDecl CMP7.root_mono
+adding thmDecl CMP7.root_pos
+adding thmDecl CMP7.root_zero
+adding thmDecl CMP7.step_gap
+adding thmDecl CMP7.all_gap
+adding thmDecl CMP7.pi_gap
+adding thmDecl CMP7.above
+adding defnDecl CMP7.root._sunfold
+adding thmDecl CMP7.covers._proof_1
+adding thmDecl CMP7.covers
+PASS
+replaying FirstRoots
+adding defnDecl CMP7.y
+adding thmDecl CMP7.ylim
+adding defnDecl CMP7.wr
+adding thmDecl CMP7.wr.eq_1
+adding thmDecl CMP7.yrec._proof_1
+adding thmDecl CMP7.yrec
+adding thmDecl CMP7.wr_step
+adding thmDecl CMP7.yp._proof_1
+adding thmDecl CMP7.F_zero
+adding thmDecl CMP7.before
+adding thmDecl CMP7.order_step
+adding thmDecl CMP7.xi_mono
+adding thmDecl CMP7.yp
+adding thmDecl CMP7.y0
+adding thmDecl CMP7.ratio
+adding thmDecl CMP7.y.eq_1
+PASS
+replaying TrialVector
+adding defnDecl CMP7.trial
+adding thmDecl CMP7.rows
+adding thmDecl CMP7.trial_bound._proof_6
+adding thmDecl CMP7.cap._proof_3
+adding thmDecl CMP7.cap._proof_1
+adding thmDecl CMP7.cap._proof_4
+adding thmDecl CMP7.cap._proof_2
+adding defnDecl CMP7.cap
+adding thmDecl CMP7.trial_row
+adding thmDecl CMP7.trial_bound._proof_5
+adding thmDecl CMP7.trial_bound
+adding thmDecl CMP7.trial.eq_1
+PASS
+replaying RootBlocks
+adding thmDecl CMP7.posRoot._proof_1
+adding defnDecl CMP7.posRoot
+adding thmDecl CMP7.signed._proof_2
+adding thmDecl CMP7.splitN._proof_5
+adding thmDecl CMP7.splitN._proof_4
+adding thmDecl CMP7.splitN._proof_3
+adding thmDecl CMP7.splitN._proof_6
+adding thmDecl CMP7.between_roots._proof_7
+adding thmDecl CMP7.between_roots
+adding defnDecl CMP7.signed
+adding defnDecl CMP7.splitN
+adding defnDecl CMP7.putFront
+adding defnDecl CMP7.blocks
+adding thmDecl CMP7.regular_above
+PASS
+replaying ConcreteGeometry
+adding thmDecl CMP7.geometry._proof_1
+adding thmDecl CMP7.geometry._proof_2
+adding thmDecl CMP7.frequency
+adding thmDecl CMP7.geometry._proof_5
+adding thmDecl CMP7.geometry._proof_3
+adding thmDecl CMP7.choose_test
+adding thmDecl CMP7.geometry._proof_4
+adding thmDecl CMP7.geometry
+PASS
+replaying Growing
+adding thmDecl CMP7.tail_jets._proof_3
+adding thmDecl CMP7.tail_jets._proof_5
+adding thmDecl CMP7.growing_fourier._proof_1
+adding thmDecl CMP7.tail_jets._proof_4
+adding thmDecl CMP7.growing_fourier._proof_2
+adding thmDecl CMP7.tail_jets._proof_1
+adding thmDecl CMP7.tail_jets._proof_2
+adding thmDecl CMP7.tail_jets
+adding thmDecl CMP7.growing_power
+adding thmDecl CMP7.growing_fourier._proof_3
+adding thmDecl CMP7.growing_fourier
+PASS
+replaying CubicFlux
+adding thmDecl CMP7.flux_eq
+adding thmDecl CMP7.flux_at
+adding thmDecl CMP7.bracket._proof_1
+adding thmDecl CMP7.bracket
+adding thmDecl CMP7.no_adj
+adding thmDecl CMP7.flux_d
+adding thmDecl CMP7.regular_cubic
+PASS
+replaying CubicSquare
+adding thmDecl CMP7.sqFn._proof_1
+adding defnDecl CMP7.sqFn
+adding thmDecl CMP7.cross
+adding thmDecl CMP7.sqFn.eq_1
+adding thmDecl CMP7.square
+adding thmDecl CMP7.stationary
+adding thmDecl CMP7.cubic_value
+PASS
+replaying CubicPower
+adding thmDecl CMP7.unique_negative._proof_1
+adding thmDecl CMP7.unique_negative
+adding thmDecl CMP7.cubic_rest
+adding thmDecl CMP7.cubic_at
+adding thmDecl CMP7.cubic_power
+PASS
+replaying AnalyticRange
+adding thmDecl CMP7.component_energy._proof_5
+adding thmDecl CMP7.mixed_power._proof_2
+adding thmDecl CMP7.mixed_power._proof_1
+adding thmDecl CMP7.mixed_power
+adding thmDecl CMP7.SeqSpace._proof_1
+adding defnDecl CMP7.SeqSpace
+adding defnDecl CMP7.TailPositive
+adding thmDecl CMP7.component_energy._proof_3
+adding thmDecl CMP7.mixed_fourier._proof_2
+adding thmDecl CMP7.mixed_fourier._proof_4
+adding thmDecl CMP7.component_energy._proof_6
+adding thmDecl CMP7.component_energy._proof_8
+adding thmDecl CMP7.component_energy._proof_7
+adding thmDecl CMP7.component_energy._proof_2
+adding thmDecl CMP7.component_energy._proof_9
+adding thmDecl CMP7.component_energy._proof_4
+adding thmDecl CMP7.component_energy
+adding thmDecl CMP7.mixed_fourier._proof_3
+adding thmDecl CMP7.moment_tail
+adding thmDecl CMP7.mixed_fourier
+PASS
+replaying EndpointShift
+adding thmDecl CMP7.gain._proof_3
+adding defnDecl CMP7.Jet
+adding thmDecl CMP7.lose._proof_1
+adding thmDecl CMP7.lose
+adding defnDecl CMP7.shift
+adding thmDecl CMP7.shift_cont
+adding thmDecl CMP7.prim_shift
+adding thmDecl CMP7.shift_neg._proof_2
+adding thmDecl CMP7.shift.eq_1
+adding thmDecl CMP7.gain._proof_2
+adding thmDecl CMP7.prim_low
+adding thmDecl CMP7.shift_neg._proof_1
+adding thmDecl CMP7.shift_neg
+adding defnDecl CMP7.back
+adding thmDecl CMP7.gain._proof_5
+adding thmDecl CMP7.gain._proof_1
+adding thmDecl CMP7.gain._proof_4
+adding thmDecl CMP7.gain
+adding thmDecl CMP7.dual
+adding thmDecl CMP7.back_inv
+adding thmDecl CMP7.back_cont
+adding thmDecl CMP7.right_zero
+adding thmDecl CMP7.move_right
+adding thmDecl CMP7.back.eq_1
+adding thmDecl CMP7.back_shift
+PASS
+replaying MixedEndpoint
+adding thmDecl CMP7.unwind._proof_2
+adding thmDecl CMP7.unwind._proof_1
+adding thmDecl CMP7.unwind
+adding thmDecl CMP7.endpoint_of_tail._proof_2
+adding thmDecl CMP7.nontrivial_preimage._proof_3
+adding thmDecl CMP7.nontrivial_preimage._proof_2
+adding thmDecl CMP7.nontrivial_preimage._proof_1
+adding thmDecl CMP7.nontrivial_preimage
+adding thmDecl CMP7.sectionSpace._proof_2
+adding thmDecl CMP7.section_nontrivial
+adding thmDecl CMP7.sectionSpace._proof_1
+adding thmDecl CMP7.sectionSpace._proof_3
+adding defnDecl CMP7.sectionSpace
+adding thmDecl CMP7.section_orth._proof_4
+adding thmDecl CMP7.section_orth
+adding thmDecl CMP7.endpoint_of_tail._proof_1
+adding thmDecl CMP7.endpoint_of_tail
+PASS
+replaying SectionTheorem
+adding thmDecl CMP7.jets_iff._proof_6
+adding thmDecl CMP7.jets_iff
+adding thmDecl CMP7.globalImages._proof_1
+adding thmDecl CMP7.globalImages._proof_2
+adding thmDecl CMP7.globalImages._proof_4
+adding thmDecl CMP7.globalImages._proof_3
+adding thmDecl CMP7.globalImages._proof_5
+adding defnDecl CMP7.globalImages
+adding thmDecl CMP7.represented
+adding thmDecl CMP7.sections_of_tail
+adding thmDecl CMP7.mixed_sections
+PASS
+replaying PhasePolynomial
+adding thmDecl CMP7.pol._proof_2
+adding defnDecl CMP7.pol.match_1
+adding thmDecl _private.PhasePolynomial.0.CMP7.pol.match_1.eq_3
+adding defnDecl _private.PhasePolynomial.0.CMP7.pol.match_1.splitter
+adding thmDecl _private.PhasePolynomial.0.CMP7.pol.match_1.eq_2
+adding thmDecl CMP7.pol._proof_1
+adding defnDecl CMP7.pol
+adding thmDecl CMP7.pol.eq_3
+adding thmDecl CMP7.eval_pol
+adding thmDecl CMP7.pol.eq_1
+adding thmDecl CMP7.poly_zero
+adding thmDecl CMP7.separate._unary
+adding defnDecl CMP7.pol._sunfold
+adding thmDecl _private.PhasePolynomial.0.CMP7.pol.match_1.eq_1
+adding thmDecl CMP7.separate
+adding thmDecl CMP7.cont_zero
+adding thmDecl CMP7.pol.eq_2
+PASS
+replaying IndependentJets
+adding defnDecl CMP7.Pev
+adding thmDecl CMP7.pc
+adding thmDecl CMP7.family._proof_1
+adding thmDecl CMP7.sectionSpace.eq_1
+adding thmDecl CMP7.family._proof_3
+adding thmDecl CMP7.family._proof_2
+adding defnDecl CMP7.family
+adding thmDecl CMP7.family_span
+adding thmDecl CMP7.pack_zero._proof_1
+adding defnDecl CMP7.pack
+adding thmDecl CMP7.pack_eval
+adding thmDecl CMP7.pack_zero
+adding thmDecl CMP7.family_indep
+adding thmDecl CMP7.pack.eq_1
+PASS
+replaying MixedGram
+adding defnDecl CMP7.gram
+adding thmDecl CMP7.gram_nonzero
+adding thmDecl CMP7.rowOrder._proof_1
+adding thmDecl CMP7.rowOrder._proof_2
+adding defnDecl CMP7.rowOrder
+adding defnDecl CMP7.mixed
+adding thmDecl CMP7.mixed_of_tail
+adding thmDecl CMP7.mixed_det
+adding thmDecl CMP7.all_mixed_of_small._proof_3
+adding thmDecl CMP7.all_mixed_of_small._proof_4
+adding defnDecl CMP7.SmallOrders
+adding thmDecl CMP7.all_mixed_of_small
+adding thmDecl CMP7.gram.eq_1
+adding thmDecl CMP7.even_det
+PASS
+replaying Check7
+PASS
+replaying FactorJets
+adding defnDecl CMP8.Fn
+adding defnDecl CMP8.lin
+adding thmDecl CMP8.cancel_lin._proof_2
+adding defnDecl CMP8.weight
+adding thmDecl CMP8.weight.eq_1
+adding thmDecl CMP8.d_lin._proof_1
+adding thmDecl CMP8.ltInf
+adding thmDecl CMP8.d_lin
+adding defnDecl CMP8.clearJet
+adding thmDecl CMP8.clearJet.eq_1
+adding thmDecl CMP8.w_smooth
+adding thmDecl CMP8.lin.eq_1
+adding thmDecl CMP8.has_base._proof_1
+adding thmDecl CMP8.cancel_lin._proof_3
+adding defnDecl CMP8.vanish
+adding thmDecl CMP8.cancel_lin._proof_1
+adding thmDecl CMP8.cancel_lin
+adding thmDecl CMP8.cancel_weight
+adding thmDecl CMP8.t_smooth
+adding defnDecl CMP8.both
+adding thmDecl CMP8.both.eq_1
+adding thmDecl CMP8.cancel_clear
+adding thmDecl CMP8.has_base
+PASS
+replaying PurePhase
+adding defnDecl CMP8.term
+adding thmDecl CMP8.peel
+adding defnDecl CMP8.low
+adding thmDecl CMP8.low_end
+adding thmDecl CMP8.low_div
+adding thmDecl CMP8.term_div
+adding thmDecl CMP8.smooth_pev
+adding thmDecl CMP8.smooth_term
+adding thmDecl CMP8.one_phase
+adding thmDecl CMP8.lone
+adding defnDecl CMP8.wave
+adding thmDecl CMP8.wave_smooth
+adding thmDecl CMP8.both_sub
+adding thmDecl CMP8.unique_wave
+adding thmDecl CMP8.low.eq_1
+adding thmDecl CMP8.term.eq_1
+adding thmDecl CMP7.Pev.eq_1
+adding thmDecl CMP8.low_zero
+adding thmDecl CMP8.low_le
+adding thmDecl CMP8.wave.eq_1
+adding thmDecl CMP8.low_deriv
+PASS
+replaying BoundaryWave
+adding thmDecl CMP8.low_pow
+adding thmDecl CMP8.low_up
+adding defnDecl CMP8.shifted
+adding thmDecl CMP8.shifted.eq_1
+adding thmDecl CMP8.low_times
+adding thmDecl CMP8.shifted_kernel._proof_2
+adding thmDecl CMP8.shifted_kernel._proof_1
+adding thmDecl CMP8.shifted_kernel
+adding thmDecl CMP8.low_leg._proof_1
+adding thmDecl CMP8.low_const
+adding thmDecl CMP8.low_leg
+adding defnDecl CMP8.boundary
+adding thmDecl CMP8.boundary.eq_1
+adding thmDecl CMP8.low_delta
+adding thmDecl CMP8.trig_factor
+adding thmDecl CMP8.wave_exists
+PASS
+replaying ClearedColumns
+adding defnDecl CMP8.Idx
+adding defnDecl CMP8.col
+adding thmDecl CMP8.col_cont
+adding defnDecl CMP8.dens
+adding thmDecl CMP8.dens_cont
+adding thmDecl CMP8.lift_wave
+adding thmDecl CMP8.leg_small
+adding thmDecl CMP8.leg_shift
+adding thmDecl CMP8.leg_zero
+adding defnDecl CMP8.Poly
+adding thmDecl CMP8.column_rep
+adding thmDecl CMP8.combine._proof_1
+adding thmDecl CMP8.combine._proof_2
+adding thmDecl CMP8.combine._proof_3
+adding defnDecl CMP8.combine
+adding thmDecl CMP8.combined_eval
+adding thmDecl CMP8.combo_rep._proof_4
+adding thmDecl CMP8.dens_transform
+adding thmDecl CMP8.combo_rep
+adding thmDecl CMP8.dens.eq_1
+adding thmDecl CMP8.combine.eq_1
+PASS
+replaying RowTest
+adding thmDecl CMP8.at_moments._proof_3
+adding thmDecl CMP8.at_moments._proof_2
+adding thmDecl CMP8.at_moments._proof_1
+adding thmDecl CMP8.at_moments
+adding defnDecl CMP8.Test
+adding thmDecl CMP8.col_ip
+adding thmDecl CMP8.dens_L2
+adding thmDecl CMP8.at_origin
+adding thmDecl CMP8.test_apply
+adding thmDecl CMP8.gram_test
+PASS
+replaying HermiteMap
+adding thmDecl CMP8.zero_wave
+adding thmDecl CMP8.mixed_all._proof_2
+adding thmDecl CMP8.mixed_all._proof_1
+adding thmDecl CMP8.hermite_of_test._proof_1
+adding thmDecl CMP8.val_low
+adding thmDecl CMP8.vanish_zero
+adding thmDecl CMP8.base_bijective
+adding defnDecl CMP8.Free
+adding thmDecl CMP8.mixed_free._proof_1
+adding thmDecl CMP8.mixed_free._proof_2
+adding thmDecl CMP8.hermite_image
+adding thmDecl CMP8.hermite_of_test
+adding thmDecl CMP8.mixed_all
+adding thmDecl CMP8.even_free
+adding thmDecl CMP8.mixed_free._proof_3
+adding thmDecl CMP8.mixed_free
+PASS
+replaying PlaneWave
+adding defnDecl CMP8.remP
+adding thmDecl CMP8.remP.eq_1
+adding thmDecl CMP8.rem_edge
+adding thmDecl CMP8.rem_deriv
+adding thmDecl CMP8.trans_rec
+adding thmDecl CMP8.kernel_pair
+adding thmDecl CMP8.u0_sin
+adding thmDecl CMP8.transform_zero
+PASS
+replaying BesselTransform
+adding thmDecl CMP8.pure_vanish._proof_1
+adding thmDecl CMP8.dzero
+adding thmDecl CMP8.d_scale
+adding thmDecl CMP8.jet_rec
+adding thmDecl CMP8.pure_vanish._proof_3
+adding thmDecl CMP8.pure_vanish._proof_2
+adding thmDecl CMP8.pure_vanish
+adding thmDecl CMP8.trans_bessel
+PASS
+replaying PureEndpoint
+adding thmDecl CMP8.pure_coeff._proof_1
+adding thmDecl CMP8.pure_at_root._proof_2
+adding thmDecl CMP8.pure_at_root._proof_1
+adding thmDecl CMP8.pure_at_root
+adding thmDecl CMP8.pure_free._proof_1
+adding thmDecl CMP8.pure_test._proof_1
+adding thmDecl CMP8.pure_coeff
+adding thmDecl CMP8.pure_test
+adding thmDecl CMP8.pure_free
+adding thmDecl CMP8.pure_iff
+PASS
+replaying WaveSpace
+adding thmDecl CMP8.scale_wave
+adding defnDecl CMP8.Member
+adding thmDecl CMP8.low_comp
+adding thmDecl CMP8.member_shift
+adding thmDecl CMP8.member_conj._proof_1
+adding thmDecl CMP8.member_conj
+adding thmDecl CMP8.member_scale
+adding thmDecl CMP8.add_wave
+adding thmDecl CMP8.member_add
+adding thmDecl CMP8.member_re
+adding thmDecl CMP8.wave_unique
+adding thmDecl CMP8.member_smooth
+adding thmDecl CMP8.member_flip
+adding thmDecl CMP8.real_derivs
+PASS
+replaying AllSplits
+adding thmDecl CMP8.half_cut._proof_4
+adding thmDecl CMP8.admissible._proof_1
+adding thmDecl CMP8.all_cuts._proof_1
+adding thmDecl CMP8.reverse_cut
+adding defnDecl CMP8.Admissible
+adding thmDecl CMP8.odd_cut._proof_2
+adding thmDecl CMP8.odd_cut._proof_4
+adding thmDecl CMP8.odd_cut._proof_1
+adding thmDecl CMP8.odd_cut._proof_3
+adding thmDecl CMP8.odd_cut._proof_5
+adding thmDecl CMP8.odd_cut
+adding thmDecl CMP8.half_cut._proof_1
+adding thmDecl CMP8.half_cut._proof_3
+adding thmDecl CMP8.half_cut._proof_2
+adding thmDecl CMP8.half_cut._proof_7
+adding thmDecl CMP8.half_cut._proof_5
+adding thmDecl CMP8.half_cut._proof_6
+adding thmDecl CMP8.half_cut
+adding thmDecl CMP8.all_cuts
+adding thmDecl CMP8.auto_range._proof_1
+adding thmDecl CMP8.auto_range._proof_2
+adding thmDecl CMP8.auto_range
+adding thmDecl CMP8.admissible
+PASS
+replaying HermiteData
+adding defnDecl CMP8.Pair
+adding defnDecl CMP8.RF
+adding defnDecl CMP8.jets
+adding defnDecl CMP8.RealMem
+adding thmDecl CMP8.r_smooth
+adding thmDecl CMP8.r_cast
+adding thmDecl CMP8.jets_cast
+adding thmDecl CMP8.r_unique
+adding defnDecl CMP8.fn
+adding thmDecl CMP8.jetMap._proof_2
+adding thmDecl CMP8.jetMap._proof_1
+adding defnDecl CMP8.jetMap
+adding thmDecl CMP8.pivot_data._proof_3
+adding thmDecl CMP8.pivot_data._proof_4
+adding thmDecl CMP8.interpolate._proof_3
+adding thmDecl CMP8.interpolate
+adding thmDecl CMP8.pivot_data
+adding thmDecl CMP8.r_add
+adding thmDecl CMP8.r_scale
+PASS
+replaying RolleStep
+adding thmDecl CMP8.wr_lead._proof_2
+adding thmDecl CMP8.wr_loss._proof_1
+adding thmDecl CMP8.wr_loss._proof_2
+adding thmDecl CMP8.leading._proof_2
+adding thmDecl CMP8.leading._proof_3
+adding defnDecl CMP8.Sm
+adding thmDecl CMP8.hasd
+adding thmDecl CMP8.sm_d
+adding thmDecl CMP8.leading._proof_1
+adding thmDecl CMP8.leading
+adding thmDecl CMP8.wr_lead._proof_3
+adding defnDecl CMP8.wr
+adding thmDecl CMP8.wr.eq_1
+adding thmDecl CMP8.d_minus
+adding thmDecl CMP8.wr_lead._proof_1
+adding thmDecl CMP8.wr_lead
+adding thmDecl CMP8.wr_loss
+adding thmDecl CMP8.d_comb
+adding thmDecl CMP8.wr_gain._proof_1
+adding thmDecl CMP8.wr_comb
+adding thmDecl CMP8.wr_adjust
+adding thmDecl CMP8.wr_gain._proof_2
+adding thmDecl CMP8.wr_gain
+adding thmDecl CMP8.rolle
+adding thmDecl CMP8.sm_wr
+PASS
+replaying CountZeros
+adding inductDecl [CMP8.Zeros]
+adding inductDecl [CMP8.Zeros.below]
+adding defnDecl CMP8.Zeros.below.casesOn
+adding defnDecl CMP8.Zeros.casesOn
+adding thmDecl CMP8.z_descend._proof_6
+adding thmDecl CMP8.z_descend._proof_1
+adding thmDecl CMP8.z_descend._proof_4
+adding thmDecl CMP8.z_descend._proof_5
+adding thmDecl CMP8.z_descend._proof_2
+adding thmDecl CMP8.z_descend._proof_3
+adding thmDecl CMP8.z_mono
+adding thmDecl CMP8.z_prepend
+adding thmDecl CMP8.z_descend
+adding thmDecl CMP8.Zeros.brecOn
+adding defnDecl CMP8.Zeros.recOn
+adding thmDecl CMP8.z_translate
+adding thmDecl CMP8.z_first._proof_1
+adding thmDecl CMP8.z_first._proof_2
+adding thmDecl CMP8.z_first
+PASS
+replaying RolleFlag
+adding defnDecl CMP8.Levels
+adding inductDecl [CMP8.Flag]
+adding thmDecl CMP8.jet_one._proof_1
+adding thmDecl CMP8.jet_one
+adding thmDecl CMP8.Flag.sharp
+adding thmDecl CMP8.Flag.unique
+adding thmDecl CMP8.pivot_exists
+adding thmDecl CMP8.count_flag._proof_1
+adding defnDecl CMP8.Flag.casesOn
+adding defnDecl CMP8.Flag.noConfusionType
+adding thmDecl CMP8.reduce_flag._proof_4
+adding defnDecl CMP8.Flag.recOn
+adding defnDecl CMP8.Flag.noConfusion
+adding thmDecl CMP8.Flag.smooth
+adding thmDecl CMP8.reduce_flag._proof_2
+adding thmDecl CMP8.reduce_flag._proof_1
+adding thmDecl CMP8.lift_zero
+adding thmDecl CMP8.Flag.sub
+adding thmDecl CMP8.reduce_flag._proof_3
+adding defnDecl CMP8.reduce
+adding thmDecl CMP8.reduce_flag
+adding thmDecl CMP8.count_flag._proof_2
+adding thmDecl CMP8.count_flag
+adding defnDecl CMP8.Flag.mk._flat_ctor
+PASS
+replaying CriticalWindow
+adding thmDecl CMP8.open_bound._proof_2
+adding defnDecl CMP8.levels
+adding thmDecl CMP8.window_flag._proof_2
+adding thmDecl CMP8.window_flag._proof_1
+adding thmDecl CMP8.window_flag
+adding thmDecl CMP8.real_witness
+adding thmDecl CMP8.open_bound._proof_1
+adding thmDecl CMP8.open_bound
+adding defnDecl CMP8.Good
+adding thmDecl CMP8.shorter
+adding defnDecl CMP8.critical
+adding thmDecl CMP8.critical.eq_1
+adding thmDecl CMP8.obstruct._proof_1
+adding thmDecl CMP8.obstruct
+adding thmDecl CMP8.good_iff
+adding thmDecl CMP8.critical_eq
+adding thmDecl CMP8.cmp_of_small
+adding thmDecl CMP8.analytic_range
+PASS
+replaying Trigonometric
+adding thmDecl CMP8.Good.eq_1
+adding defnDecl CMP8.Trig
+adding thmDecl CMP8.of_trig
+adding thmDecl CMP8.project_poly
+adding thmDecl CMP8.to_trig
+adding thmDecl CMP8.trig_iff
+adding defnDecl CMP8.GoodLength
+adding defnDecl CMP8.lengthCMP
+adding thmDecl CMP8.lengthCMP.eq_1
+adding thmDecl CMP8.length_set._proof_2
+adding thmDecl CMP8.GoodLength.eq_1
+adding thmDecl CMP8.length_set._proof_1
+adding thmDecl CMP8.length_set
+adding thmDecl CMP8.trig_cmp
+PASS
+replaying IntegerShooting
+adding defnDecl CMP8.upperRows.match_1
+adding defnDecl CMP8.lowerRows
+adding defnDecl CMP8.upperRows
+adding thmDecl CMP8.upperRows.eq_2
+adding defnDecl CMP8.lowerRows._sunfold
+adding defnDecl CMP8.crossRow
+adding defnDecl CMP8.shoot.match_1
+adding defnDecl CMP8.upperCheck.match_1
+adding thmDecl _private.IntegerShooting.0.CMP8.upperCheck.match_1.eq_1
+adding thmDecl CMP8.upperRows.eq_1
+adding defnDecl CMP8.shoot
+adding thmDecl CMP8.cross_diff
+adding thmDecl _private.IntegerShooting.0.CMP8.upperRows.match_1.eq_1
+adding defnDecl CMP8.lowerCheck
+adding thmDecl CMP8.lowerRows.eq_1
+adding thmDecl _private.IntegerShooting.0.CMP8.upperRows.match_1.eq_2
+adding defnDecl _private.IntegerShooting.0.CMP8.upperCheck.match_1.splitter
+adding defnDecl CMP8.upperCheck
+adding thmDecl CMP8.tail_drop
+adding thmDecl _private.IntegerShooting.0.CMP8.upperCheck.match_1.eq_2
+adding thmDecl CMP8.crossRow.eq_1
+adding thmDecl CMP8.up_sign._proof_1
+adding thmDecl CMP8.up_sign
+adding thmDecl CMP8.upper_bound
+adding defnDecl CMP8.shoot._sunfold
+adding defnDecl CMP8.upperRows._sunfold
+adding thmDecl CMP8.lowerRows.eq_2
+adding defnDecl _private.IntegerShooting.0.CMP8.upperRows.match_1.splitter
+adding thmDecl CMP8.lo_sign._proof_1
+adding thmDecl CMP8.lo_sign
+adding thmDecl CMP8.lower_bound
+PASS
+replaying RootTable
+adding defnDecl CMP8.runs.match_1
+adding thmDecl _private.RootTable.0.CMP8.runs.match_1.eq_1
+adding thmDecl _private.RootTable.0.CMP8.runs.match_1.eq_2
+adding defnDecl CMP8.runs
+adding thmDecl CMP8.runs.eq_2
+adding thmDecl CMP8.from_runs._proof_1
+adding thmDecl CMP8.from_runs._proof_2
+adding thmDecl CMP8.from_runs
+adding defnDecl CMP8.grid
+adding defnDecl CMP8.hi
+adding defnDecl CMP8.lo
+adding defnDecl CMP8.rowsOK
+adding thmDecl CMP8.rowsOK.eq_1
+adding thmDecl CMP8.all_brackets._proof_1
+RootTable:thmDecl CMP8.all_brackets._proof_1: lean4lean took 9592
+adding thmDecl CMP8.all_brackets
+adding thmDecl CMP8.bracket10000._proof_1
+adding thmDecl CMP8.bracket10000
+adding defnDecl CMP8.mult
+adding defnDecl CMP8.fits
+adding defnDecl CMP8.rowFits
+adding thmDecl CMP8.final_rows._proof_1
+RootTable:thmDecl CMP8.final_rows._proof_1: lean4lean took 8337
+adding thmDecl CMP8.final_rows
+adding defnDecl CMP8.runs._sunfold
+adding thmDecl CMP8.runs.eq_1
+adding defnDecl _private.RootTable.0.CMP8.runs.match_1.splitter
+PASS
+replaying FiniteGeometry
+adding thmDecl CMP8.mult.eq_1
+adding thmDecl CMP8.range153._proof_3
+adding thmDecl CMP8.range153._proof_2
+adding thmDecl CMP8.range153._proof_1
+adding thmDecl CMP8.from_remaining._proof_1
+adding thmDecl CMP8.fitted._proof_1
+adding thmDecl CMP8.fitted._proof_2
+adding thmDecl CMP8.fitted._proof_3
+adding thmDecl CMP8.make_geometry._proof_3
+adding thmDecl CMP8.make_geometry._proof_2
+adding thmDecl CMP8.make_geometry._proof_1
+adding thmDecl CMP8.make_geometry
+adding thmDecl CMP8.fitted._proof_4
+adding thmDecl CMP8.fitted
+adding defnDecl CMP8.Remaining
+adding thmDecl CMP8.from_remaining._proof_2
+adding thmDecl CMP8.range153
+adding thmDecl CMP8.from_remaining
+adding thmDecl CMP8.fits.eq_1
+PASS
+replaying CountTable
+adding defnDecl CMP8.uncovered.match_1
+adding defnDecl CMP8.uncovered
+adding defnDecl CMP8.total
+adding defnDecl CMP8.uncovered._sunfold
+adding thmDecl CMP8.left_count._proof_1
+CountTable:thmDecl CMP8.left_count._proof_1: lean4lean took 52496
+adding thmDecl CMP8.left_count
+adding defnDecl CMP8.total._sunfold
+PASS
+replaying ClassicalCMP
+adding thmDecl CMP8.besselTerm._proof_2
+adding thmDecl CMP8.besselTerm._proof_1
+adding thmDecl CMP8.besselTerm._proof_3
+adding defnDecl CMP8.besselTerm
+adding defnDecl CMP8.besselJ
+adding defnDecl CMP8.Conclusion
+adding thmDecl CMP8.Conclusion.eq_1
+adding thmDecl CMP8.besselJ.eq_1
+adding thmDecl CMP8.bessel_zero._proof_5
+adding thmDecl CMP8.besselTerm.eq_1
+adding thmDecl CMP8.gamma_half
+adding thmDecl CMP8.bessel_term._proof_4
+adding thmDecl CMP8.bessel_term
+adding thmDecl CMP8.bessel_zero._proof_4
+adding thmDecl CMP8.bessel_zero._proof_7
+adding thmDecl CMP8.bessel_zero._proof_6
+adding thmDecl CMP8.bessel_zero
+adding thmDecl CMP8.first_J
+adding thmDecl CMP8.conclusion
+adding thmDecl CMP8.cmp_reduction
+adding thmDecl CMP8.cmp_range
+adding thmDecl CMP8.bessel_summable
+PASS
+replaying Check8
+PASS
+replaying GapGrid
+adding defnDecl CMP9.boxes
+adding defnDecl CMP9.lower
+PASS
+replaying IntervalTest
+adding defnDecl CMP9.r
+adding defnDecl CMP9.many.match_1
+adding defnDecl CMP9.addUp
+adding inductDecl [CMP9.Fr]
+adding defnDecl CMP9.Fr._sizeOf_1
+adding defnDecl CMP9.Fr._sizeOf_inst
+adding thmDecl CMP9.Fr.mk.sizeOf_spec
+adding defnDecl CMP9.bound
+adding defnDecl CMP9.bound._sunfold
+adding defnDecl CMP9.Fr.d
+adding defnDecl CMP9.Fr.n
+adding defnDecl CMP9.Fr.mul
+adding defnDecl CMP9.many
+adding defnDecl CMP9.K
+adding defnDecl CMP9.Fr.cap
+adding defnDecl CMP9.g
+adding defnDecl CMP9.massCap
+adding defnDecl CMP9.w
+adding defnDecl CMP9.pf
+adding defnDecl CMP9.speed
+adding defnDecl CMP9.gap
+adding defnDecl CMP9.nf
+adding defnDecl CMP9.cf
+adding defnDecl CMP9.column
+adding defnDecl CMP9.block
+adding defnDecl CMP9.scan
+adding defnDecl CMP9.Fr.recOn
+adding defnDecl CMP9.addUp._sunfold
+adding defnDecl CMP9.many._sunfold
+adding defnDecl CMP9.stepOK
+adding defnDecl CMP9.Fr.casesOn
+adding defnDecl CMP9.Fr.noConfusionType
+adding defnDecl CMP9.Fr.noConfusion
+adding defnDecl CMP9.gridOK
+adding thmDecl CMP9.Fr.mk.inj
+adding defnDecl CMP9.verify
+adding defnDecl CMP9.pair
+adding defnDecl CMP9.row
+adding thmDecl CMP9.Fr.mk.injEq
+adding defnDecl CMP9.Fr.mk._flat_ctor
+PASS
+replaying LocalSpacing
+adding thmDecl CMP9.gapOK
+adding thmDecl CMP9.gpile
+adding thmDecl CMP9.speed.eq_1
+adding thmDecl CMP9.scan.eq_1
+adding thmDecl CMP9.verify.eq_1
+adding thmDecl CMP9.grid_bound._proof_2
+adding thmDecl CMP9.gpos
+adding thmDecl CMP9.g.eq_1
+adding thmDecl CMP9.T._proof_1
+adding thmDecl CMP9.bound.eq_2
+adding thmDecl CMP9.grid_bound._proof_4
+adding thmDecl CMP9.grid_bound._proof_3
+adding defnDecl CMP9.T
+adding thmDecl CMP9.speed_bound
+adding thmDecl CMP9.grid_bound
+adding thmDecl CMP9.fromScan._proof_5
+adding thmDecl CMP9.fromScan._proof_2
+adding thmDecl CMP9.fromScan._proof_4
+adding thmDecl CMP9.fromScan._proof_3
+adding thmDecl CMP9.fromScan
+adding thmDecl CMP9.gapPos
+adding thmDecl CMP9.uniform_space
+adding thmDecl CMP9.pi_space
+adding thmDecl _private.LocalSpacing.0.CMP9.many.match_1.eq_1
+adding thmDecl CMP9.scan.eq_2
+adding thmDecl CMP9.bound.eq_1
+adding thmDecl CMP9.stepOK.eq_1
+adding thmDecl _private.LocalSpacing.0.CMP9.many.match_1.eq_2
+adding defnDecl _private.LocalSpacing.0.CMP9.many.match_1.splitter
+adding thmDecl CMP9.gridOK.eq_1
+PASS
+replaying PoleFrame
+adding inductDecl [CMP9.Frame]
+adding thmDecl CMP9.Frame.tp
+adding thmDecl CMP9.gPi
+adding defnDecl CMP9.e
+adding defnDecl CMP9.cut
+adding thmDecl CMP9.Frame.cp._proof_1
+adding thmDecl CMP9.Frame.big
+adding thmDecl CMP9.Frame.cp
+adding thmDecl CMP9.Frame.fw._proof_1
+adding thmDecl CMP9.Frame.dim
+adding thmDecl CMP9.Frame.low
+adding thmDecl CMP9.Frame.eq
+adding thmDecl CMP9.Frame.base
+adding thmDecl CMP9.Frame.cnt
+adding thmDecl CMP9.Frame.wp._proof_2
+adding thmDecl CMP9.Frame.after
+adding thmDecl CMP9.ordered
+adding thmDecl CMP9.Frame.ep
+adding thmDecl CMP9.w.eq_1
+adding thmDecl CMP9.Frame.range
+adding thmDecl CMP9.Frame.wp._proof_3
+adding thmDecl CMP9.Frame.wp._proof_1
+adding thmDecl CMP9.Frame.wp
+adding thmDecl CMP9.Frame.size._proof_1
+adding thmDecl CMP9.Frame.before
+adding thmDecl CMP9.r.eq_1
+adding thmDecl CMP9.Frame.small
+adding thmDecl CMP9.Frame.inc
+adding thmDecl CMP9.Frame.size
+adding thmDecl CMP9.Frame.bw._proof_1
+adding defnDecl CMP9.Back
+adding thmDecl CMP9.Back.eq_1
+adding thmDecl CMP9.Frame.bw
+adding thmDecl CMP9.Frame.fw
+adding defnDecl CMP9.Frame.mk._flat_ctor
+adding thmDecl CMP9.Frame.radius._proof_1
+adding defnDecl CMP9.d
+adding thmDecl CMP9.Frame.radius
+adding thmDecl CMP9.Frame.dist
+adding thmDecl CMP9.Frame.rp
+adding defnDecl CMP9.Frame.recOn
+adding defnDecl CMP9.Frame.casesOn
+adding defnDecl CMP9.Frame.noConfusionType
+adding thmDecl CMP9.Frame.yp
+adding thmDecl CMP9.Frame.xp
+adding thmDecl CMP9.Frame.Xp
+adding defnDecl CMP9.Frame.noConfusion
+adding thmDecl CMP9.Frame.sep
+PASS
+replaying BoxBounds
+adding defnDecl _private.BoxBounds.0.CMP9.many.match_1.splitter
+adding thmDecl _private.BoxBounds.0.CMP9.many.match_1.eq_2
+adding defnDecl CMP9.Fr.val
+adding thmDecl CMP9.Fr.map_mul
+adding defnDecl CMP9.neg
+adding thmDecl CMP9.neg.eq_1
+adding thmDecl CMP9.many.eq_2
+adding thmDecl CMP9.nf.eq_1
+adding thmDecl CMP9.Frame.below
+adding thmDecl CMP9.addUp.eq_2
+adding thmDecl CMP9.addUp.eq_1
+adding defnDecl CMP9.pos
+adding thmDecl CMP9.Frame.above
+adding thmDecl CMP9.Fr.val.eq_1
+adding thmDecl CMP9.Survives._proof_1
+adding defnDecl CMP9.Survives
+adding thmDecl CMP9.K.eq_1
+adding thmDecl CMP9.Kpos
+adding thmDecl CMP9.Fr.upper
+adding thmDecl CMP9.Frame.diff._proof_2
+adding thmDecl CMP9.Frame.diff
+adding thmDecl _private.BoxBounds.0.CMP9.many.match_1.eq_1
+adding thmDecl CMP9.Fr.mul.eq_1
+adding thmDecl CMP9.many.eq_1
+adding thmDecl CMP9.Frame.neg_ne
+adding thmDecl CMP9.eval_many
+adding thmDecl CMP9.Fr.nonneg
+adding thmDecl CMP9.eval_sum
+adding thmDecl CMP9.Frame.negative_box
+PASS
+replaying BoxCheb
+adding thmDecl CMP9.arg._proof_1
+adding thmDecl CMP9.arg._proof_2
+adding defnDecl CMP9.arg
+adding thmDecl CMP9.pf.eq_1
+adding thmDecl CMP9.pos.eq_1
+adding thmDecl CMP9.Frame.positive_box
+adding thmDecl CMP9.arg.eq_1
+adding thmDecl CMP9.Frame.arg_lower
+adding thmDecl CMP9.eval_cf._proof_3
+adding thmDecl CMP9.cf.eq_1
+adding thmDecl CMP9.geometric
+adding thmDecl CMP9.eval_cf
+adding thmDecl CMP9.Frame.cheb_box
+PASS
+replaying BoxCardinal
+adding thmDecl CMP9.Frame.interpolation._proof_1
+adding thmDecl CMP9.Frame.diag._proof_2
+adding thmDecl CMP9.off._proof_1
+adding defnDecl CMP9.leftP
+adding defnDecl CMP9.rightP
+adding defnDecl CMP9.Q
+adding thmDecl CMP9.Q.eq_1
+adding thmDecl CMP9.Frame.diag._proof_1
+adding thmDecl CMP9.Frame.diag
+adding thmDecl CMP9.off._proof_3
+adding thmDecl CMP9.off._proof_2
+adding thmDecl CMP9.Frame.interpolation._proof_2
+adding thmDecl CMP9.off._proof_4
+adding thmDecl CMP9.off
+adding thmDecl CMP9.Frame.interpolation
+adding thmDecl CMP9.canceled
+adding thmDecl CMP9.rightP.eq_1
+adding thmDecl CMP9.leftP.eq_1
+adding thmDecl CMP9.Frame.column_bound._proof_2
+adding thmDecl CMP9.column.eq_1
+adding thmDecl CMP9.Frame.column_bound._proof_1
+adding thmDecl CMP9.Frame.column_bound
+adding thmDecl CMP9.Frame.polynomial._proof_1
+adding thmDecl CMP9.Frame.polynomial
+PASS
+replaying BoxMass
+adding defnDecl CMP9.forward
+adding thmDecl CMP9.env._proof_2
+adding defnDecl CMP9.env
+adding thmDecl CMP9.series
+adding thmDecl CMP9.weight._proof_1
+adding defnDecl CMP9.Z
+adding defnDecl CMP9.weight
+adding thmDecl CMP9.weight.eq_1
+adding thmDecl CMP9.scaled_wt
+adding thmDecl CMP9.Frame.tlt
+adding thmDecl CMP9.Frame.zp
+adding thmDecl CMP9.Frame.weight_pos
+adding thmDecl CMP9.massCap.eq_1
+adding thmDecl CMP9.Z.eq_1
+adding defnDecl CMP9.backward
+adding defnDecl CMP9.tailRoot
+adding defnDecl CMP9.μ
+adding thmDecl CMP9.Frame.neg_weight
+adding thmDecl CMP9.cost_cap
+adding thmDecl CMP9.Frame.normalized
+PASS
+replaying SeriesLoss
+adding thmDecl CMP9.Frame.bp
+adding thmDecl CMP9.μ.eq_1
+adding thmDecl CMP9.Frame.forward_est
+adding thmDecl CMP9.block.eq_1
+adding thmDecl CMP9.Frame.backward_est
+adding thmDecl CMP9.Frame.sum_est
+adding thmDecl CMP9.Frame.leakage
+PASS
+replaying Location
+adding thmDecl CMP9.Frame.support._proof_2
+adding thmDecl CMP9.point._proof_1
+adding defnDecl CMP9.point
+adding thmDecl CMP9.e.eq_1
+adding thmDecl CMP9.pos.eq_1
+adding thmDecl CMP9.T.eq_1
+adding thmDecl CMP9.Frame.s_pos
+adding thmDecl CMP9.Frame.support
+adding thmDecl CMP9.d.eq_1
+adding thmDecl CMP9.Frame.s_neg
+adding thmDecl CMP9.Frame.regular._proof_2
+adding thmDecl CMP9.Frame.regular
+PASS
+replaying BoxCompression
+adding thmDecl CMP9.proj._proof_3
+adding thmDecl CMP9.enum_eq
+adding thmDecl CMP9.proj._proof_4
+adding thmDecl CMP9.proj._proof_2
+adding thmDecl CMP9.proj._proof_1
+adding defnDecl CMP9.proj
+adding thmDecl CMP9.Frame.tail._proof_6
+adding thmDecl CMP9.Frame.signed_bound._proof_5
+adding thmDecl CMP9.Frame.signed_bound
+adding thmDecl CMP9.Frame.rest
+adding thmDecl CMP9.Frame.tail._proof_5
+adding thmDecl CMP9.Frame.tail
+PASS
+replaying TablePiece0
+adding thmDecl CMP9.part0_2._proof_1
+TablePiece0:thmDecl CMP9.part0_2._proof_1: lean4lean took 8765
+adding thmDecl CMP9.part0_2
+PASS
+replaying TablePiece1
+adding thmDecl CMP9.part1_10._proof_1
+adding thmDecl CMP9.part1_31._proof_1
+TablePiece1:thmDecl CMP9.part1_31._proof_1: lean4lean took 1674
+adding thmDecl CMP9.part1_31
+adding thmDecl CMP9.part1_25._proof_1
+TablePiece1:thmDecl CMP9.part1_25._proof_1: lean4lean took 1077
+adding thmDecl CMP9.part1_25
+adding thmDecl CMP9.part1_19._proof_1
+adding thmDecl CMP9.part1_19
+adding thmDecl CMP9.part1_13._proof_1
+adding thmDecl CMP9.part1_22._proof_1
+adding thmDecl CMP9.part1_28._proof_1
+TablePiece1:thmDecl CMP9.part1_28._proof_1: lean4lean took 1416
+adding thmDecl CMP9.part1_16._proof_1
+adding thmDecl CMP9.part1_37._proof_1
+TablePiece1:thmDecl CMP9.part1_37._proof_1: lean4lean took 2491
+adding thmDecl CMP9.part1_22
+adding thmDecl CMP9.part1_10
+adding thmDecl CMP9.part1_4._proof_1
+adding thmDecl CMP9.part1_34._proof_1
+TablePiece1:thmDecl CMP9.part1_34._proof_1: lean4lean took 1869
+adding thmDecl CMP9.part1_16
+adding thmDecl CMP9.part1_37
+adding thmDecl CMP9.part1_28
+adding thmDecl CMP9.part1_7._proof_1
+adding thmDecl CMP9.part1_7
+adding thmDecl CMP9.part1_13
+adding thmDecl CMP9.part1_4
+adding thmDecl CMP9.part1_34
+PASS
+replaying TablePiece2
+adding thmDecl CMP9.part2_49._proof_1
+TablePiece2:thmDecl CMP9.part2_49._proof_1: lean4lean took 4627
+adding thmDecl CMP9.part2_49
+adding thmDecl CMP9.part2_40._proof_1
+TablePiece2:thmDecl CMP9.part2_40._proof_1: lean4lean took 2788
+adding thmDecl CMP9.part2_40
+adding thmDecl CMP9.part2_46._proof_1
+TablePiece2:thmDecl CMP9.part2_46._proof_1: lean4lean took 3999
+adding thmDecl CMP9.part2_46
+adding thmDecl CMP9.part2_43._proof_1
+TablePiece2:thmDecl CMP9.part2_43._proof_1: lean4lean took 3386
+adding thmDecl CMP9.part2_43
+PASS
+replaying TablePiece3
+adding thmDecl CMP9.part3_58._proof_1
+TablePiece3:thmDecl CMP9.part3_58._proof_1: lean4lean took 6594
+adding thmDecl CMP9.part3_58
+adding thmDecl CMP9.part3_55._proof_1
+TablePiece3:thmDecl CMP9.part3_55._proof_1: lean4lean took 6034
+adding thmDecl CMP9.part3_55
+adding thmDecl CMP9.part3_52._proof_1
+TablePiece3:thmDecl CMP9.part3_52._proof_1: lean4lean took 5119
+adding thmDecl CMP9.part3_52
+PASS
+replaying TablePiece4
+adding thmDecl CMP9.part4_67._proof_1
+TablePiece4:thmDecl CMP9.part4_67._proof_1: lean4lean took 6184
+adding thmDecl CMP9.part4_67
+adding thmDecl CMP9.part4_61._proof_1
+TablePiece4:thmDecl CMP9.part4_61._proof_1: lean4lean took 7688
+adding thmDecl CMP9.part4_61
+adding thmDecl CMP9.part4_64._proof_1
+TablePiece4:thmDecl CMP9.part4_64._proof_1: lean4lean took 9830
+adding thmDecl CMP9.part4_64
+PASS
+replaying TablePiece5
+adding thmDecl CMP9.part5_72._proof_1
+TablePiece5:thmDecl CMP9.part5_72._proof_1: lean4lean took 12217
+adding thmDecl CMP9.part5_69._proof_1
+TablePiece5:thmDecl CMP9.part5_69._proof_1: lean4lean took 11022
+adding thmDecl CMP9.part5_69
+adding thmDecl CMP9.part5_72
+adding thmDecl CMP9.part5_75._proof_1
+TablePiece5:thmDecl CMP9.part5_75._proof_1: lean4lean took 4411
+adding thmDecl CMP9.part5_75
+PASS
+replaying TablePiece6
+adding thmDecl CMP9.part6_76._proof_1
+TablePiece6:thmDecl CMP9.part6_76._proof_1: lean4lean took 14187
+adding thmDecl CMP9.part6_79._proof_1
+TablePiece6:thmDecl CMP9.part6_79._proof_1: lean4lean took 16682
+adding thmDecl CMP9.part6_76
+adding thmDecl CMP9.part6_79
+PASS
+replaying TablePiece7
+adding thmDecl CMP9.part7_85._proof_1
+TablePiece7:thmDecl CMP9.part7_85._proof_1: lean4lean took 12037
+adding thmDecl CMP9.part7_82._proof_1
+TablePiece7:thmDecl CMP9.part7_82._proof_1: lean4lean took 17617
+adding thmDecl CMP9.part7_82
+adding thmDecl CMP9.part7_85
+PASS
+replaying TablePiece8
+adding thmDecl CMP9.part8_90._proof_1
+TablePiece8:thmDecl CMP9.part8_90._proof_1: lean4lean took 12274
+adding thmDecl CMP9.part8_87._proof_1
+TablePiece8:thmDecl CMP9.part8_87._proof_1: lean4lean took 17004
+adding thmDecl CMP9.part8_87
+adding thmDecl CMP9.part8_90
+PASS
+replaying TablePiece9
+adding thmDecl CMP9.part9_92._proof_1
+TablePiece9:thmDecl CMP9.part9_92._proof_1: lean4lean took 20704
+adding thmDecl CMP9.part9_92
+adding thmDecl CMP9.part9_95._proof_1
+TablePiece9:thmDecl CMP9.part9_95._proof_1: lean4lean took 15865
+adding thmDecl CMP9.part9_95
+PASS
+replaying TablePiece10
+adding thmDecl CMP9.part10_97._proof_1
+TablePiece10:thmDecl CMP9.part10_97._proof_1: lean4lean took 26125
+adding thmDecl CMP9.part10_100._proof_1
+TablePiece10:thmDecl CMP9.part10_100._proof_1: lean4lean took 18226
+adding thmDecl CMP9.part10_100
+adding thmDecl CMP9.part10_97
+PASS
+replaying TablePiece11
+adding thmDecl CMP9.part11_102._proof_1
+TablePiece11:thmDecl CMP9.part11_102._proof_1: lean4lean took 25353
+adding thmDecl CMP9.part11_105._proof_1
+TablePiece11:thmDecl CMP9.part11_105._proof_1: lean4lean took 19101
+adding thmDecl CMP9.part11_105
+adding thmDecl CMP9.part11_102
+PASS
+replaying TablePiece12
+adding thmDecl CMP9.part12_110._proof_1
+TablePiece12:thmDecl CMP9.part12_110._proof_1: lean4lean took 18691
+adding thmDecl CMP9.part12_110
+adding thmDecl CMP9.part12_107._proof_1
+TablePiece12:thmDecl CMP9.part12_107._proof_1: lean4lean took 26365
+adding thmDecl CMP9.part12_107
+PASS
+replaying TablePiece13
+adding thmDecl CMP9.part13_112._proof_1
+TablePiece13:thmDecl CMP9.part13_112._proof_1: lean4lean took 29218
+adding thmDecl CMP9.part13_115._proof_1
+TablePiece13:thmDecl CMP9.part13_115._proof_1: lean4lean took 25157
+adding thmDecl CMP9.part13_112
+adding thmDecl CMP9.part13_115
+PASS
+replaying TablePiece14
+adding thmDecl CMP9.part14_120._proof_1
+TablePiece14:thmDecl CMP9.part14_120._proof_1: lean4lean took 23158
+adding thmDecl CMP9.part14_117._proof_1
+TablePiece14:thmDecl CMP9.part14_117._proof_1: lean4lean took 37669
+adding thmDecl CMP9.part14_120
+adding thmDecl CMP9.part14_117
+PASS
+replaying TablePiece15
+adding thmDecl CMP9.part15_125._proof_1
+TablePiece15:thmDecl CMP9.part15_125._proof_1: lean4lean took 41728
+adding thmDecl CMP9.part15_125
+adding thmDecl CMP9.part15_122._proof_1
+TablePiece15:thmDecl CMP9.part15_122._proof_1: lean4lean took 42008
+adding thmDecl CMP9.part15_122
+PASS
+replaying TablePiece16
+adding thmDecl CMP9.part16_128._proof_1
+TablePiece16:thmDecl CMP9.part16_128._proof_1: lean4lean took 34043
+adding thmDecl CMP9.part16_131._proof_1
+TablePiece16:thmDecl CMP9.part16_131._proof_1: lean4lean took 31787
+adding thmDecl CMP9.part16_131
+adding thmDecl CMP9.part16_134._proof_1
+TablePiece16:thmDecl CMP9.part16_134._proof_1: lean4lean took 18140
+adding thmDecl CMP9.part16_134
+adding thmDecl CMP9.part16_128
+PASS
+replaying TablePiece17
+adding thmDecl CMP9.part17_136._proof_1
+TablePiece17:thmDecl CMP9.part17_136._proof_1: lean4lean took 25541
+adding thmDecl CMP9.part17_151._proof_1
+TablePiece17:thmDecl CMP9.part17_151._proof_1: lean4lean took 4691
+adding thmDecl CMP9.part17_151
+adding thmDecl CMP9.part17_136
+adding thmDecl CMP9.part17_142._proof_1
+TablePiece17:thmDecl CMP9.part17_142._proof_1: lean4lean took 16961
+adding thmDecl CMP9.part17_145._proof_1
+TablePiece17:thmDecl CMP9.part17_145._proof_1: lean4lean took 13856
+adding thmDecl CMP9.part17_145
+adding thmDecl CMP9.part17_148._proof_1
+TablePiece17:thmDecl CMP9.part17_148._proof_1: lean4lean took 10279
+adding thmDecl CMP9.part17_139._proof_1
+TablePiece17:thmDecl CMP9.part17_139._proof_1: lean4lean took 20707
+adding thmDecl CMP9.part17_139
+adding thmDecl CMP9.part17_148
+adding thmDecl CMP9.part17_142
+PASS
+replaying TableDone
+adding thmDecl CMP9.rows_done._proof_86
+adding thmDecl CMP9.rows_done._proof_75
+adding thmDecl CMP9.rows_done._proof_84
+adding thmDecl CMP9.rows_done._proof_30
+adding thmDecl CMP9.rows_done._proof_29
+adding thmDecl CMP9.rows_done._proof_3
+adding thmDecl CMP9.rows_done._proof_59
+adding thmDecl CMP9.rows_done._proof_35
+adding thmDecl CMP9.rows_done._proof_44
+adding thmDecl CMP9.rows_done._proof_88
+adding thmDecl CMP9.rows_done._proof_62
+adding thmDecl CMP9.rows_done._proof_5
+adding thmDecl CMP9.rows_done._proof_82
+adding thmDecl CMP9.rows_done._proof_50
+adding thmDecl CMP9.rows_done._proof_21
+adding thmDecl CMP9.rows_done._proof_6
+adding thmDecl CMP9.rows_done._proof_19
+adding thmDecl CMP9.rows_done._proof_60
+adding thmDecl CMP9.rows_done._proof_1
+adding thmDecl CMP9.rows_done._proof_15
+adding thmDecl CMP9.rows_done._proof_26
+adding thmDecl CMP9.rows_done._proof_45
+adding thmDecl CMP9.rows_done._proof_102
+adding thmDecl CMP9.rows_done._proof_28
+adding thmDecl CMP9.rows_done._proof_85
+adding thmDecl CMP9.rows_done._proof_17
+adding thmDecl CMP9.rows_done._proof_18
+adding thmDecl CMP9.rows_done._proof_94
+adding thmDecl CMP9.rows_done._proof_11
+adding thmDecl CMP9.rows_done._proof_57
+adding thmDecl CMP9.rows_done._proof_23
+adding thmDecl CMP9.rows_done._proof_71
+adding thmDecl CMP9.rows_done._proof_79
+adding thmDecl CMP9.rows_done._proof_74
+adding thmDecl CMP9.rows_done._proof_95
+adding thmDecl CMP9.rows_done._proof_7
+adding thmDecl CMP9.rows_done._proof_51
+adding thmDecl CMP9.rows_done._proof_66
+adding thmDecl CMP9.rows_done._proof_8
+adding thmDecl CMP9.rows_done._proof_55
+adding thmDecl CMP9.rows_done._proof_54
+adding thmDecl CMP9.rows_done._proof_104
+adding thmDecl CMP9.rows_done._proof_41
+adding thmDecl CMP9.rows_done._proof_34
+adding thmDecl CMP9.rows_done._proof_27
+adding thmDecl CMP9.rows_done._proof_73
+adding thmDecl CMP9.rows_done._proof_77
+adding thmDecl CMP9.rows_done._proof_98
+adding thmDecl CMP9.rows_done._proof_46
+adding thmDecl CMP9.rows_done._proof_32
+adding thmDecl CMP9.rows_done._proof_107
+adding thmDecl CMP9.rows_done._proof_47
+adding thmDecl CMP9.rows_done._proof_10
+adding thmDecl CMP9.rows_done._proof_67
+adding thmDecl CMP9.rows_done._proof_68
+adding thmDecl CMP9.rows_done._proof_16
+adding thmDecl CMP9.rows_done._proof_22
+adding thmDecl CMP9.rows_done._proof_96
+adding thmDecl CMP9.rows_done._proof_42
+adding thmDecl CMP9.rows_done._proof_89
+adding thmDecl CMP9.rows_done._proof_14
+adding thmDecl CMP9.rows_done._proof_105
+adding thmDecl CMP9.rows_done._proof_43
+adding thmDecl CMP9.rows_done._proof_101
+adding thmDecl CMP9.rows_done._proof_33
+adding thmDecl CMP9.rows_done._proof_106
+adding thmDecl CMP9.rows_done._proof_2
+adding thmDecl CMP9.rows_done._proof_52
+adding thmDecl CMP9.rows_done._proof_61
+adding thmDecl CMP9.rows_done._proof_24
+adding thmDecl CMP9.rows_done._proof_36
+adding thmDecl CMP9.rows_done._proof_91
+adding thmDecl CMP9.rows_done._proof_81
+adding thmDecl CMP9.rows_done._proof_97
+adding thmDecl CMP9.rows_done._proof_9
+adding thmDecl CMP9.rows_done._proof_48
+adding thmDecl CMP9.rows_done._proof_37
+adding thmDecl CMP9.rows_done._proof_20
+adding thmDecl CMP9.rows_done._proof_38
+adding thmDecl CMP9.rows_done._proof_78
+adding thmDecl CMP9.rows_done._proof_80
+adding thmDecl CMP9.rows_done._proof_87
+adding thmDecl CMP9.rows_done._proof_63
+adding thmDecl CMP9.rows_done._proof_64
+adding thmDecl CMP9.rows_done._proof_53
+adding thmDecl CMP9.rows_done._proof_93
+adding thmDecl CMP9.rows_done._proof_92
+adding thmDecl CMP9.rows_done._proof_12
+adding thmDecl CMP9.rows_done._proof_90
+adding thmDecl CMP9.rows_done._proof_40
+adding thmDecl CMP9.rows_done._proof_4
+adding thmDecl CMP9.rows_done._proof_31
+adding thmDecl CMP9.rows_done._proof_70
+adding thmDecl CMP9.rows_done._proof_13
+adding thmDecl CMP9.rows_done._proof_83
+adding thmDecl CMP9.rows_done._proof_25
+adding thmDecl CMP9.rows_done._proof_103
+adding thmDecl CMP9.rows_done._proof_39
+adding thmDecl CMP9.rows_done._proof_69
+adding thmDecl CMP9.rows_done._proof_76
+adding thmDecl CMP9.rows_done._proof_58
+adding thmDecl CMP9.rows_done._proof_108
+adding thmDecl CMP9.rows_done._proof_72
+adding thmDecl CMP9.rows_done._proof_109
+adding thmDecl CMP9.rows_done._proof_100
+adding thmDecl CMP9.rows_done._proof_99
+adding thmDecl CMP9.rows_done._proof_56
+adding thmDecl CMP9.rows_done._proof_49
+adding thmDecl CMP9.rows_done._proof_65
+adding thmDecl CMP9.rows_done
+PASS
+replaying FullCMP
+adding thmDecl CMP9.grid_increasing._proof_2
+adding thmDecl CMP9.grid_increasing._proof_1
+adding thmDecl CMP9.checked_tail._proof_5
+adding thmDecl CMP9.remaining._proof_1
+adding thmDecl CMP9.remaining._proof_2
+adding thmDecl CMP9.grid_increasing
+adding thmDecl CMP9.checked_tail._proof_9
+adding thmDecl CMP9.checked_tail._proof_6
+adding thmDecl CMP9.checked_tail._proof_2
+adding thmDecl CMP9.checked_tail._proof_8
+adding thmDecl CMP9.checked_tail._proof_7
+adding thmDecl CMP9.checked_tail._proof_4
+adding thmDecl CMP9.checked_tail._proof_1
+adding thmDecl CMP9.checked_tail._proof_3
+adding thmDecl CMP9.checked_tail
+adding thmDecl CMP9.remaining
+adding thmDecl CMP9.all_admissible
+adding thmDecl CMP9.cmp_all
+adding thmDecl CMP9.critical_length
+adding thmDecl CMP9.small
+adding thmDecl CMP9.all_hermite
+adding thmDecl CMP9.all_mixed
+adding thmDecl CMP9.pair.eq_1
+PASS
+replaying Intervals
+adding defnDecl CMP9.EC
+adding thmDecl CMP9.no_pair._proof_1
+adding thmDecl CMP9.no_pair
+adding thmDecl CMP9.hull._proof_2
+adding thmDecl CMP9.hull._proof_1
+adding thmDecl CMP9.hull
+adding thmDecl CMP9.short_set._proof_1
+adding thmDecl CMP9.short_set
+adding thmDecl CMP9.interval_criterion
+PASS
+replaying Unisolvence
+adding thmDecl CMP9.dataMap._proof_1
+adding thmDecl CMP9.hermite_obstruction._proof_6
+adding thmDecl CMP9.node_count._proof_1
+adding defnDecl CMP9.Index
+adding thmDecl CMP9.solve._proof_2
+adding defnDecl CMP9.dataMap
+adding defnDecl CMP9.Hermite
+adding thmDecl CMP9.node_count
+adding thmDecl CMP9.injective
+adding thmDecl CMP9.solve
+adding thmDecl CMP9.hermite_obstruction._proof_5
+adding thmDecl CMP9.hermite_obstruction._proof_3
+adding thmDecl CMP9.hermite_obstruction._proof_4
+adding thmDecl CMP9.hermite_obstruction._proof_2
+adding thmDecl CMP9.hermite_obstruction
+adding thmDecl CMP9.hermite_criterion
+adding thmDecl CMP9.cmp
+PASS
+replaying Statement
+adding thmDecl CMP9.interpolation_theorem
+PASS
+replaying Check
+PASS
+replaying Textbook
+adding defnDecl Textbook.space
+adding defnDecl Textbook.interpolation
+adding defnDecl Textbook.zeroBound
+adding defnDecl Textbook.length
+adding thmDecl Textbook.term._proof_1
+adding defnDecl Textbook.term
+adding defnDecl Textbook.claim
+PASS
+replaying GramBridge
+adding thmDecl Referee.mixed_iff._proof_1
+adding thmDecl Referee.gram_of_test
+adding thmDecl Referee.moments_iff._proof_1
+adding thmDecl Referee.power_moment._proof_1
+adding thmDecl Referee.power_moment._proof_2
+adding thmDecl Referee.power_moment._proof_3
+adding thmDecl Referee.power_moment._proof_5
+adding thmDecl Referee.power_moment._proof_4
+adding thmDecl Referee.power_moment
+adding thmDecl Referee.moments_iff
+adding thmDecl Referee.test_of_free
+adding thmDecl Referee.gram_iff_free
+adding thmDecl Referee.mixed_iff._proof_2
+adding thmDecl Referee.mixed_iff._proof_3
+adding thmDecl Referee.mixed_iff
+PASS
+replaying Correspondence
+adding thmDecl Referee.take._proof_2
+adding thmDecl Referee.take._proof_4
+adding thmDecl Referee.take._proof_3
+adding thmDecl Referee.take._proof_1
+adding thmDecl Referee.take
+adding thmDecl Referee.bound_iff._proof_2
+adding thmDecl Referee.unpack._proof_1
+adding thmDecl Referee.unpack
+adding thmDecl Referee.space_iff
+adding thmDecl Referee.bound_iff._proof_1
+adding thmDecl Referee.bound_iff
+adding thmDecl Referee.length_eq._proof_1
+adding thmDecl Referee.length_eq
+adding thmDecl Textbook.claim.eq_1
+adding thmDecl Referee.interpolation_iff._proof_1
+adding thmDecl Referee.interpolation_iff
+adding thmDecl Referee.arbitrary_set
+adding thmDecl CMP8.Trig.eq_1
+adding thmDecl Textbook.interpolation.eq_1
+adding thmDecl Textbook.term.eq_1
+adding thmDecl Referee.term_eq
+adding thmDecl Textbook.length.eq_1
+adding thmDecl Referee.actual_sum
+adding thmDecl CMP9.EC.eq_1
+adding thmDecl Textbook.space.eq_1
+adding thmDecl CMP9.Hermite.eq_1
+adding thmDecl Referee.critical_length_thm
+PASS
+replaying Endpoints
+adding thmDecl Referee.right_half._proof_7
+adding thmDecl Referee.ratio_seven._proof_1
+adding thmDecl Referee.ratio_seven
+adding defnDecl Referee.score
+adding thmDecl Referee.six_scores._proof_1
+adding thmDecl Referee.right_half._proof_4
+adding thmDecl Referee.right_half._proof_5
+adding thmDecl Referee.right_half._proof_3
+adding thmDecl Referee.right_half._proof_9
+adding thmDecl Referee.right_half._proof_1
+adding thmDecl Referee.right_half._proof_8
+adding thmDecl Referee.right_half._proof_6
+adding thmDecl Referee.right_half._proof_2
+adding thmDecl Referee.right_half
+adding thmDecl Referee.real_iff
+adding thmDecl Referee.order_three_gap._proof_3
+adding thmDecl Referee.order_three_gap._proof_4
+adding thmDecl Referee.previous
+adding thmDecl Referee.three_step
+adding thmDecl Referee.order_three_gap._proof_1
+adding thmDecl Referee.order_three_gap._proof_2
+adding thmDecl Referee.order_three_gap
+adding thmDecl Referee.order_six._proof_1
+adding thmDecl Referee.order_six._proof_2
+adding thmDecl Referee.sign_before._proof_1
+adding thmDecl Referee.sign_before
+adding thmDecl Referee.order_six._proof_3
+adding thmDecl Referee.order_six
+adding thmDecl Referee.mixed_real_iff
+adding thmDecl Referee.at_length._proof_3
+adding thmDecl Referee.fourteen_sign._proof_2
+adding thmDecl Referee.at_length._proof_2
+adding thmDecl Referee.cross
+adding thmDecl Referee.at_length._proof_1
+adding thmDecl Referee.at_length
+adding thmDecl Referee.eleven_sign._proof_1
+adding thmDecl Referee.eleven_sign
+adding thmDecl Referee.actual_block_six._proof_1
+adding thmDecl Referee.actual_block_six
+adding thmDecl Referee.order_fourteen._proof_1
+adding thmDecl Referee.order_fourteen._proof_2
+adding thmDecl Referee.fourteen_sign._proof_1
+adding thmDecl Referee.fourteen_sign
+adding thmDecl Referee.order_fourteen
+adding thmDecl Referee.six_scores
+adding thmDecl Referee.realization
+adding thmDecl Referee.endpoint_classification
+adding thmDecl Referee.all_tail._proof_1
+adding thmDecl Referee.all_tail
+PASS
+replaying Solution
+adding thmDecl CMPChallenge.solution
+PASS
+replaying PublishedCMP
+adding defnDecl PublishedCMP.short
+adding defnDecl PublishedCMP.statement
+adding thmDecl PublishedCMP.geometry
+adding thmDecl PublishedCMP.extract
+adding thmDecl PublishedCMP.closed
+adding thmDecl PublishedCMP.boundary
+adding thmDecl PublishedCMP.uniqueThreshold
+PASS
+replaying BasisAudit
+adding defnDecl PublishedCMP.expansion
+adding thmDecl _private.BasisAudit.0.PublishedCMP.represent
+adding thmDecl PublishedCMP.expansion.eq_1
+adding thmDecl PublishedCMP.zeros._proof_1
+adding defnDecl PublishedCMP.basisSpace
+adding defnDecl PublishedCMP.violation
+adding thmDecl PublishedCMP.basis
+adding thmDecl PublishedCMP.zeros
+PASS
+replaying CheckPublished
+adding thmDecl publishedCMP
+adding thmDecl PublishedCMP.independentForm
+PASS

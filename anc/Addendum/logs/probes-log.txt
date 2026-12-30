@@ -1,0 +1,14 @@
+All 159 tighter brackets pass both shooting and independent inertia.
+All 318 reversed one-sided shooting tests are rejected.
+m 4 screen 0 local 1
+m 6 screen 0 local 2
+m 10 screen 0 local 4
+m 14 screen 0 local 6
+m 152 screen 74 local 1
+m 153 screen 75 local 0
+m 160 screen 79 local 0
+m=6, a=3, b=3: exactly 2 negative poles throughout.
+m 10 one step 1015641812580703639651350 two steps 876701692572123461053395 threshold 1000000000000000000000000
+m 14 one step 1160383500953659953042170 two steps 948079531460363523149460 threshold 1000000000000000000000000
+Unique local b at m=152 is 62.
+Boundary at 152/153 checked explicitly.

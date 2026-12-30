@@ -1,0 +1,18 @@
+Inertia
+
+real	0m24.105s
+user	0m20.046s
+sys	0m3.283s
+Interpolate
+
+real	0m14.370s
+user	0m12.859s
+sys	0m2.778s
+FiniteCS
+'FiniteCS.row_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCS.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCS.positive_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m14.739s
+user	0m14.190s
+sys	0m1.595s

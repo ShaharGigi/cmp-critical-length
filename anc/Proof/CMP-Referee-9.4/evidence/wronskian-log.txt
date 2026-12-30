@@ -1,0 +1,29 @@
+def Referee.Canonical : {s : ℕ} → ℕ → ℕ → (Fin s → RF) → Prop :=
+fun {s} m r u =>
+  ∀ (i : Fin s),
+    Textbook.space m (u i) ∧ (∀ j < r + ↑i, iteratedDeriv j (u i) 0 = 0) ∧ iteratedDeriv (r + ↑i) (u i) 0 ≠ 0
+def Referee.jetBlock : {s : ℕ} → (Fin s → RF) → ℕ → ℝ → Matrix (Fin s) (Fin s) ℝ :=
+fun {s} u r x i j => iteratedDeriv (r + ↑i) (u j) x
+def Referee.wronskian : {s : ℕ} → (Fin s → RF) → ℝ → ℝ :=
+fun {s} u x => (Referee.jetBlock u 0 x).det
+Referee.canonical_exists {m r s : ℕ} (he : r + s = 2 * m + 2) : ∃ u, Referee.Canonical m r u
+Referee.wronskian_iff {m r s : ℕ} {x : ℝ} {u : Fin s → RF} (he : r + s = 2 * m + 2) (h : Referee.Canonical m r u)
+  (hx : 0 < x) : Referee.wronskian u x ≠ 0 ↔ Free (m + 1) r s x
+Referee.wronskian_at_or_before {m r s : ℕ} {x : ℝ} {u : Fin s → RF} (he : r + s = 2 * m + 2)
+  (h : Referee.Canonical m r u) (hx : 0 < x) (hu : x ≤ Textbook.length m) :
+  Referee.wronskian u x = 0 ↔ x = Textbook.length m ∧ (r = 1 ∨ s = 1)
+Referee.cmp_wronskians {m r s : ℕ} {x : ℝ} {u : Fin s → RF} (he : r + s = 2 * m + 2) (hj : m < r)
+  (h : Referee.Canonical m r u) (hx : 0 < x) (hu : x ≤ Textbook.length m) :
+  Referee.wronskian u x = 0 ↔ x = Textbook.length m ∧ r = 2 * m + 1
+'Referee.canonical_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.wronskian_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.wronskian_at_or_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.cmp_wronskians' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Referee.trailing : {m : ℕ} → (Fin (2 * m + 2) → RF) → (r : ℕ) → Fin (2 * m + 2 - r) → RF :=
+fun {m} v r i => v ⟨r + ↑i, ⋯⟩
+Referee.first_wronskian {m : ℕ} {v : Fin (2 * m + 2) → RF} (hv : Referee.Canonical m 0 v) :
+  IsLeast {t | 0 < t ∧ ∃ j, m < j ∧ j ≤ 2 * m + 1 ∧ Referee.wronskian (Referee.trailing v j) t = 0}
+      (Textbook.length m) ∧
+    ∀ (j : ℕ),
+      m < j → j ≤ 2 * m + 1 → (Referee.wronskian (Referee.trailing v j) (Textbook.length m) = 0 ↔ j = 2 * m + 1)
+'Referee.first_wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]

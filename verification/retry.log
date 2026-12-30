@@ -1,0 +1,9 @@
+Checking TablePiece15
+TablePiece15 verified
+Checking TableDone
+TableDone verified
+Checking FiniteAudit
+'FiniteAudit.coverage' depends on axioms: [propext, Quot.sound]
+'FiniteAudit.integer_tests' does not depend on any axioms
+'FiniteAudit.tail_rate' does not depend on any axioms
+FiniteAudit verified

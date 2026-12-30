@@ -1,0 +1,1 @@
+318 integer root bounds checked, 3790 splits fit, 2451 remaining, 136555 matching signs

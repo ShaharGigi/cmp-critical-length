@@ -1,0 +1,1193 @@
+CMP-Referee-9.4 · 272 files match the manifest.
+CMP-Verification-9 · 176 files match the manifest.
+Fresh Lean, statement, arithmetic and normalized timing logs agree.
+surface-log.txt · 16 axiom reports match.
+wronskian-log.txt · 5 axiom reports match.
+All 32 direct Mathlib imports, the object order and 11 replay axiom reports agree.
+All 138 original and four additional modules occur in kernel replay order.
+osc-log.txt · 25 axiom reports match.
+17 auxiliary modules, 389 checked declarations and 25 replay reports agree.
+hl-log.txt · 15 axiom reports match.
+Hermite-Lindemann replay agrees on all six modules, 30 declarations and 15 reports.
+All 2,451 local pairs and both score summaries agree.
+This checks recorded evidence only. Use verify.sh to rebuild.
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Imports.lean
+Checking Transfer.lean
+Checking Estimates.lean
+Checking Slit.lean
+Checking Leakage.lean
+Checking Combined.lean
+Checking Width.lean
+Checking Gap.lean
+Checking Quant.lean
+Checking Spacing.lean
+Checking Rigidity.lean
+Checking Expansion.lean
+Checking Critical.lean
+Checking Flip.lean
+Checking Transition.lean
+Checking Edge.lean
+Checking Cells.lean
+Checking Inertia.lean
+Checking Narrow.lean
+Checking Ten.lean
+Checking OrderFive.lean
+Checking Cubic.lean
+Checking Caps.lean
+Checking Envelopes.lean
+Checking Factors.lean
+Checking Interpolate.lean
+Checking Threshold.lean
+Checking Bridge.lean
+Checking Pairs.lean
+Checking AllLoss.lean
+Checking Cheb.lean
+Checking Products.lean
+Checking Cardinal.lean
+Checking Mass.lean
+Checking Assembly.lean
+Checking RootData.lean
+Checking Balls.lean
+Checking Spherical.lean
+Checking Lommel.lean
+Checking CompactMode.lean
+Checking Jacobi.lean
+Checking Resolution.lean
+Checking Green.lean
+Checking Sections.lean
+Checking Legendre.lean
+Checking FourierStep.lean
+Checking Compression.lean
+Checking PolySpan.lean
+Checking Concrete.lean
+Checking Finish.lean
+Checking RootMass.lean
+Checking Geometry.lean
+Checking Jets.lean
+Checking Endpoint.lean
+Checking LegNorm.lean
+Checking LegBasis.lean
+Checking LegDensity.lean
+Checking Physical.lean
+Checking FourierConclusion.lean
+Checking Check6.lean
+'Audit75.diagonal_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit75.offdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit75.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit75.centered_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit75.singleton_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit75.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit75.phase_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.exp82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.exp42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.large_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.small_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.shifted_slit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.interior_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.flip_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.qpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit75.pole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit75.transfer_from_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit76.no_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit76.cube_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit76.contact_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit76.separating_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit76.projection_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit76.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit76.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit76.survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit76.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.half_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.slit_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Constants75.many_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.rank_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.contact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.two_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.witness_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.sample_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.optimal_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.spaced_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.information_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.boundary_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.Fourier_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.log_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next76.relative_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.moment_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.transfer_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.rayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.cross_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.flip_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.simple_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.negative_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.cluster_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.certificate_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.exact_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.near_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.cubic_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.tail_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.alternate_slit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.tail_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.jac_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.exp07' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.edge_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.edge_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.slit_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.exp_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Next75.Grid.compact_rows' depends on axioms: [propext]
+'Next75.Grid.compact_bound' depends on axioms: [propext]
+'SplitTest.positive_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.move_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.cancel_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.krylov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.green_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.energy_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.pivot_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.riccati_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.negative_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.barrier_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.band_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.ten_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.ten_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.ten_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.order_five_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.order_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitTest.scalar_shortcut_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCheck.pair_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCheck.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCheck.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCheck.cubic_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCheck.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCheck.cubic_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicCheck.trace_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.Caps.covers' depends on axioms: [propext, Quot.sound]
+'CMP.Caps.rate' does not depend on any axioms
+'CMP.Caps.start' does not depend on any axioms
+'CMP.Caps.run2' does not depend on any axioms
+'CMP.Caps.run50' does not depend on any axioms
+'CMP.Caps.run100' does not depend on any axioms
+'CMP.Caps.run150' does not depend on any axioms
+'CMP.Caps.run200' does not depend on any axioms
+'CMP.Caps.run250' does not depend on any axioms
+'CMP.Caps.run300' does not depend on any axioms
+'CMP.Caps.run350' does not depend on any axioms
+'CMP.Caps.run400' does not depend on any axioms
+'CMP.Caps.run450' does not depend on any axioms
+'CMP.Caps.finite_range' depends on axioms: [propext, Quot.sound]
+'CMP.F_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.F_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.F_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.geometric_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.negative_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.positive_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.positive_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.exterior_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.trial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.oscillation_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.oscillation_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.row_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.positive_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.decay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.strict_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP.from_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.d_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.nd' depends on axioms: [propext]
+'Audit.nd'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.fac_eq' does not depend on any axioms
+'Audit.sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.F_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.A_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.B_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.T_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.S_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.pairprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.lmin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.g_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.apos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.A_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.r_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.n_eq' depends on axioms: [propext, Quot.sound]
+'Audit.d_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.bpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.B_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.F_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.ncap' depends on axioms: [propext, Quot.sound]
+'Audit.F_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.T_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.A_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.B_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.T_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.E_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.all_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.all_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.trig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.suppress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.rp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.gp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Gp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.sigbounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.yn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.plen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.negOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.posOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.factprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.bprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.minus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Q_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.A_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.B_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.S_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.root_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.root_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.mirror_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Balls.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Balls.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Balls.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Balls.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Balls.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Balls.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Balls.tight_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Balls.floor_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Balls.mul_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.odd_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.odd_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.odd_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.odd_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.major_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.coeff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.rec_sph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.sph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.sph_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.wp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.ws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.lommel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.flux_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.norm_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.zero_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.wave_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.wave_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.coord_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.apply_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.trivial_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.pole_of_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.inverse_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.V_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.V_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.same_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.pole_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.diagonal_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.spectral_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.resolvent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.inverse_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Jacobi.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.lp0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.link_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.link_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.rank_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.rank_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.part_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.part_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.part_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.sect_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.sect_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.sect_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.nc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.dstep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.deriv_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.deriv_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.hasP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.contP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.prim_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.prim_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.primitive_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.advance_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.kernel_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.kernel_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.primitive_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.base_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.run_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.null_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Poly.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Poly.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Poly.Fits.widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Poly.Fits.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Poly.Fits.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Poly.Fits.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Poly.Fits.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Poly.Fits.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Poly.prod_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Poly.cheb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Poly.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Poly.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Layout.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Layout.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Layout.positive_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Layout.summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Layout.signed_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.mix_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.root_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.half_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.reverse_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.forward_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Geometry.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Geometry.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Geometry.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Geometry.z_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Geometry.win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Geometry.neg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Geometry.cancel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Geometry.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Geometry.lower_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.freq_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.freq_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.transform_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.zero_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.jet_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.split_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.paired_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.part_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.jet_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.realP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.primP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.avgP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.leg_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.off_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.normP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.sc_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.ip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.ip_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.ip_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.unit_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.xp_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.poly_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.full_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.legendre_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.physical_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.nonzero_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.multiplied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP6.Fourier.fourier_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BesselODE.lean
+Checking SturmComparison.lean
+Checking RootGaps.lean
+Checking RootOrder.lean
+Checking FirstRoots.lean
+Checking TrialVector.lean
+Checking RootBlocks.lean
+Checking ConcreteGeometry.lean
+Checking Growing.lean
+Checking CubicFlux.lean
+Checking CubicSquare.lean
+Checking CubicPower.lean
+Checking AnalyticRange.lean
+Checking EndpointShift.lean
+Checking MixedEndpoint.lean
+Checking SectionTheorem.lean
+Checking PhasePolynomial.lean
+Checking IndependentJets.lean
+Checking MixedGram.lean
+Checking Check7.lean
+'CMP7.series_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.F_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.U_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.V_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.V_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.V_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.Sol.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.Sol.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.u_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.sine_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.far_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.local_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.next_ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.succRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.root_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.root_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.root_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.step_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.all_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.pi_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.F_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.order_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.xi_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.y0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.yp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.ylim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.yrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.wr_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.rows' does not depend on any axioms
+'CMP7.trial_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.trial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.between_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.regular_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.choose_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.tail_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.growing_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.growing_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.no_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.flux_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.flux_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.flux_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.regular_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.cubic_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.unique_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.cubic_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.cubic_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.cubic_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.mixed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.component_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.moment_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.mixed_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.shift_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.shift_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.prim_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.right_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.back_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.back_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.back_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.prim_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.lose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.move_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.unwind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.nontrivial_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.endpoint_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.section_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.section_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.jets_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.sections_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.mixed_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.cont_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.eval_pol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.poly_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.pack_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.pack_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.family_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.pc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.family_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.gram_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.even_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.mixed_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.mixed_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP7.all_mixed_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FactorJets.lean
+Checking PurePhase.lean
+Checking BoundaryWave.lean
+Checking ClearedColumns.lean
+Checking RowTest.lean
+Checking HermiteMap.lean
+Checking PlaneWave.lean
+Checking BesselTransform.lean
+Checking PureEndpoint.lean
+Checking WaveSpace.lean
+Checking AllSplits.lean
+Checking HermiteData.lean
+Checking RolleStep.lean
+Checking CountZeros.lean
+Checking RolleFlag.lean
+Checking CriticalWindow.lean
+Checking Trigonometric.lean
+Checking IntegerShooting.lean
+Checking RootTable.lean
+Checking FiniteGeometry.lean
+Checking CountTable.lean
+Checking ClassicalCMP.lean
+Checking Check8.lean
+'CMP8.ltInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.t_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.w_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.d_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.cancel_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.cancel_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.cancel_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.has_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.low_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.low_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.low_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.low_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.low_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.smooth_pev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.smooth_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.term_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.one_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.lone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.both_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.wave_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.unique_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.low_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.low_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.low_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.low_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.low_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.low_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.shifted_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.trig_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.wave_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.col_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.leg_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.leg_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.leg_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.lift_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.column_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.dens_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.dens_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.combined_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.combo_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.at_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.at_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.col_ip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.dens_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.gram_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.test_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.val_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.zero_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.vanish_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.base_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.hermite_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.hermite_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.even_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.mixed_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.mixed_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.u0_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.kernel_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.transform_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.rem_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.rem_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.trans_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.trans_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.dzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.d_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.jet_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.pure_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.pure_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.pure_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.pure_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.pure_at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.pure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.member_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.wave_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.add_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.scale_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.member_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.member_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.low_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.member_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.member_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.member_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.member_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.real_derivs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.auto_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.odd_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.reverse_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.half_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.r_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.r_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.r_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.r_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.jets_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.r_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.pivot_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.sm_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.hasd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.sm_wr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.d_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.d_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.wr_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.wr_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.wr_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.wr_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.wr_adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.rolle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.z_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.z_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.z_prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.z_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.z_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.jet_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.pivot_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.lift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.reduce_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.count_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.window_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.open_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.real_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.obstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.critical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.analytic_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.cmp_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.of_trig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.project_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.to_trig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.trig_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.length_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.trig_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.cross_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.tail_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.up_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.lo_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.from_runs' depends on axioms: [propext, Quot.sound]
+'CMP8.all_brackets' does not depend on any axioms
+'CMP8.bracket10000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.final_rows' depends on axioms: [propext]
+'CMP8.make_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.fitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.range153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.from_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.left_count' depends on axioms: [propext]
+'CMP8.gamma_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.bessel_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.bessel_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.bessel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.first_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.cmp_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP8.cmp_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GapGrid.lean
+Checking IntervalTest.lean
+Checking LocalSpacing.lean
+Checking PoleFrame.lean
+Checking BoxBounds.lean
+Checking BoxCheb.lean
+Checking BoxCardinal.lean
+Checking BoxMass.lean
+Checking SeriesLoss.lean
+Checking Location.lean
+Checking BoxCompression.lean
+Checking TablePiece0.lean
+Checking TablePiece1.lean
+Checking TablePiece2.lean
+Checking TablePiece3.lean
+Checking TablePiece4.lean
+Checking TablePiece5.lean
+Checking TablePiece6.lean
+Checking TablePiece7.lean
+Checking TablePiece8.lean
+Checking TablePiece9.lean
+Checking TablePiece10.lean
+Checking TablePiece11.lean
+Checking TablePiece12.lean
+Checking TablePiece13.lean
+Checking TablePiece14.lean
+Checking TablePiece15.lean
+Checking TablePiece16.lean
+Checking TablePiece17.lean
+Checking TableDone.lean
+Checking FullCMP.lean
+Checking Intervals.lean
+Checking Unisolvence.lean
+Checking Statement.lean
+Checking Check.lean
+'CMP9.gpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.gpile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.gapPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.gapOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.speed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.pi_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.uniform_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.fromScan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.gPi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.xp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.Xp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.rp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.ep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.wp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.fw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.bw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Fr.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Fr.map_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Kpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Fr.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.eval_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.eval_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.neg_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.negative_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.eval_cf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.positive_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.arg_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.cheb_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.canceled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.scaled_wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.cost_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.tlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.zp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.neg_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.forward_est' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.bp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.backward_est' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.sum_est' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.s_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.enum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.Frame.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.part0_2' depends on axioms: [propext]
+'CMP9.part1_4' depends on axioms: [propext]
+'CMP9.part1_7' depends on axioms: [propext]
+'CMP9.part1_10' depends on axioms: [propext]
+'CMP9.part1_13' depends on axioms: [propext]
+'CMP9.part1_16' depends on axioms: [propext]
+'CMP9.part1_19' depends on axioms: [propext]
+'CMP9.part1_22' depends on axioms: [propext]
+'CMP9.part1_25' depends on axioms: [propext]
+'CMP9.part1_28' depends on axioms: [propext]
+'CMP9.part1_31' depends on axioms: [propext]
+'CMP9.part1_34' depends on axioms: [propext]
+'CMP9.part1_37' depends on axioms: [propext]
+'CMP9.part2_40' depends on axioms: [propext]
+'CMP9.part2_43' depends on axioms: [propext]
+'CMP9.part2_46' depends on axioms: [propext]
+'CMP9.part2_49' depends on axioms: [propext]
+'CMP9.part3_52' depends on axioms: [propext]
+'CMP9.part3_55' depends on axioms: [propext]
+'CMP9.part3_58' depends on axioms: [propext]
+'CMP9.part4_61' depends on axioms: [propext]
+'CMP9.part4_64' depends on axioms: [propext]
+'CMP9.part4_67' depends on axioms: [propext]
+'CMP9.part5_69' depends on axioms: [propext]
+'CMP9.part5_72' depends on axioms: [propext]
+'CMP9.part5_75' depends on axioms: [propext]
+'CMP9.part6_76' depends on axioms: [propext]
+'CMP9.part6_79' depends on axioms: [propext]
+'CMP9.part7_82' depends on axioms: [propext]
+'CMP9.part7_85' depends on axioms: [propext]
+'CMP9.part8_87' depends on axioms: [propext]
+'CMP9.part8_90' depends on axioms: [propext]
+'CMP9.part9_92' depends on axioms: [propext]
+'CMP9.part9_95' depends on axioms: [propext]
+'CMP9.part10_97' depends on axioms: [propext]
+'CMP9.part10_100' depends on axioms: [propext]
+'CMP9.part11_102' depends on axioms: [propext]
+'CMP9.part11_105' depends on axioms: [propext]
+'CMP9.part12_107' depends on axioms: [propext]
+'CMP9.part12_110' depends on axioms: [propext]
+'CMP9.part13_112' depends on axioms: [propext]
+'CMP9.part13_115' depends on axioms: [propext]
+'CMP9.part14_117' depends on axioms: [propext]
+'CMP9.part14_120' depends on axioms: [propext]
+'CMP9.part15_122' depends on axioms: [propext]
+'CMP9.part15_125' depends on axioms: [propext]
+'CMP9.part16_128' depends on axioms: [propext]
+'CMP9.part16_131' depends on axioms: [propext]
+'CMP9.part16_134' depends on axioms: [propext]
+'CMP9.part17_136' depends on axioms: [propext]
+'CMP9.part17_139' depends on axioms: [propext]
+'CMP9.part17_142' depends on axioms: [propext]
+'CMP9.part17_145' depends on axioms: [propext]
+'CMP9.part17_148' depends on axioms: [propext]
+'CMP9.part17_151' depends on axioms: [propext]
+'CMP9.rows_done' depends on axioms: [propext, Quot.sound]
+'CMP9.grid_increasing' depends on axioms: [propext, Quot.sound]
+'CMP9.checked_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.all_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.all_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.all_hermite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.cmp_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.critical_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.short_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.interval_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.node_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.hermite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.hermite_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.interpolation_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+771 distinct Lean results, 143 added in revision 9
+6040 local gap steps, 2451 pairs, 17147 blocks, 2448 pairs use the 3.36 bound
+Maximum certified ratio 0.990280466770057042817432 at (m,a,b,p) (6, 3, 3, 0)
+Replacing the local table by 3.1415 steps leaves 69 unresolved pairs
+Finite range: 6400 pairs, 6241 with b >= 2, 159 cubic cross-checks
+318 integer root bounds checked, 3790 splits fit, 2451 remaining, 136555 matching signs
+
+same 6400 cases, 354160 signs, 0 changed, 0 changed counts, max q 20 precision (256, 3792)
+offset 6400 cases, 354160 signs, 44 changed, 0 changed counts, max q 20 precision (256, 3792)
+extra 9225 cases, 979215 signs, max q 30
+
+487925049/67108864 -1546 -1545 units of 10^-10
+975850099/134217728 1524 1525 units of 10^-10
+decimal display only 7.270649805665016 7.270649813115597
+
+2 10 5 0.790191882389
+11 30 11 0.353077483529
+31 62 32 0.302186646148
+63 499 63 0.500826441636
+eta 0.966778535945403 start 0.3282471028321895
+All recorded checks passed.
+Checking Textbook.lean
+Checking GramBridge.lean
+Checking Correspondence.lean
+Checking Endpoints.lean
+Checking SharpTest.lean
+Checking Limit1.lean
+Checking Limit2.lean
+Checking Limit3.lean
+Checking Limit4.lean
+Checking Limit5.lean
+Checking Limit6.lean
+Checking Limit7.lean
+Checking Limit8.lean
+Checking Limit9.lean
+Checking Limit10.lean
+Checking Limit11.lean
+Checking Limit12.lean
+Checking Limit13.lean
+Checking Limit14.lean
+Checking Limit15.lean
+Checking Limit16.lean
+Checking Limit17.lean
+Checking LimitDone.lean
+Checking Attainment.lean
+CMP-Referee-9.4 · 272 files match the manifest.
+CMP-Verification-9 · 176 files match the manifest.
+Fresh Lean, statement, arithmetic and normalized timing logs agree.
+surface-log.txt · 16 axiom reports match.
+wronskian-log.txt · 5 axiom reports match.
+All 32 direct Mathlib imports, the object order and 11 replay axiom reports agree.
+All 138 original and four additional modules occur in kernel replay order.
+osc-log.txt · 25 axiom reports match.
+17 auxiliary modules, 389 checked declarations and 25 replay reports agree.
+hl-log.txt · 15 axiom reports match.
+Hermite-Lindemann replay agrees on all six modules, 30 declarations and 15 reports.
+All 2,451 local pairs and both score summaries agree.
+This checks recorded evidence only. Use verify.sh to rebuild.
+Imports.olean  checked 0  skipped 0
+Transfer.olean  checked 8  skipped 0
+Estimates.olean  checked 10  skipped 0
+Slit.olean  checked 14  skipped 0
+Leakage.olean  checked 3  skipped 0
+Combined.olean  checked 32  skipped 0
+Width.olean  checked 7  skipped 0
+Gap.olean  checked 2  skipped 0
+Quant.olean  checked 6  skipped 0
+Spacing.olean  checked 2  skipped 0
+Rigidity.olean  checked 4  skipped 0
+Expansion.olean  checked 13  skipped 5
+Critical.olean  checked 5  skipped 0
+Flip.olean  checked 5  skipped 4
+Transition.olean  checked 5  skipped 0
+Edge.olean  checked 12  skipped 0
+Cells.olean  checked 13  skipped 35
+Inertia.olean  checked 9  skipped 0
+Narrow.olean  checked 9  skipped 0
+Ten.olean  checked 13  skipped 0
+OrderFive.olean  checked 21  skipped 19
+Cubic.olean  checked 9  skipped 0
+Caps.olean  checked 56  skipped 22
+Envelopes.olean  checked 7  skipped 0
+Factors.olean  checked 9  skipped 0
+Interpolate.olean  checked 3  skipped 0
+Threshold.olean  checked 12  skipped 0
+Bridge.olean  checked 67  skipped 18
+Pairs.olean  checked 31  skipped 0
+AllLoss.olean  checked 19  skipped 0
+Cheb.olean  checked 21  skipped 8
+Products.olean  checked 38  skipped 0
+Cardinal.olean  checked 32  skipped 6
+Mass.olean  checked 16  skipped 0
+Assembly.olean  checked 17  skipped 0
+RootData.olean  checked 12  skipped 0
+Balls.olean  checked 9  skipped 0
+Spherical.olean  checked 34  skipped 9
+Lommel.olean  checked 25  skipped 4
+CompactMode.olean  checked 1  skipped 0
+Excluded unsafe axiom record LinearMap.id._at.CMP6.Jacobi.L._spec_1
+Jacobi.olean  checked 32  skipped 8
+Resolution.olean  checked 12  skipped 0
+Excluded unsafe axiom record Finset.sum._at.CMP6.Jacobi.eval._spec_1
+Excluded unsafe axiom record Multiset.sum._at.CMP6.Jacobi.eval._spec_2
+Green.olean  checked 22  skipped 10
+Sections.olean  checked 34  skipped 0
+Legendre.olean  checked 33  skipped 10
+FourierStep.olean  checked 24  skipped 0
+Compression.olean  checked 34  skipped 5
+PolySpan.olean  checked 17  skipped 0
+Concrete.olean  checked 43  skipped 0
+Excluded unsafe axiom record Finset.sum._at.CMP6.mix._spec_1
+Finish.olean  checked 9  skipped 9
+RootMass.olean  checked 11  skipped 3
+Geometry.olean  checked 59  skipped 6
+Jets.olean  checked 13  skipped 2
+Endpoint.olean  checked 14  skipped 0
+Repeated identical theorem CMP6.Fourier.primitive.eq_1
+Repeated identical theorem CMP6.Fourier.moment.eq_1
+LegNorm.olean  checked 18  skipped 0
+Excluded unsafe axiom record CMP6.Fourier.cut._elambda_1
+LegBasis.olean  checked 25  skipped 7
+LegDensity.olean  checked 11  skipped 0
+Physical.olean  checked 4  skipped 0
+FourierConclusion.olean  checked 6  skipped 0
+Check6.olean  checked 0  skipped 0
+BesselODE.olean  checked 16  skipped 0
+SturmComparison.olean  checked 16  skipped 0
+RootGaps.olean  checked 2  skipped 0
+RootOrder.olean  checked 18  skipped 2
+FirstRoots.olean  checked 16  skipped 0
+TrialVector.olean  checked 12  skipped 17
+RootBlocks.olean  checked 14  skipped 0
+ConcreteGeometry.olean  checked 8  skipped 0
+Growing.olean  checked 11  skipped 0
+CubicFlux.olean  checked 7  skipped 0
+CubicSquare.olean  checked 7  skipped 0
+CubicPower.olean  checked 5  skipped 0
+AnalyticRange.olean  checked 20  skipped 0
+EndpointShift.olean  checked 25  skipped 0
+MixedEndpoint.olean  checked 17  skipped 0
+SectionTheorem.olean  checked 11  skipped 0
+PhasePolynomial.olean  checked 17  skipped 5
+Excluded unsafe axiom record Multiset.sum._at.CMP7.Pev._spec_8
+Excluded unsafe axiom record RingHom.id._at.CMP7.Pev._spec_2
+Excluded unsafe axiom record Polynomial.sum._at.CMP7.Pev._spec_4
+Excluded unsafe axiom record Polynomial.eval._at.CMP7.Pev._spec_1
+Excluded unsafe axiom record Polynomial.coeff._at.CMP7.Pev._spec_6
+Excluded unsafe axiom record Finset.sum._at.CMP7.Pev._spec_7
+Excluded unsafe axiom record Polynomial.support._at.CMP7.Pev._spec_5
+Excluded unsafe axiom record Polynomial.definition.«_@».Mathlib.Algebra.Polynomial.Eval.Defs._hyg.134._at.CMP7.Pev._spec_3
+IndependentJets.olean  checked 14  skipped 24
+MixedGram.olean  checked 14  skipped 0
+Check7.olean  checked 0  skipped 0
+FactorJets.olean  checked 23  skipped 8
+PurePhase.olean  checked 21  skipped 0
+BoundaryWave.olean  checked 16  skipped 0
+ClearedColumns.olean  checked 21  skipped 0
+RowTest.olean  checked 10  skipped 0
+HermiteMap.olean  checked 16  skipped 0
+PlaneWave.olean  checked 8  skipped 0
+BesselTransform.olean  checked 8  skipped 0
+PureEndpoint.olean  checked 10  skipped 0
+WaveSpace.olean  checked 14  skipped 0
+AllSplits.olean  checked 23  skipped 0
+HermiteData.olean  checked 19  skipped 0
+RolleStep.olean  checked 25  skipped 0
+CountZeros.olean  checked 25  skipped 0
+RolleFlag.olean  checked 26  skipped 0
+CriticalWindow.olean  checked 18  skipped 0
+Trigonometric.olean  checked 14  skipped 0
+IntegerShooting.olean  checked 31  skipped 22
+RootTable.olean  checked 25  skipped 183
+FiniteGeometry.olean  checked 19  skipped 0
+CountTable.olean  checked 7  skipped 7
+ClassicalCMP.olean  checked 22  skipped 0
+Check8.olean  checked 0  skipped 0
+GapGrid.olean  checked 2  skipped 308
+IntervalTest.olean  checked 42  skipped 57
+LocalSpacing.olean  checked 30  skipped 3
+PoleFrame.olean  checked 50  skipped 4
+BoxBounds.olean  checked 29  skipped 3
+BoxCheb.olean  checked 13  skipped 0
+BoxCardinal.olean  checked 24  skipped 0
+BoxMass.olean  checked 20  skipped 0
+SeriesLoss.olean  checked 7  skipped 0
+Repeated identical theorem CMP9.pos.eq_1
+Location.olean  checked 11  skipped 0
+BoxCompression.olean  checked 12  skipped 0
+TablePiece0.olean  checked 2  skipped 0
+TablePiece1.olean  checked 24  skipped 0
+TablePiece2.olean  checked 8  skipped 0
+TablePiece3.olean  checked 6  skipped 0
+TablePiece4.olean  checked 6  skipped 0
+TablePiece5.olean  checked 6  skipped 0
+TablePiece6.olean  checked 4  skipped 0
+TablePiece7.olean  checked 4  skipped 0
+TablePiece8.olean  checked 4  skipped 0
+TablePiece9.olean  checked 4  skipped 0
+TablePiece10.olean  checked 4  skipped 0
+TablePiece11.olean  checked 4  skipped 0
+TablePiece12.olean  checked 4  skipped 0
+TablePiece13.olean  checked 4  skipped 0
+TablePiece14.olean  checked 4  skipped 0
+TablePiece15.olean  checked 4  skipped 0
+TablePiece16.olean  checked 6  skipped 0
+TablePiece17.olean  checked 12  skipped 0
+TableDone.olean  checked 110  skipped 0
+FullCMP.olean  checked 23  skipped 0
+Intervals.olean  checked 9  skipped 0
+Unisolvence.olean  checked 17  skipped 0
+Statement.olean  checked 1  skipped 0
+Check.olean  checked 0  skipped 0
+Textbook.olean  checked 7  skipped 0
+GramBridge.olean  checked 15  skipped 0
+Correspondence.olean  checked 27  skipped 0
+Endpoints.olean  checked 49  skipped 3
+Modules 142  checked 2291  unsafe/partial skipped 836
+Of the skipped records, 13 are unsafe axiom records
+CMP9.cmp  #[propext, Quot.sound, Classical.choice]
+CMP9.critical_length  #[propext, Quot.sound, Classical.choice]
+CMP9.all_hermite  #[propext, Quot.sound, Classical.choice]
+CMP9.interpolation_theorem  #[propext, Quot.sound, Classical.choice]
+Referee.critical_length_thm  #[propext, Quot.sound, Classical.choice]
+Referee.gram_iff_free  #[propext, Quot.sound, Classical.choice]
+Referee.endpoint_classification  #[propext, Quot.sound, Classical.choice]
+Referee.mixed_real_iff  #[propext, Quot.sound, Classical.choice]
+Referee.arbitrary_set  #[propext, Quot.sound, Classical.choice]
+Referee.realization  #[propext, Quot.sound, Classical.choice]
+Referee.all_tail  #[propext, Quot.sound, Classical.choice]
+Checking OscWave.lean
+Checking OscFrame.lean
+Checking OscWeight.lean
+Checking OscDictionary.lean
+Checking OscGram.lean
+Checking OscSign.lean
+Checking OscLeading.lean
+Checking OscExact.lean
+Checking OscMinor.lean
+Checking OscODE.lean
+Checking OscPolynomial.lean
+Checking OscRoots.lean
+Checking OscFive.lean
+Checking OscReal.lean
+Checking OscResults.lean
+Checking OscFinite.lean
+Checking OscSignTest.lean
+Hankel and endpoint checks completed.
+Checking HLOrbit.lean
+Checking HLPolynomial.lean
+Checking HLBound.lean
+Checking HLTrace.lean
+Checking HLLindemann.lean
+Checking HLClosed.lean
+Hermite-Lindemann and unconditional endpoint checks completed.
+Lean checks completed.
+'Scaled.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaled.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaled.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaled.polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+Scaled.olean  checked 13  skipped 0
+Modules 1  checked 13  unsafe/partial skipped 0
+Of the skipped records, 0 are unsafe axiom records
+Scaled.criterion  #[propext, Quot.sound, Classical.choice]
+Scaled.closed  #[propext, Quot.sound, Classical.choice]
+Scaled.dilation  #[propext, Quot.sound, Classical.choice]
+Scaled.jets_iff  #[propext, Quot.sound, Classical.choice]
+Scaled.push  #[propext, Quot.sound, Classical.choice]
+Scaled.pull  #[propext, Quot.sound, Classical.choice]
+Scaled.moments  #[propext, Quot.sound, Classical.choice]
+Scaled.polynomials  #[propext, Quot.sound, Classical.choice]

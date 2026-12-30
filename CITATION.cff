@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+license: Apache-2.0
+message: "Please cite the accompanying preprint when referring to the mathematical results."
+title: "The critical length of polynomial multiples of sine and cosine: Lean verification materials"
+authors:
+  - family-names: Gigi
+    given-names: Shahar
+preferred-citation:
+  type: unpublished
+  license: CC-BY-4.0
+  authors:
+    - family-names: Gigi
+      given-names: Shahar
+  title: "The critical length of polynomial multiples of sine and cosine: An interpolation proof of the Carnicer–Mainar–Peña conjecture"
+  year: 2026

@@ -1,0 +1,21 @@
+All 159 proposed centers match exact bisection to the preceding grid point.
+GapGrid.lean: identical
+TablePiece0.lean: identical
+TablePiece1.lean: identical
+TablePiece2.lean: identical
+TablePiece3.lean: identical
+TablePiece4.lean: identical
+TablePiece5.lean: identical
+TablePiece6.lean: identical
+TablePiece7.lean: identical
+TablePiece8.lean: identical
+TablePiece9.lean: identical
+TablePiece10.lean: identical
+TablePiece11.lean: identical
+TablePiece12.lean: identical
+TablePiece13.lean: identical
+TablePiece14.lean: identical
+TablePiece15.lean: identical
+TablePiece16.lean: identical
+TablePiece17.lean: identical
+TableDone.lean: identical

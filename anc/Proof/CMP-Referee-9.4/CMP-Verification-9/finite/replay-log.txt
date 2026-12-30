@@ -1,0 +1,17 @@
+through 10 25 cases; 128 bits; 0.03 s
+through 20 100 cases; 256 bits; 0.04 s
+through 30 225 cases; 256 bits; 0.05 s
+through 40 400 cases; 320 bits; 0.17 s
+through 50 625 cases; 800 bits; 0.38 s
+through 60 900 cases; 480 bits; 0.52 s
+through 70 1225 cases; 1120 bits; 1.55 s
+through 80 1600 cases; 640 bits; 2.79 s
+through 90 2025 cases; 1440 bits; 6.45 s
+through 100 2500 cases; 800 bits; 11.3 s
+through 110 3025 cases; 1760 bits; 23.66 s
+through 120 3600 cases; 1920 bits; 38.49 s
+through 130 4225 cases; 2080 bits; 64.71 s
+through 140 4900 cases; 2240 bits; 106.32 s
+through 150 5625 cases; 2400 bits; 170.91 s
+through 160 6400 cases; 2560 bits; 253.71 s
+identical

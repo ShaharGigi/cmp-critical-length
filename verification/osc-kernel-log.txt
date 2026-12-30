@@ -1,0 +1,63 @@
+OscWave.olean  checked 30  skipped 0
+OscFrame.olean  checked 28  skipped 0
+Excluded unsafe axiom record Finset.prod._at.Osc.scale._spec_1
+Excluded unsafe axiom record Nat.cast._at.Osc.down._spec_1
+Excluded unsafe axiom record Multiset.prod._at.Osc.scale._spec_2
+OscWeight.olean  checked 24  skipped 20
+OscDictionary.olean  checked 18  skipped 0
+Excluded unsafe axiom record Finset.sum._at.Osc.rf._spec_1
+OscGram.olean  checked 13  skipped 8
+OscSign.olean  checked 11  skipped 0
+OscLeading.olean  checked 18  skipped 4
+OscExact.olean  checked 15  skipped 0
+OscMinor.olean  checked 13  skipped 0
+OscODE.olean  checked 6  skipped 0
+Excluded unsafe axiom record RingHomClass.toRingHom._at.Osc.val._spec_6
+Excluded unsafe axiom record MonoidHomClass.toMonoidHom._at.Osc.val._spec_7
+Excluded unsafe axiom record Polynomial.support._at.Osc.val._spec_13
+Excluded unsafe axiom record Algebra.ofId._at.Osc.val._spec_2
+Excluded unsafe axiom record Int.castRingHom._at.Osc.val._spec_3
+Excluded unsafe axiom record Polynomial.sum._at.Osc.val._spec_12
+Excluded unsafe axiom record MulHomClass.toMulHom._at.Osc.val._spec_8
+Excluded unsafe axiom record Polynomial.eval₂AlgHom'._at.Osc.val._spec_5
+Excluded unsafe axiom record Polynomial.aeval._at.Osc.val._spec_1
+Excluded unsafe axiom record Polynomial.eval₂RingHom'._at.Osc.val._spec_9
+Excluded unsafe axiom record Polynomial.eval₂._at.Osc.val._spec_10
+Excluded unsafe axiom record Int.cast._at.Osc.val._spec_4
+Excluded unsafe axiom record Polynomial.coeff._at.Osc.val._spec_14
+Excluded unsafe axiom record Polynomial.definition.«_@».Mathlib.Algebra.Polynomial.Eval.Defs._hyg.134._at.Osc.val._spec_11
+OscPolynomial.olean  checked 33  skipped 43
+OscRoots.olean  checked 5  skipped 0
+OscFive.olean  checked 72  skipped 70
+OscReal.olean  checked 15  skipped 0
+OscResults.olean  checked 17  skipped 0
+OscFinite.olean  checked 5  skipped 0
+Excluded unsafe axiom record Equiv.swap._at.Osc.perm._spec_1
+OscSignTest.olean  checked 66  skipped 1247
+Modules 17  checked 389  unsafe/partial skipped 1392
+Of the skipped records, 19 are unsafe axiom records
+Osc.D0_pos  #[propext, Quot.sound, Classical.choice]
+Osc.constant_ne  #[propext, Quot.sound, Classical.choice]
+Osc.exact_identity  #[propext, Quot.sound, Classical.choice]
+Osc.real_dictionary  #[propext, Quot.sound, Classical.choice]
+Osc.removable  #[Quot.sound, propext, Classical.choice]
+Osc.odd_hankel  #[propext, Quot.sound, Classical.choice]
+Osc.even_hankel  #[propext, Quot.sound, Classical.choice]
+Osc.first_zero  #[propext, Quot.sound, Classical.choice]
+Osc.just_before  #[propext, Quot.sound, Classical.choice]
+Osc.changedEntry  #[propext, Quot.sound, Classical.choice]
+Osc.simple  #[propext, Quot.sound, Classical.choice]
+Osc.det_nonzero  #[propext, Quot.sound, Classical.choice]
+Osc.scaled  #[propext, Quot.sound, Classical.choice]
+Osc.scaled_det  #[propext, Quot.sound, Classical.choice]
+Osc.root_trans  #[propext, Quot.sound, Classical.choice]
+Osc.all_transcendental  #[propext, Quot.sound, Classical.choice]
+Osc.three_formula  #[propext, Quot.sound, Classical.choice]
+Osc.five_formula  #[propext, Quot.sound, Classical.choice]
+Osc.elementary  #[propext, Quot.sound, Classical.choice]
+Osc.necessary  #[propext, Quot.sound, Classical.choice]
+Osc.noncoincidence  #[propext, Quot.sound, Classical.choice]
+Osc.finite_candidates  #[propext, Quot.sound, Classical.choice]
+Osc.candidate  #[propext, Quot.sound, Classical.choice]
+Osc.eventual  #[propext, Quot.sound, Classical.choice]
+Osc.extra_zeros  #[propext, Quot.sound, Classical.choice]

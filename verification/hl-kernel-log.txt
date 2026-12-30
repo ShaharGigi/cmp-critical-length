@@ -1,0 +1,23 @@
+HLOrbit.olean  checked 10  skipped 0
+HLPolynomial.olean  checked 7  skipped 0
+HLBound.olean  checked 5  skipped 0
+HLTrace.olean  checked 3  skipped 0
+HLLindemann.olean  checked 1  skipped 0
+HLClosed.olean  checked 4  skipped 0
+Modules 6  checked 30  unsafe/partial skipped 0
+Of the skipped records, 0 are unsafe axiom records
+HL.formal_ne  #[propext, Quot.sound, Classical.choice]
+HL.spec  #[propext, Classical.choice, Quot.sound]
+HL.joint  #[propext, Classical.choice, Quot.sound]
+HL.relation  #[propext, Classical.choice, Quot.sound]
+HL.clean  #[propext, Classical.choice, Quot.sound]
+HL.common  #[propext, Quot.sound, Classical.choice]
+HL.clear_power  #[propext, Quot.sound, Classical.choice]
+HL.contradiction  #[propext, Quot.sound, Classical.choice]
+HL.integral_sum  #[propext, Quot.sound, Classical.choice]
+HL.galois_case  #[propext, Classical.choice, Quot.sound]
+HL.transcendental_exp  #[propext, Quot.sound, Classical.choice]
+Osc.hermite_lindemann  #[propext, Quot.sound, Classical.choice]
+Osc.positive_root_transcendental  #[propext, Quot.sound, Classical.choice]
+Osc.noncoincidence_closed  #[propext, Quot.sound, Classical.choice]
+Osc.every_positive_zero  #[propext, Quot.sound, Classical.choice]

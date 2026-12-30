@@ -1,0 +1,9 @@
+Solution.lean:8:15: error: application type mismatch
+  ⟨hs, hz⟩
+argument
+  hz
+has type
+  IsLeast {x | 0 < x ∧ HasSum (Textbook.term m x) 0} (Textbook.length m) : Prop
+but is expected to have type
+  IsLeast {x | 0 < x ∧ HasSum (term m x) 0} (length m + 1) : Prop
+'CMPChallenge.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

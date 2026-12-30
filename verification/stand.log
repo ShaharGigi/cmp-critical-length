@@ -1,0 +1,24 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+RootTable verified
+CountTable verified
+GapGrid verified
+IntervalTest verified
+TablePiece0 verified
+TablePiece1 verified
+TablePiece2 verified
+Caps verified
+TablePiece3 verified
+TablePiece4 verified
+TablePiece5 verified
+TablePiece6 verified
+TablePiece7 verified
+TablePiece8 verified
+TablePiece9 verified
+TablePiece10 verified
+TablePiece11 verified
+TablePiece12 verified
+TablePiece13 verified
+TablePiece14 verified
+environment: line 1:   238 Killed                  lean -DwarningAsError=true -o "$1.olean" "$1.lean"
+TablePiece16 verified
+TablePiece17 verified

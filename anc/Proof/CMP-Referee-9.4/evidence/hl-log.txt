@@ -1,0 +1,71 @@
+def Textbook.term : ℕ → ℝ → ℕ → ℝ :=
+fun m x k => (-1) ^ k * (x / 2) ^ (↑m + 1 / 2 + 2 * ↑k) / (↑k.factorial * Real.Gamma (↑m + 1 / 2 + ↑k + 1))
+def CMP8.besselTerm : ℕ → ℝ → ℕ → ℝ :=
+fun m x k => (-x ^ 2 / 4) ^ k / ↑k.factorial / Real.Gamma (↑m + ↑k + 3 / 2)
+def CMP8.besselJ : ℕ → ℝ → ℝ :=
+fun m x => (x / 2) ^ (↑m + 1 / 2) * ∑' (k : ℕ), CMP8.besselTerm m x k
+def Osc.HermiteLindemann : Prop :=
+∀ {a : ℂ}, a ≠ 0 → IsAlgebraic ℤ a → Transcendental ℤ (Complex.exp a)
+def Osc.generator : ℕ → ℝ → ℝ :=
+fun m x => x ^ (m + 1) * CMP6.sph x m
+def Osc.jetsReal : ℕ → ℕ → ℝ → ℝ :=
+fun m r x => (Matrix.of fun i j => iteratedDeriv (↑i + ↑j) (Osc.generator m) x).det
+def Osc.D : ℕ → ℕ → ℝ → ℂ :=
+fun a r x => Matrix.det (Osc.moments a r x)
+def Osc.moments : ℕ → (r : ℕ) → ℝ → Osc.Sq r :=
+fun a r x i j => ∫ (t : ℝ) in -1 ..1, CMP6.Fourier.kernel x t * ((1 - ↑t ^ 2) ^ a * ↑t ^ (↑i + ↑j))
+theorem Osc.noncoincidence_closed : ∀ {m r : ℕ} {x : ℝ},
+  0 < x → CMP8.besselJ m x = 0 → 2 ≤ r → r ≤ m + 1 → Osc.jetsReal m r x ≠ 0 :=
+fun {m r} {x} hx hz hr hm => Osc.noncoincidence (fun {a} => Osc.hermite_lindemann) hx hz hr hm
+HL.formal_ne.{u_1} {K : Type u_1} [Field K] [CharZero K] {q : Polynomial ℤ} (hq : q ≠ 0) {x : K} (hx : x ≠ 0) :
+  HL.formal q x ≠ 0
+HL.spec.{u_1} {K : Type u_1} [Field K] [CharZero K] [Algebra ℚ K] [Algebra K ℂ] (σ : K ≃ₐ[ℚ] K) (q : Polynomial ℤ)
+  (x : K) : (HL.liftE σ) (HL.formal q x) = (Polynomial.aeval (Complex.exp ((algebraMap K ℂ) (σ x)))) q
+HL.joint.{u_1} {K : Type u_1} [Field K] [CharZero K] [Algebra ℚ K] [Algebra K ℂ] [Fintype (K ≃ₐ[ℚ] K)] (x : K)
+  (hx : x ≠ 0) (ha : IsAlgebraic ℤ (Complex.exp ((algebraMap K ℂ) x))) :
+  ∃ f, f ≠ 0 ∧ ∀ (σ : K ≃ₐ[ℚ] K), (HL.liftE σ) f = 0
+HL.relation.{u_1} {K : Type u_1} [Field K] [CharZero K] [Algebra ℚ K] [Algebra K ℂ] [Fintype (K ≃ₐ[ℚ] K)] (x : K)
+  (hx : x ≠ 0) (ha : IsAlgebraic ℤ (Complex.exp ((algebraMap K ℂ) x))) :
+  ∃ s v c b,
+    b ≠ 0 ∧
+      (∀ (i : { x // x ∈ s }), v i ≠ 0) ∧
+        ∀ (σ : K ≃ₐ[ℚ] K), ↑b + ∑ i, ↑(c i) * Complex.exp ((algebraMap K ℂ) (σ (v i))) = 0
+HL.clean.{u_1} {K : Type u_1} [Field K] {x : K} (hx : x ≠ 0) (p : Polynomial ℤ) (hp : p ≠ 0)
+  (he : (Polynomial.aeval x) p = 0) : ∃ q, Polynomial.eval 0 q ≠ 0 ∧ (Polynomial.aeval x) q = 0
+HL.common.{u_1, u_2} {K : Type u_1} [Field K] {ι : Type u_2} [Fintype ι] [Algebra ℚ K] [FiniteDimensional ℚ K]
+  (v : ι → K) (hv : ∀ (i : ι), v i ≠ 0) : ∃ P, Polynomial.eval 0 P ≠ 0 ∧ ∀ (i : ι), (Polynomial.aeval (v i)) P = 0
+HL.clear_power.{u_1} {K : Type u_1} [Field K] (g : Polynomial ℤ) (t : ℕ) (ht : g.natDegree ≤ t) (x : K) (k : ℤ)
+  (hi : IsIntegral ℤ (k • x)) : IsIntegral ℤ (↑k ^ t * (Polynomial.aeval x) g)
+HL.contradiction.{u_1} {ι : Type u_1} [Fintype ι] (P : Polynomial ℤ) (hp : Polynomial.eval 0 P ≠ 0) (x : ι → ℂ)
+  (a : ι → ℤ) (w k : ℤ) (hw : w ≠ 0) (hk : k ≠ 0) (hr : ∀ (i : ι), x i ∈ P.aroots ℂ)
+  (he : ↑w + ∑ i, ↑(a i) * Complex.exp (x i) = 0)
+  (hint : ∀ (g : Polynomial ℤ) (t : ℕ), g.natDegree ≤ t → ∃ z, ↑k ^ t * ∑ i, ↑(a i) * (Polynomial.aeval (x i)) g = ↑z) :
+  False
+HL.integral_sum.{u_1, u_2} {ι : Type u_1} {K : Type u_2} [Fintype ι] [Field K] [CharZero K] [Algebra ℚ K]
+  [FiniteDimensional ℚ K] [IsGalois ℚ K] [Algebra K ℂ] (v : ι → K) (c : ι → ℤ) (k : ℤ)
+  (hk : ∀ (i : ι), IsIntegral ℤ (k • v i)) (g : Polynomial ℤ) (t : ℕ) (ht : g.natDegree ≤ t) :
+  ∃ z, ↑k ^ t * ∑ j, ↑(c j.2) * (Polynomial.aeval ((algebraMap K ℂ) (j.1 (v j.2)))) g = ↑z
+HL.galois_case.{u_2} {K : Type u_2} [Field K] [CharZero K] [Algebra ℚ K] [FiniteDimensional ℚ K] [IsGalois ℚ K]
+  [Algebra K ℂ] (x : K) (hx : x ≠ 0) : Transcendental ℤ (Complex.exp ((algebraMap K ℂ) x))
+HL.transcendental_exp {a : ℂ} (ha : a ≠ 0) (halg : IsAlgebraic ℤ a) : Transcendental ℤ (Complex.exp a)
+Osc.hermite_lindemann : Osc.HermiteLindemann
+Osc.positive_root_transcendental {m : ℕ} {x : ℝ} (hx : 0 < x) (hz : CMP8.besselJ m x = 0) : Transcendental ℤ ↑x
+Osc.noncoincidence_closed {m r : ℕ} {x : ℝ} (hx : 0 < x) (hz : CMP8.besselJ m x = 0) (hr : 2 ≤ r) (hm : r ≤ m + 1) :
+  Osc.jetsReal m r x ≠ 0
+Osc.every_positive_zero {m r : ℕ} {x : ℝ} (hx : 0 < x) (hz : HasSum (Textbook.term m x) 0) (hr : 2 ≤ r)
+  (hm : r ≤ m + 1) : Transcendental ℤ ↑x ∧ Osc.jetsReal m r x ≠ 0 ∧ Osc.D (m + 1 - r) r x ≠ 0
+'HL.formal_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HL.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HL.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HL.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HL.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HL.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HL.clear_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HL.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HL.integral_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HL.galois_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HL.transcendental_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.hermite_lindemann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.positive_root_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.noncoincidence_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.every_positive_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

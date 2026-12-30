@@ -1,0 +1,4 @@
+'Scaled.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaled.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaled.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaled.polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]

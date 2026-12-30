@@ -1,0 +1,1723 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.19in,textheight=9.19in,centering,headheight=16pt,headsep=18pt,footskip=26pt]{geometry}
+\usepackage{graphicx,booktabs,array,enumitem,fancyhdr,xcolor,needspace}
+
+
+\definecolor{navy}{HTML}{162E45}
+\definecolor{teal}{HTML}{00675F}
+\definecolor{rust}{HTML}{A54420}
+\usepackage[bookmarksnumbered=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Shahar Gigi},pdftitle={The critical length of polynomial multiples of sine and cosine: An interpolation proof of the Carnicer--Mainar--Pe\~na conjecture},pdfsubject={The Carnicer--Mainar--Pe\~na conjecture},pdfdisplaydoctitle=true]{hyperref}
+\newcommand{\authorline}{Shahar Gigi}
+\newcommand{\manuscriptdate}{30 December 2026}
+\newcommand{\runningtitle}{Critical length \enspace $\cdot$ \enspace Polynomial multiples of sine and cosine}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape\color{navy}\runningtitle}
+\fancyhead[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.3pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=4pt}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Ep}{\mathbb E_p}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sL}{\mathcal L}
+\newcommand{\sM}{\mathcal M}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ch}{\mathrm{ext}}
+\newcommand{\sh}{\mathrm{sh}}
+\newcommand{\nd}{\mathrm{nod}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\fat}{fat}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Hc}{\mathcal H_c}
+\newcommand{\I}{[-1,1]}
+\newcommand{\ddc}{\,\mathrm d\mu_c}
+\newcommand{\tagline}[1]{\par\noindent{\sffamily\small\color{teal}\bfseries #1}\par}
+\newcommand{\ellm}{\ell_m}
+\newcommand{\sph}{\mathrm j}
+\newcommand{\RRad}{R_*}
+\newcommand{\arct}{\operatorname{arctanh}}
+\newcommand{\E}{e_\infty^*(n)}
+\newcommand{\mc}{M_{n+1}(c)}
+\newcommand{\PW}{\mathcal H_c}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\JJ}{\mathsf J}
+\newcommand{\indneg}{\operatorname{ind}_{-}}
+\newcommand{\sJ}{\mathcal J}
+\newcommand{\NNN}{\mathcal N}
+\newcommand{\Tcap}{\mathcal T}
+\newcommand{\Fcap}{\mathcal F}
+\newcommand{\Vcap}{\mathcal V}
+\newcommand{\Acap}{\mathcal A}
+\newcommand{\Bcap}{\mathcal B}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\Gmat}{\mathcal G}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\thispagestyle{empty}
+\tagline{PREPRINT\hfill REVISED \MakeUppercase{\manuscriptdate}}
+\vspace{9pt}
+{\noindent\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont
+The critical length of polynomial\\multiples of sine and cosine\par}
+\vspace{5pt}
+{\noindent\large An interpolation proof of the Carnicer--Mainar--Pe\~na conjecture\par}
+\vspace{5pt}
+{\noindent\sffamily\bfseries\color{teal}\authorline\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+For real polynomials $p,q$ of degree at most $m$, we determine the critical interval length for Hermite interpolation by $p(t)\cos t+q(t)\sin t$. It is the first positive zero of $J_{m+1/2}$ for every $m\ge0$. The main difficulty is to exclude all higher odd endpoint splits as both multiplicities grow. A Fourier representation reduces this problem to positivity of a compressed odd power of a Jacobi operator. Cardinal polynomials account for the full negative index, and integer certificates settle the remaining finite cases. The main theorem is formalized in Lean 4. When both endpoint orders are odd and at least five, we give an explicit interval of nonsingularity beyond the critical length.
+\section{Critical length and interpolation}
+Let $\ell_m$ be the supremum of lengths of closed intervals on which every nonzero member of
+\[
+ E_m=\operatorname{span}_{\RR}\{t^j\cos t,\ t^j\sin t:0\le j\le m\}
+\]
+has at most $2m+1$ zeros counted with multiplicity. Write $\xi_m=j_{m+1/2,1}$ for the first positive zero of the ordinary Bessel function $J_{m+1/2}$.
+\begin{theorem}[Critical length]\label{main}
+For every integer $m\ge0$, $\ell_m=\xi_m$. On any real interval $I$ the following are equivalent.
+\begin{enumerate}[label=(\roman*),leftmargin=25pt,topsep=3pt,itemsep=1pt]
+\item $I$ contains no closed subinterval of length $\xi_m$.
+\item Each nonzero member of $E_m$ has at most $2m+1$ zeros in $I$, counted with multiplicity.
+\item Every Hermite problem on $I$ with $2m+2$ scalar data has a unique solution in $E_m$. At each distinct node the prescribed derivatives start at order zero and are consecutive.
+\end{enumerate}
+Moreover, the homogeneous problem at $0$ and $x$ with orders $2a+1$ and $2b+1$ has only the zero solution whenever $a+b=m$, $1\le b\le a$ and $0<x\le\xi_m$.
+\end{theorem}
+On $[0,\xi_m]$ the split $(2m+1,1)$ gives a nonzero solution. Removing either endpoint restores uniqueness. The conjecture appears in \cite[Section~4]{CMP}.
+
+\vfill
+{\footnotesize\noindent\textcolor{teal}{\rule{.18\linewidth}{.5pt}}\par
+\noindent\textbf{AI assistance.} The author used OpenAI's ChatGPT and Codex extensively to develop and revise proofs, search the literature and test for counterexamples, write Lean code and numerical checks, and prepare the figures and text. Appendix~B explains the scope of formal verification.\par}
+\newpage
+\linespread{1.055}\selectfont
+\subsection{Which comparisons remain after prior work?}\label{prior}
+Put $p=m+1$, $h=2m+1$ and $f_m(x)=x^{m+1}\sph_m(x)$, with $\sph_m$ the spherical Bessel function. Write
+\[
+ \tau_r(x)=\det[f_m^{(i+j)}(x)]_{0\le i,j<r},\qquad 1\le r\le p .
+\]
+In the notation of Carnicer, Mainar and Pe\~na \cite{CMP}, the trailing index is $j=2p-r$. Reversing the derivative columns changes the determinant by $(-1)^{\binom r2}$. A change of canonical basis contributes only a nonzero constant. As Section~2 recalls, $\tau_r$ detects the split $(2p-r,r)$.
+
+\paragraph{Earlier results.}
+Carnicer, Mainar and Pe\~na established the criterion, the upper bound $\ell_m\le\xi_m$, the size-two test and equality for $m=0,1$. Kounchev and Render \cite[Corollary~21]{KR} obtain the size-three test on $0<x<\xi_m$. This gives $m=2$. For $m=3$ only size four remains. It is the flat-weight case of the next subsection, covered by Celsus et al.\ \cite[Theorem~4.3]{Kiss}. The unrefereed preprint \cite{EP} explicitly records the degree-three conclusion conditional on \cite{KR}, gives the determinant correspondence and reports positivity at \emph{every even size} for a larger class of weights.
+
+\paragraph{The comparison addressed here.}
+After the even sizes and the size-three case, the outstanding comparisons in this reduction are
+\begin{equation}\label{oddquestion}
+ \tau_{2b+1}(x)\ne0,\qquad 2\le b\le\lfloor m/2\rfloor,\quad 0<x<\xi_m .
+\end{equation}
+The first such test is $m=4$, with orders $(5,5)$. The index $b$ can grow with $m$. Theorem~\ref{main} gives \eqref{oddquestion} uniformly and includes the right endpoint. Section~\ref{separate} explains why the endpoint alone is a weaker test.
+
+\paragraph{Our contribution.}
+We prove the comparison by compressing $(I-x\JJ_{a+1})^{2b+1}$, $a=m-b$, and controlling all negative directions at once. The spectral weights themselves are classical. With $\nu=a+1/2$, the Lommel orthogonality formula in \cite[eqs.~(42)--(43)]{Lommel} gives the masses $2(\nu+1)/t^2$ at $1/t$ after halving the spectral variable. Section~4 derives them directly. We also prove the even and size-three tests independently in Sections~2--4. The interval and interpolation assertions are consequences of the sharp length and standard zero counting. The proof uses none of the cited preprints.
+
+\paragraph{Route through the proof.}
+Readers interested in the critical length can go directly to Section~2. Sections~2--4 reduce a putative failure of interpolation to a spectral inequality. Sections~5--8 prove the uniform estimate. Section~\ref{integercheck} completes the proof. Section~\ref{extra-length} quantifies the separation, and Appendix~\ref{twostep} gives an alternative finite check. Sections~\ref{dictionary}--\ref{hlproof} give a separate determinant interpretation and a stronger noncoincidence statement at positive Bessel zeros.
+
+\newpage
+\subsection{Comparison with oscillatory Hankel determinants}\label{dictionary}
+For $\alpha>-1$ define
+\[
+ D_r^{(\alpha)}(x)=
+ \det\left[\int_{-1}^1 t^{i+j}(1-t^2)^\alpha \ee^{\ii xt}\,\dd t
+      \right]_{0\le i,j<r}.
+\]
+The correspondence reported in \cite{EP} has the following normalized form. Put $s=2p-r$, $\alpha=p-r$, and write $h^{\underline j}$ for a falling factorial. Then
+\begin{equation}\label{normaldict}
+ \frac{\tau_r(x)}{c_{m,r}x^{rs}}
+   =\frac{D_r^{(p-r)}(x)}{D_r^{(p-r)}(0)},\qquad
+ c_{m,r}=\frac{\det[h^{\underline{i+j}}]_{0\le i,j<r}}{(h!!)^r}.
+\end{equation}
+At zero the quotient on the left is taken by continuity. The determinant on the right at zero is a positive Gram determinant. The coefficient $c_{m,r}$ follows from $f_m(x)=x^h/h!!+O(x^{h+2})$. Factoring $h^{\underline i}$ from row $i$ leaves the evaluations of monic polynomials of degrees $j$ at the distinct points $h-i$, so this coefficient is nonzero.
+
+\paragraph{A direct proof.}
+For each polynomial $q$ of degree $<r$ set
+\[
+ G_q(x)=x^s\int_{-1}^1 (1-t^2)^{p-r}q(t)\,\ee^{\ii xt}\,\dd t .
+\]
+The integrand's polynomial factor has degree at most $s-1$ and vanishes to order at least $p-r$ at both ends. Integrating by parts $s$ times leaves only endpoint terms. Their powers of $x$ range from $0$ to $s-1-(p-r)=p-1$. Thus $G_q$ belongs to the complexification of $E_m$ and has $s$ zero jets at zero. The map is injective. If the integral vanishes identically, every polynomial moment vanishes, and testing against $\overline q$ gives $q=0$.
+
+Consequently the $G_{t^j}$, $0\le j<r$, form another basis of the space spanned by $f_m,\ldots,f_m^{(r-1)}$ (Section~2). Their Wronskian is a nonzero constant times $\tau_r$. Factoring the common multiplier $x^s$ out of the Wronskian contributes $x^{rs}$ by the triangular product rule. The remaining derivative rows give $\ii^{\binom r2}D_r^{(p-r)}(x)$. Comparing leading coefficients proves \eqref{normaldict}.
+
+\paragraph{Consequence for odd sizes.}
+The determinants are real and even by reflection. Since the value at zero is positive, Theorem~\ref{main} gives, for integers $b\ge1$, $\alpha\ge0$,
+\begin{equation}\label{oddjac}
+ D_{2b+1}^{(\alpha)}(x)>0\qquad
+ \bigl(|x|\le j_{\alpha+2b+1/2,1}\bigr).
+\end{equation}
+Indeed take $m=\alpha+2b$. Thus any positive zero must lie strictly beyond this interval. For existence of such zeros see \cite{EP}. Size one vanishes at the corresponding endpoint. For even $r$ the Gram argument in Section~2.3 gives positivity at all real $x$ for these integer exponents by setting $m=\alpha+r-1$.
+
+\newpage
+\subsection{Separating equality at a zero from the first-zero problem}\label{separate}
+There is a short arithmetic explanation for uniqueness at the critical endpoint. In fact, at \emph{any} positive zero $z$ of $f_m$,
+\begin{equation}\label{noncoinc}
+ \tau_r(z)\ne0\qquad(2\le r\le m+1).
+\end{equation}
+This does not compare first zeros. We give the argument to distinguish the two assertions. The formal proof at $\xi_m$ uses positivity instead.
+
+\paragraph{Proof of \eqref{noncoinc}.}
+The zero is simple by the differential equation
+$x f_m''-2m f_m'+x f_m=0$, and transcendental by the sine and cosine argument in Appendix~A. Let $u=1/z$. Differentiating the equation successively gives $f_m^{(k)}(z)=f_m'(z)P_k(u)$, where
+\[
+ P_{-1}=P_0=0,\quad P_1=1,\qquad
+ P_{k+2}=(2m-k)uP_{k+1}-P_k-kuP_{k-1}\quad(k\ge0).
+\]
+For $1\le j\le 2m$, the leading term is $(2m)^{\underline{j-1}}u^{j-1}$ by induction. In a nonzero product of the determinant $A_r(u)=\det[P_{i+j}(u)]_{0\le i,j<r}$ the degrees thus sum to $r(r-2)$. Put $H_{ij}=h^{\underline{i+j}}$ and let $e_0$ be the first coordinate vector. The coefficient at this degree is
+\[
+ h^{-r}\det(H-e_0 e_0^\top)
+ =h^{-r}\det H\big(1-(H^{-1})_{00}\big).
+\]
+The correction removes the $(0,0)$ entry because $P_0=0$. To calculate the inverse entry, set $v=H^{-1}e_0$ and $Q(t)=\sum_{j<r}v_jt^{\underline j}$. The factorization of $H$ in Section~\ref{dictionary} gives $Q(h)=1$ and $Q(h-i)=0$ for $1\le i<r$. Hence
+\[
+ (H^{-1})_{00}=Q(0)=\prod_{i=1}^{r-1}\frac{i-h}{i}
+      =(-1)^{r-1}\binom{2m}{r-1}\ne1 .
+\]
+Indeed $1\le r-1\le m$. Thus $A_r$ is a nonzero rational polynomial and cannot vanish at $1/z$. This proves \eqref{noncoinc} since $\tau_r(z)=f_m'(z)^r A_r(1/z)$.\hfill$\square$
+
+For example, $\tau_3(z)=4m(m-1)f_m'(z)^3/z^3$ for $m\ge2$. The endpoint in the size-three test therefore follows immediately from the equation. Once earlier zeros are excluded, \eqref{noncoinc} leaves only $j=2m+1$ in the index range of \cite[Proposition~3]{CMP}. The two endpoint orders can of course be interchanged.
+
+\newpage
+\subsection{What other criteria imply}\label{others}
+Several results involving Bessel zeros, Wronskians or positive kernels give related information. We record their hypotheses to clarify what is needed in \eqref{oddquestion}.
+
+\paragraph{The characteristic roots matter.}
+The cycloidal spaces in \cite{Cycloidal} have a polynomial block and a single sine and cosine pair. Their annihilator is $\partial^{n-1}(\partial^2+1)$ for dimension $n+1$. Here the annihilator is $(\partial^2+1)^{m+1}$, with repeated roots at both $\ii$ and $-\ii$. For example, a nonzero constant belongs to the former space when $n\ge2$ and cannot belong to the latter. The general exponential-polynomial criterion of Aldaz, Kounchev and Render \cite[Theorem~9]{AKR} guarantees lengths below $\pi$ in our normalization. For $m\ge1$ the target exceeds $\pi$ by strict increase of the first zero with order (Section~\ref{rootorder}).
+
+\paragraph{Isolated frequencies.}
+Milovanovi\'c, Cvetkovi\'c and Marjanovi\'c \cite[Theorem~2.2]{MCM} give existence of the orthogonal polynomials for rational $\lambda>-1/2$ at nonzero zeros of $J_{\lambda-1}$. The corresponding weight is $(1-t^2)^{\lambda-1/2}\ee^{\ii xt}$, also studied by Lyu and Zhou \cite{LZ}. Under \eqref{normaldict} we have
+\[
+ \lambda=m+\tfrac32-r,\qquad
+ \lambda-1=m+\tfrac12-r.
+\]
+For each fixed pair $(m,r)$ the tested set is discrete. For the first missing split $(5,5)$ this gives the zeros of $J_{-1/2}$, while the required interval ends at the first positive zero of $J_{9/2}$. Even a sign check at each of the sampled points would require control of intervening zeros.
+
+\paragraph{Positive definiteness.}
+The signed Fourier Wronskian theorem of Dimitrov and Xu \cite[Theorem~2.6]{DX} implies positive definiteness of $D_r^{(\alpha)}$ as a function of differences. This controls quadratic forms with entries $D_r^{(\alpha)}(x_i-x_j)$. Individual entries may change sign, as $D_1^{(0)}(x)=2\sin(x)/x$ illustrates. Equation~\eqref{oddjac} requires a pointwise sign on a specified interval. In Section~3 we instead seek positivity of a compression depending on the endpoint orders. Sections~5--9 prove it for the growing odd splits.
+
+\paragraph{A uniform zero-free disk.}
+Put $N=2p$, $A=2P-I$, $B=2Q-I$ for orthogonal projections of ranks $p,r$ on $\CC^N$. At $z=\ii x/(2N)$ the unitary orbital integral
+$\int_{U(N)}\exp(zN\Tr(AUBU^*))\,\dd U$ with Haar probability equals the right side of \eqref{normaldict}. Indeed $\Tr A=0$ and the exponent is $\ii x$ times the trace of $QU^*AUQ$ on the range of $Q$. By \cite[Theorem~2.2]{Collins} its eigenvalues have density proportional to $\Delta(t)^2\prod_j(1-t_j^2)^{p-r}$ on $[-1,1]^r$, with $\Delta$ the Vandermonde. Expanding the two Vandermondes gives the ratio. Novak \cite[Theorem~1.2]{Novak} gives a uniform radius $\epsilon\in(0,2/27)$ in $z$. For $x\ge0$ this yields a range $x\le4p\epsilon<8p/27$. For $m\ge1$, $\xi_m>\sqrt{m(m+1)}>8p/27$ by convexity of $x\sph_m(x)$ up to the turning point.
+
+\newpage
+\subsection{An integer determinant and the size-five case}\label{revjets}
+The argument of Section~\ref{separate} has a useful form without negative powers. Set $S_0=0$, $S_1=1$, $S_2=2m$ and
+\[
+ S_{k+2}=(2m-k)S_{k+1}-X^2(S_k+kS_{k-1}),\qquad k\ge1 .
+\]
+These are integer polynomials. For $j\ge1$ they equal $X^{j-1}P_j(1/X)$. Put $B_{m,r}=\det[S_{i+j}]_{0\le i,j<r}$. At a positive zero $z$ of $f_m$ the differential equation gives $z^j f_m^{(j)}(z)=zf_m'(z)S_j(z)$, including $j=0$. Multiplying row $i$ by $z^i$ and column $j$ by $z^j$ gives
+\begin{equation}\label{scaledjets}
+ z^{r(r-1)}\tau_r(z)=(zf_m'(z))^r B_{m,r}(z).
+\end{equation}
+For $2\le r\le m+1$ we have $h^r B_{m,r}(0)=\det(H-e_0e_0^\top)\ne0$. One can avoid the inverse calculation. A kernel vector $v$ of the modified matrix would give $Q(h)=v_0=Q(0)$ and $Q(h-i)=0$ for $1\le i<r$. Thus $Q$ is a multiple of $\prod_{i=1}^{r-1}(t-h+i)$. Its absolute value at $0$ would exceed that at $h$ for any nonzero multiple, since $h-i>i$. Hence $Q=0$ and $v=0$.
+
+\paragraph{An elementary exclusion.}
+We have $B_{m,3}=4m(m-1)$ and
+\[
+ B_{m,5}(x)=-256m^3(m-2)(m-1)C_m(x),
+\]
+\begin{align*}
+ C_m(x)={}&4x^2\big(x^2-m(m-4)\big)^2+5(m-3)x^4\\
+ &+(4m^3+21m^2-54m+9)x^2\\
+ &+24m^4-60m^3+78m^2-45m+9 .
+\end{align*}
+Indeed the leading two-by-two block has determinant $-1$. Taking its Schur complement gives
+\[
+ B_{m,5}=-\det[S_{i+j}+2mS_iS_j-S_{i+1}S_j-S_iS_{j+1}]_{2\le i,j\le4}.
+\]
+Substitution of the recurrence and expansion give the displayed formula. For $v=m-4\ge0$ the last two coefficients become
+\[
+ 4v^3+69v^2+306v+385,\quad
+ 24v^4+324v^3+1662v^2+3843v+3381 .
+\]
+Thus $C_m>0$ on $\RR$. Equation~\eqref{scaledjets} proves \eqref{noncoinc} at sizes three and five without transcendence. This alone gives no control between successive zeros of $f_m$.
+
+\newpage
+\subsection{Testing the endpoint argument and its formal scope}\label{oscaudit}
+A nonzero polynomial can have positive roots. Even with the admissible odd split $m=18$, $r=9$, exact evaluation gives
+\[
+\begin{array}{c|rrrr}
+ x &7&8&11&12\\ \hline
+ \sgn B_{18,9}(x)&-&+&+&-
+\end{array}
+\]
+Hence $B_{18,9}$ has a zero in each of $(7,8)$ and $(11,12)$. Both lie below $\sqrt{18\cdot19}<\xi_{18}$. The sign changes refute a proposed shortcut extending the sign argument for size five to all odd sizes. Equation~\eqref{scaledjets} applies only at zeros of $f_m$. At $r=1$ the noncoincidence assertion itself would fail, since $\tau_1=f_m$.
+
+\paragraph{Checking the signs.}
+At each integer input let $A=[S_{i+j}(x)]$. Swap its first two rows by $P$. The certificates in \texttt{OscSignTest} exhibit integer triangular matrices $L,U$ with $LPA=U$ and $\det L\ne0$. Lean checks the recurrence, every product entry and the diagonal products, then applies the intermediate value theorem. A separate calculation expands minors over the integers. As a diagnostic, \texttt{adversary.py} compares 216 normalized determinants by quadrature and tests \eqref{scaledjets} at 472 choices of degree, size and positive root.
+
+\paragraph{What the pinned development proves.}
+The auxiliary modules in \texttt{audit/osc/} use Lean 4.19.0. In namespace \texttt{Osc}, \texttt{real\_dictionary} and \texttt{removable} give \eqref{normaldict} for the real derivative determinant and its two-sided limit at zero. The raw moments are interval integrals. The proof uses the invertible high jets at zero to compare frames. Theorems \texttt{odd\_hankel} and \texttt{even\_hankel} give \eqref{oddjac} and the even-size assertion for nonnegative integer exponents.
+
+For \eqref{noncoinc}, \texttt{first\_zero} covers every admissible size at $\xi_m$ and \texttt{elementary} covers every positive zero at even sizes and at sizes three and five. By \texttt{necessary} and \texttt{candidate}, any exception must be a later algebraic zero and belong to the finite union of the real root sets of $B_{m,r}$ over odd $7\le r\le m+1$. Thus for each $m$ all sufficiently large zeros are covered without transcendence (\texttt{eventual}).
+
+Theorem \texttt{noncoincidence\_closed} now proves \eqref{noncoinc} for every positive zero. The proof supplies \texttt{HL.transcendental\_exp} from Section~\ref{hlproof} to the reduction in \texttt{root\_trans}. Theorem \texttt{every\_positive\_zero} starts from convergence of the ordinary Bessel series to zero and concludes transcendence and nonvanishing of both determinants. The literature survey in Section~\ref{others} is outside Lean.
+
+\newpage
+\subsection{Closing the transcendence argument}\label{hlproof}
+Here is the proof of Hermite--Lindemann used in the verification. Assume $a\ne0$ is algebraic and $q(\exp a)=0$ for $0\ne q\in\mathbb Z[X]$. Choose a finite Galois extension $K/\mathbb Q$ in $\CC$ containing $a$, with group $G$. In the group ring of the additive group of $K$ put
+\[
+ F=\prod_{\sigma\in G}\sum_j q_j[j\sigma a],\quad [u][v]=[u+v],
+ \qquad q(X)=\sum_j q_jX^j .
+\]
+Each factor is nonzero since the exponents within it are distinct. The ring has no zero divisors, as one also sees by ordering a rational basis lexicographically and taking the largest term. For every $\rho\in G$ the homomorphism $[u]\mapsto\exp(\rho u)$ kills $F$ by the factor $\sigma=\rho^{-1}$. This avoids applying a field automorphism to an exponential.
+
+Choose a term with nonzero coefficient $b$ in $F$ and translate its exponent to zero. Evaluating and summing over $\rho$ gives
+\[
+ w+\sum_{\rho,j}c_j\exp(\rho v_j)=0,\quad
+ w=|G|b\ne0,\quad c_j\in\mathbb Z,\quad v_j\ne0.
+\]
+Take an integer polynomial $P$ vanishing at all $v_j$ with $P(0)\ne0$, of degree $d$ and leading coefficient $k$. It vanishes at all $\rho v_j$. Since $kv_j$ is integral, for every $g\in\mathbb Z[X]$ of degree at most $t$,
+\[
+ Z=k^t\sum_{\rho,j}c_jg(\rho v_j)
+   =\Tr_{K/\mathbb Q}\Big(k^t\sum_j c_jg(v_j)\Big)\in\mathbb Z .
+\]
+The integrality follows term by term from $k^tv_j^i=k^{t-i}(kv_j)^i$.
+
+The \href{https://github.com/leanprover-community/mathlib4/blob/v4.19.0/Mathlib/NumberTheory/Transcendental/Lindemann/AnalyticalPart.lean}{analytic estimate of Zhao in Mathlib 4.19.0} supplies a fixed $C>0$ and, for each prime $p>|P(0)|$, an integer $n$ with $p\nmid n$ and a polynomial $g\in\mathbb Z[X]$ of degree at most $t=dp$, such that $|n\exp u-pg(u)|\le C^p/(p-1)!$ at every root of $P$. Therefore
+\[
+ |k^tnw+pZ|\le\Big(\sum_{\rho,j}|c_j|\Big)
+ \frac{(|k|^d C)^p}{(p-1)!}<1
+\]
+for all sufficiently large primes. The integer on the left must vanish, impossible modulo any such $p>\max(|k|,|w|)$. This proves the classical assertion. Appendix~A applies it to $2\ii z$ for each positive Bessel zero $z$. No priority is claimed for the transcendence theorem.
+
+\newpage
+\linespread{1.095}\selectfont
+\section{Endpoint conditions and zero counts}
+The direct proof uses the endpoint argument below and the matrix of Section~\ref{sec:section}. We also give a derivation via the sinc kernel to explain the origin of the quadratic form.
+We retain the notation of Section~\ref{prior}. The endpoint criterion of \cite{CMP} can also be proved directly. With $p=m+1$ and $f_m(t)=t^{m+1}\sph_m(t)$ we test
+\[
+ \tau_r(t)=\det[f_m^{(i+j)}(t)]_{0\le i,j<r},\qquad 1\le r\le p .
+\]
+The series of $f_m$ begins in degree $2p-1$. We have $f_0=\sin$ and $(\partial^2+1)f_m=2m f_{m-1}$ for $m\ge1$. Thus $f_m$ solves $(\partial^2+1)^p f=0$. Its first $2p$ derivatives, starting with order zero, form a basis of $E_m$ by their distinct orders at zero. The first $r$ span the functions vanishing to order at least $2p-r$ there. Hence $\tau_r(x)=0$ detects a nonzero function with endpoint orders at least $2p-r,r$.
+
+Reflection exchanges the endpoint orders and the full Wronskian never vanishes by uniqueness. Thus the tests cover all initial Wronskians. For a closed interval of length below the first obstruction, place the origin just to its left, keeping the right endpoint below that obstruction. All initial Wronskians are then nonzero on the interval. Translation acts invertibly on $E_m$, so the translated frame is still a basis.
+
+\paragraph{Counting zeros with multiplicity.}
+Write $h=g_1$ for the first member of a frame $g_1,\dots,g_n$ with this property. It has no zero. The product rule gives
+\[
+ W\big((g_2/h)',\ldots,(g_{j+1}/h)'\big)
+ =\frac{W(g_1,\ldots,g_{j+1})}{h^{j+1}} .
+\]
+Indeed multiplication of each column function by $h$ acts on derivative rows by a triangular matrix with diagonal $h$. The Wronskian of the divided frame has first column $(1,0,\ldots,0)^\top$.
+
+Suppose a nonzero linear combination has $N$ zeros, counting multiplicity. Dividing by $h$ preserves them. If the quotient is constant, $N=0$. Otherwise its derivative is a nonzero combination of the shorter frame and has at least $N-1$ zeros by Rolle's theorem with multiplicities, including any repeated endpoint zeros. Induction gives $N-1\le n-2$. At length $\xi_m$, $f_m$ itself has $2p-1$ zeros at zero and another at the right endpoint. This proves the endpoint criterion needed here.
+
+\newpage
+\subsection{A multiplicity argument without determinants}\label{flag}
+Here is the version used in Lean. Set $N=2m+2$, $I=(0,\xi_m)$ and
+\[
+ V_k=\{f\in E_m:f^{(j)}(0)=0\ \ (0\le j<N-1-k)\},
+ \qquad 0\le k<N.
+\]
+Suppose that at every $x\in I$ the two-endpoint problem with orders $N-1-k,k+1$ has trivial kernel. This includes the case of all $N$ conditions at $x$. The map to those $N$ data is then bijective, since the space has dimension $N$. In particular the only member of $V_k$ with $k+1$ zero jets at $x$ is zero. Also $V_k$ contains a nonzero function with its first $k$ jets zero at a point of $I$. Prescribe the last datum there to be one. These statements hold over the reals by taking real parts of the complex interpolants.
+
+\paragraph{Reducing the nested spaces.}
+Choose $0\ne h\in V_0$. It is nowhere zero on $I$. Set
+\[
+ W_h f=hf'-fh',\qquad \widetilde V_k=W_h V_{k+1}\quad (0\le k<N-1).
+\]
+For $x\in I$, a function with $f(x)=0$ has its first $k+1$ jets zero there exactly when $W_hf$ has its first $k$ zero. Indeed, if $f^{(j)}(x)=0$ for $0\le j\le i$, then $(W_h f)^{(i)}(x)=h(x)f^{(i+1)}(x)$. Induction gives both implications.
+
+The two properties of the spaces persist. If $W_h f$ in $\widetilde V_k$ has its first $k+1$ jets zero at $x$, subtract $f(x)h/h(x)$ from $f$. The adjusted function has $k+2$ zero jets and belongs to $V_{k+1}$, so it is zero. A witness with $k+1$ zero jets in $V_{k+1}$ gives a nonzero witness with $k$ zero jets in $\widetilde V_k$ by the same argument.
+
+\paragraph{Counting with repetitions.}
+At nodes of orders $d_i\ge1$, $W_h f$ retains at least $d_i-1$ zeros. Between consecutive nodes Rolle's theorem applied to $f/h$ gives one more. Thus $N$ prescribed zeros yield at least $N-1$ for the reduced function. Induction on the number of spaces forces $W_h f=0$. At an original zero the jet implication forces $f=0$. Finally, any shorter closed interval translates strictly inside $I$. Translation preserves $E_m$ and every order of vanishing.
+
+\newpage
+\subsection{Arbitrary intervals and Hermite data}\label{ordinary}
+Definition 1 of \cite{CMP} uses containment of a compact interval. This distinction matters at the critical length. Both $(0,\xi_m)$ and $[0,\xi_m)$ admit all interpolation data of the stated size, whereas $[0,\xi_m]$ does not.
+
+\paragraph{From closed intervals to general intervals.}
+Suppose the shorter closed intervals have the zero bound. Any violation on an interval $I$ has a finite witness of $N=2m+2$ zeros, counted with multiplicity. The extreme nodes of the witness span a compact subinterval of $I$. If $I$ contains no closed subinterval of length $\xi_m$, that span has length strictly less than $\xi_m$. It lies in a positive-length closed interval of length less than $\xi_m$, even if the witness uses just one point. The zero bound there excludes the violation.
+
+Conversely, translate the obstruction of Section~\ref{puremap} to the left endpoint of any closed subinterval of length $\xi_m$. It satisfies $2m+1$ homogeneous conditions there and one at the right endpoint.
+
+\paragraph{Existence for arbitrary data.}
+Take a finite set $S\subseteq I$ and positive integers $k_t$, $t\in S$, with $\sum_{t\in S} k_t=N$. Use the evaluation map
+\[
+ f\longmapsto\big(f^{(j)}(t)\big)_{t\in S,\ 0\le j<k_t}.
+\]
+The zero bound gives injectivity on $E_m$. It gives injectivity on the complexification as well, by taking real and imaginary parts. The complex source is parametrized by two polynomials of degree at most $m$, uniquely by independence of the exponentials. The target has dimension $N$. Thus every complex vector has a preimage. Taking real parts solves any real problem, and injectivity gives uniqueness. The translated obstruction gives two solutions for zero data as soon as (i) fails.
+
+The formal proof uses an index for each pair $(t,j)$ and a finite set of actual real nodes. Induction removing the least node converts homogeneous data into a witness for the zero count. No spacing or genericity assumption on the nodes is used.
+
+\newpage
+\subsection{The sinc determinant}
+For $c=x/2$ choose endpoints $-1,1$, scaling the space to polynomial multiples of $\exp(\pm\ii ct)$. Write $K(t,u)=\sinc(c(t-u))$, with $\sinc v=\sin(v)/v$ extended at zero. For lists $U,V$ each of length $p$, the pooled evaluation determinant divided by the pooled Vandermonde is, up to a nonzero constant depending only on $p,c$,
+\begin{equation}\label{pooled}
+ \frac{\det K(U,V)}{\Delta(U)\Delta(V)} .
+\end{equation}
+For distinct points, change both polynomial blocks to the Lagrange basis at $U$. Eliminating the rows at $U$ gives entries $2\ii\sin(c(v_i-u_j))$ times
+$\prod_l(v_i-u_l)/[(v_i-u_j)\prod_{l\ne j}(u_j-u_l)]$, up to row and column phases whose products cancel. Cancelling cross differences gives \eqref{pooled}. Divided differences extend the identity to repeated points. Each side there is its corresponding jet determinant multiplied by a nonzero factor.
+
+When $r$ is even, take $U=V$ with half the multiplicities. The confluent Gram determinant is positive. In the Fourier representation the derivative sections are polynomial multiples of exponentials with distinct frequencies, an independent family. Hence all even $r$ can be discarded.
+
+\subsection{The mixed jet obstruction}
+Write $r=2b+1$, $a=m-b$, $a\ge b\ge1$. The endpoint orders are $2a+1,2b+1$. In the Hilbert space $\sH_c$ with reproducing kernel $K$, impose zeros of orders $a,b$ at $-1,1$ respectively, giving a subspace $V$. Use $a$ left jets and $b$ right jets in both lists of \eqref{pooled}, together with one extra left jet in the first list and one extra right jet in the second.
+
+If the mixed determinant vanishes, the Schur complement of the common jet Gram matrix is zero. In other words the representer $w$ of the $b$th derivative at 1 on $V$ also has zero $a$th derivative at $-1$. This representer is nonzero by the same independence. Then $H=w/(t+1)$ lies in $V$, $tH\in\sH_c$, and $(t-1)H$ is annihilated by the right jet. In particular
+\begin{equation}\label{null}
+ 0=\Re\langle(t+1)H,(t-1)H\rangle=\|tH\|^2-\|H\|^2,\qquad H\ne0 .
+\end{equation}
+
+\newpage
+\subsection{Division and the Fourier model}
+Use the isometry $q\in L^2([-1,1],\rd u/2)\mapsto g\in\sH_c$ given by
+\[
+ g(t)=\int_{-1}^1\ee^{\ii c(t+1)u}q(u)\,\rd u/2 .
+\]
+Its reproducing kernel is $K$, and the map is injective by Fourier uniqueness. By Plancherel, $\|g\|^2=(c/\pi)\int_{\RR}|g(t)|^2\,\rd t$. In particular multiplication by the real variable is symmetric on its natural domain. If $g(-1)=0$, integration by parts shows that division by $t+1$ corresponds to $q\mapsto-\ii c\int_{-1}^u q(v)\,\rd v$. Translation deals with every other real zero. All identities at removable singularities use continuous extension.
+
+Define $w_0(t)=(t-1)/(t+1)$ and
+\[
+ g=\left(\frac{t+1}{t-1}\right)^b w .
+\]
+This belongs to $\sH_c$ because each factor acts by the identity plus twice division at 1 while there is a remaining zero. It has order at least $m+1$ at $-1$. Moreover $w_0^b g=(t+1)H$, $w_0^{b+1}g=(t-1)H$. Only the implication from a singular Hermite problem to a null energy is needed.
+
+\paragraph{Regularity of the density.}
+The representer $w$ is a finite linear combination of derivative sections. Their Fourier densities are polynomial multiples of exponentials on $\I$, so $w$ admits a continuous density. At a zero $t_0$ of a transform with density $q$, put $\alpha=c(t_0+1)$. Division by $t-t_0$ replaces $q$ by
+\[
+ -\ii c\,\ee^{-\ii\alpha u}\int_{-1}^u\ee^{\ii\alpha v}q(v)\,\rd v .
+\]
+The upper boundary term vanishes because $g(t_0)=0$ for the transform being divided. Each successive division therefore preserves continuity. In particular we may use a continuous density for the final $g$ and extend it constantly beyond either endpoint. This yields the regularity used in the Fourier argument. Section~\ref{sec:section} obtains continuous densities directly from a finite list of functions.
+
+The transform $g$ is nonzero since $w$ is nonzero. The two functions in \eqref{null} will be represented by consecutive iterates of a single operation on its density.
+
+\newpage
+\section{Compression of an odd power}
+For $k=a+1=m-b+1$, let $\JJ_k$ act on square-summable sequences indexed by $j\ge k$. It has zero diagonal and symmetric nearest-neighbor entries
+\[
+ (\JJ_k)_{j,j+1}=\frac1{\sqrt{(2j+1)(2j+3)}} .
+\]
+It is compact, as shown in Section 4. Write $\Lop_k(x)=I-x\JJ_k$ and let $P$ project to indices $j\ge m+1$.
+
+\begin{lemma}\label{odd}
+A mixed zero at length $y>0$ gives some $0\ne f=Pf$ with
+\[
+ \langle\Lop_k(y)^{2b+1}f,f\rangle=0 .
+\]
+Thus strict positivity on that tail at a single test length $x\ge\xi_m$ suffices for each pair.
+\end{lemma}
+\begin{proof}
+Write $c=y/2$. Use the density $q$ of $g$ from Section 2 and put
+\[
+ Tq(\omega)=\int_{-1}^1\ee^{\ii\omega u}q(u)\,\rd u,\quad
+ Aq(u)=\int_{-1}^u q(v)\,\rd v,\quad q_{r+1}=q_r+\ii y A q_r,\quad q_0=q .
+\]
+Then $g(t)=Tq(c(t+1))/2$. For any iterate with zero integral, integration by parts gives
+\[
+ \omega Tq_{r+1}(\omega)=(\omega-y)Tq_r(\omega).
+\]
+This identity holds even at $\omega=0$. Away from zero it realizes the multiplier $w_0$. Continuity determines the removable value.
+
+\paragraph{Vanishing jets.}
+Put $M_j(q)=\int_{-1}^1P_j(u)q(u)\,\rd u$ for the Legendre polynomials with $P_j(1)=1$. Differentiating $Tq$ under the integral at zero gives the moments of $(\ii u)^j$. Hence $M_j(q)=0$ for $0\le j\le m$. From the three-term recurrence one obtains $P_{n+2}'-P_n'=(2n+3)P_{n+1}$, and $P_{n+2}-P_n$ vanishes at both endpoints. Integrating by parts yields
+\begin{equation}\label{leg}
+ (2n+3)M_{n+1}(Aq)=M_n(q)-M_{n+2}(q),\qquad n\ge0.
+\end{equation}
+For the bottom row $M_0(Aq)=M_0(q)-M_1(q)$. Thus $M_j(q_r)=0$ for $j\le m-r$ through $r=b$. All $b+1$ multiplications are justified.
+
+\newpage
+\noindent\textbf{Phases and compression.}
+Set $\phi_j(q)=\ii^jM_j(q)$ and $f_j=\sqrt{2j+1}\,\phi_j(q)$ for $j\ge k$. The two signs in \eqref{leg} combine to give
+\[
+ (2n+3)\big(\phi_{n+1}(q_{r+1})-\phi_{n+1}(q_r)\big)
+ =-y\big(\phi_n(q_r)+\phi_{n+2}(q_r)\big).
+\]
+Multiplying by the square-root weights produces precisely the two off-diagonals of $\Lop_k(y)$. For $r\le b$, the input at the missing index $k-1=a$ is zero. Hence the coordinates on $j\ge k$ are $\Lop_k(y)^r f$ through $r=b+1$. At the last step, discarded terms pair with zero because $q_b$ has no modes below $k$. Also $f=Pf$ and $\langle\Lop_k(x)^i e,f\rangle=0$ for $0\le i<b$ by tridiagonality, where $e$ is the first coordinate.
+
+\paragraph{The normalization.}
+For continuous densities $u,v$, Legendre Parseval gives
+\begin{equation}\label{parse}
+ \sum_{j\ge0}(2j+1)\Re\big(M_j(u)\overline{M_j(v)}\big)
+ =2\Re\int_{-1}^1 u(s)\overline{v(s)}\,\rd s .
+\end{equation}
+Here is a proof using \eqref{leg} alone for orthogonality. Write $B_{ij}=M_i(P_j)$. The endpoint identity gives $B_{n+1,0}=0$. For $m\ge1$ we have $(2m+1)AP_m=P_{m+1}-P_{m-1}$. For $m=0$, $AP_0=P_1+1$. Consequently
+\[
+ (2n+3)(B_{n+1,m+1}-B_{n+1,m-1})
+ =(2m+1)(B_{n,m}-B_{n+2,m}),
+\]
+where the second term on the left is omitted at $m=0$. Induction on the column gives $B_{ij}=0$ for $i>j$. Setting $m=n$ gives $(2n+1)B_{nn}=2$ from $B_{00}=2$. The three-term recurrence puts every monomial in the span. Uniform polynomial approximation on $\I$ for both real components, then density of continuous functions in $L^2$, prove completeness. Apply Hilbert space Parseval. Cauchy--Schwarz gives absolute convergence.
+
+The right side of \eqref{parse} is four times the real inner product of the transforms in $\sH_c$. For $(q,q)$ it gives $\|f\|^2=4\|g\|^2>0$. For $(q_b,q_{b+1})$ it gives
+\[
+ \langle\Lop_k(y)^{2b+1}f,f\rangle
+ =\Re\langle\Lop_k(y)^b f,\Lop_k(y)^{b+1}f\rangle=0
+\]
+by \eqref{null}. The real and imaginary components contribute separately. Finally for $0<y<x$ and real $s$, $(y^{-1}-s)^{2b+1}>(x^{-1}-s)^{2b+1}$. Sum over the modes in Section 4 and multiply by $y^{2b+1}$ to transfer strict positivity to $y$.
+\end{proof}
+
+\newpage
+\subsection{The section matrix and the Hermite problem}\label{sec:section}
+We give a second reduction that works directly with the matrix in the formal proof. Fix $y>0$ and use the interval $[0,y]$ in the original variable $z$. In complex $L^2(\I,\rd u)$ put $(D_yw)(u)=\ee^{\ii yu}w(u)$ and let
+\[
+ \mathcal B_{r,s}=(P_i)_{i<r}\ \cup\
+    (\ee^{-\ii yu}P_j)_{j<s},\qquad S_{r,s}=\operatorname{span}\mathcal B_{r,s}.
+\]
+Lists are concatenated. The matrix for the odd split has entries
+\begin{equation}\label{mixedgram}
+ G_{\alpha\beta}(y)=\int_{-1}^1\overline{\alpha(u)}\beta(u)\,\rd u,
+ \quad \alpha\in\mathcal B_{a+1,b},\quad\beta\in\mathcal B_{a,b+1}.
+\end{equation}
+For an even split the same list occurs on both sides. A row permutation has no effect on nonsingularity.
+
+\paragraph{Independence.}
+A relation $p(u)+\ee^{-\ii yu}q(u)=0$ almost everywhere holds on the open interval by continuity. Differentiation lowers the degree of the first polynomial and replaces the second by $q'-\ii yq$, preserving its degree if $q\ne0$. This is impossible after sufficiently many differentiations. The $P_j$ have distinct degrees. This proves independence, and settles the equal-list Gram matrix.
+
+\paragraph{Clearing the two endpoint factors.}
+Let $r+s=m+1$. For $w\in S_{r,s}$ put
+\begin{equation}\label{cleared}
+ \Phi w(z)=z^r(z-y)^s Tw(z).
+\end{equation}
+This lies in the complexification of $E_m$. For $c=0$ or $y$, put $H_c(p)=T(\ee^{-\ii cu}p(u))$. Integration by parts gives
+\[
+ \ii(z-c)H_c(p)(z)=
+ \ee^{\ii z}\ee^{-\ii c}p(1)-\ee^{-\ii z}\ee^{\ii c}p(-1)-H_c(p')(z).
+\]
+If $\deg p<d$, multiplication by $(z-c)^{d-1}$ and induction give $(z-c)^dH_c(p)$ as a sum of two exponentials with polynomial coefficients of degrees $<d$. At $d=0$ the input is zero. Take $d=r,s$ respectively and multiply by the unused factor. The identity holds at both endpoints without division. Linearity now gives
+\[
+ \Phi w(z)=\ee^{\ii z}A_w(z)+\ee^{-\ii z}B_w(z),\qquad
+ \deg A_w,\deg B_w<m+1 .
+\]
+The two polynomials are unique by independence of distinct frequencies.
+
+\newpage
+\paragraph{Recovering the entire Hermite subspace.}
+The image of $\Phi$ is exactly the space of waves with orders at least $r,s$ at $0,y$. First, for any smooth $g$,
+\[
+ ((z-c)g)^{(j+1)}(z)=(z-c)g^{(j+1)}(z)+(j+1)g^{(j)}(z).
+\]
+At $z=c$ multiplication adds one forced zero. At $z\ne c$ it preserves each order by triangular elimination. Thus $\Phi w$ has the two base orders. If it has orders $r+u,s+v$, then $Tw$ has orders $u,v$, and conversely.
+
+Consider the linear map from the $r+s$ section coefficients to $A_w$. If $A_w=0$, the wave reduces to $\ee^{-\ii z}B_w(z)$. Its orders at $0,y$ imply that $B_w$ is divisible by $z^r(z-y)^s$, so $B_w=0$. For an explicit argument, a zero of the wave is a root of $B_w$. Factor out the corresponding linear polynomial, cancel one jet by the displayed identity and repeat.
+
+Now $\Phi w=0$ implies that $Tw$ has orders at least $r,s$. Its first $r$ left and $s$ right moments vanish, so the equal-list Gram matrix of $\mathcal B_{r,s}$ kills the coefficient vector. Independence gives $w=0$. Consequently the map to $A_w$ is injective between spaces of the same dimension $m+1$, hence surjective.
+
+For a given wave satisfying the base orders, choose $w$ to match its positive-frequency polynomial. The difference is a single exponential times a polynomial of degree at most $m$, with $m+1$ prescribed zeros. The same cancellation argument proves that the difference vanishes. This proves the asserted image formula.
+
+\paragraph{The direct Hermite reduction.}
+Fix $y>0$ and $r+s=u+v=m+1$ with all four indices nonnegative. Let $\mathcal N$ consist of the waves in the complexification of $E_m$ vanishing to orders at least $r+u$ at $0$ and $s+v$ at $y$. Then
+\[
+ \det\left[\langle \alpha,\beta\rangle\right]_{
+ \substack{\alpha\in\mathcal B_{u,v}\\\beta\in\mathcal B_{r,s}}}\ne0
+ \quad\Longleftrightarrow\quad\mathcal N=\{0\}.
+\]
+For $F\in\mathcal N$, write $F=\Phi w$ and cancel the base orders. The remaining derivatives are the row moments described below. Thus the Gram matrix kills the coefficient vector of $w$. Conversely, a vector in the matrix kernel makes these moments vanish, so $\Phi w\in\mathcal N$. Injectivity of $\Phi$ preserves nonzero vectors. The critical length proof uses the forward implication. The ancillary Lean source proves both directions in \texttt{Referee.gram\_iff\_free}.
+
+\newpage
+\noindent
+Take $(r,s)=(a,b+1)$. To obtain orders $2a+1,2b+1$ for $F$, the remaining orders $a+1,b$ must be imposed on $Tw$. In fact
+\[
+ (Tw)^{(j)}(z)=\ii^j\int_{-1}^1 u^j\ee^{\ii zu}w(u)\,\rd u .
+\]
+Differentiation under the integral gives the formula. At $y$ the factor is $\ee^{+\ii yu}$ because the row function is conjugated. The triangular change of basis between powers and Legendre polynomials is invertible, giving precisely the rows of \eqref{mixedgram}. For even orders $2r,2s$, use $(r,s)$ in both lists. A complex obstruction gives a real one by taking a nonzero real or imaginary part. This argument bypasses the limit of divided differences in \eqref{pooled}.
+
+\paragraph{Moving moments between the endpoints.}
+Write $B_y=I+\ii yA$ and $\mathcal Z_n(w)$ for $M_i(w)=0$ for $0\le i<n$. For continuous $w$ the fundamental theorem of calculus gives
+\[
+ A D_y B_y w=D_y A w,\qquad B_{-y}D_y B_y w=D_y w .
+\]
+The first identity follows by differentiating $D_yAw$ and checking the value at $-1$. Replacing $y$ by $-y$ proves the other inverse identity, so $B_y^{-1}=D_{-y}B_{-y}D_y$.
+
+By \eqref{leg} and its bottom row, $\mathcal Z_{n+1}(w)$ implies $\mathcal Z_n(B_y w)$. Conversely, if $M_0(w)=0$ and $\mathcal Z_n(B_yw)$, the bottom row gives $M_1(w)=0$ when $n>0$. Successive rows give $\mathcal Z_{n+1}(w)$ since $y\ne0$. Further, $M_0(w)=0$ implies $M_0(D_y B_y w)=0$ by the first identity at $1$.
+
+If \eqref{mixedgram} is singular, independence gives $0\ne w\in S_{a,b+1}$ orthogonal to $S_{a+1,b}$. Thus $\mathcal Z_{a+1}(w)$ and $\mathcal Z_b(D_y w)$ hold. One inverse step gives $v=B_y^{-1}w$ with $M_0(v)=0$ by the last observation at $-y$, hence $\mathcal Z_{a+2}(v)$ and $\mathcal Z_{b-1}(D_yv)$. Iteration gives $w=B_y^b q$ with $\mathcal Z_{m+1}(q)$.
+
+One forward step gives $\mathcal Z_a(B_yw)$ and $\mathcal Z_{b+1}(D_y B_yw)$ by the same rules. Thus $B_yw\perp S_{a,b+1}$ and
+\[
+ 0=\Re\int_{-1}^1 w\overline{B_yw}\,\rd u
+   =\Re\int_{-1}^1 q_b\overline{q_{b+1}}\,\rd u .
+\]
+As $q$ is nonzero in $L^2$, \eqref{parse} and the compression argument give a contradiction whenever the odd power is strictly positive on the tail.
+
+\newpage
+\subsection{The pure split from the same map}\label{puremap}
+For $r=m+1$, $s=0$, the remaining orders are $m,1$. The first $m$ moments at zero force $w$ to be a multiple of $P_m$. Write $T_n(z)=T(P_n)(z)$. The required formula is
+\begin{equation}\label{planewave}
+ T_n(z)=2\ii^n\sph_n(z)\qquad(z>0).
+\end{equation}
+We include the verification since it also gives the exact boundary obstruction in Lean.
+
+\paragraph{A differential recurrence.}
+The polynomial $P_{n+1}(u)-uP_n(u)$ vanishes at both ends and has derivative $nP_n(u)$. Integration by parts gives, for all $z$,
+\[
+ zT_n'(z)=nT_n(z)+\ii zT_{n+1}(z).
+\]
+For $z>0$, $T_0(z)=2\sin(z)/z$. To check the normalization directly from the series, put $U_n=z\sph_n$ as in Section~\ref{rootorder}. The equation $U_0''+U_0=0$ holds for $z>0$ and $U_0(0)=0$, $U_0'(0)=1$. The sum of squares of $U_0-\sin$ and its derivative has derivative zero on the positive axis and is continuous at zero. Hence $U_0=\sin$. For the induction step differentiate $zT_n=2\ii^n U_n$ and use \eqref{coupled} with the recurrence above.
+
+\paragraph{Vanishing at the origin and the first obstruction.}
+We have $T_n(0)=0$ for $n>0$ by Legendre orthogonality. Differentiating the recurrence $j$ times at zero gives
+\[
+ (j-n)T_n^{(j)}(0)=\ii jT_{n+1}^{(j-1)}(0),\qquad j\ge1 .
+\]
+Induction yields $T_n^{(j)}(0)=0$ for $j<n$. Thus $z^{m+1}T_m(z)$ has at least $2m+1$ zeros at the origin and is nonzero somewhere before $\xi_m$. It vanishes at a positive $y$ exactly when $\sph_m(y)=0$.
+
+At $y=\xi_m$, scale this wave to equal one at a point where it is nonzero and take its real part. This produces a nonzero member of $E_m$ with $2m+2$ prescribed zeros on $[0,\xi_m]$. Below $\xi_m$, the last right condition and \eqref{planewave} force the coefficient of $P_m$ to be zero.
+
+\newpage
+\subsection{A finite negative-index criterion}
+At a test length with $L=\Lop_k(x)$ invertible write $U=L^{-1}$, let $e$ be the first coordinate vector, and set
+\[
+ R_k(z)=\langle e,(L-zI)^{-1}e\rangle=\sum_{j\ge0} C_j z^j,\qquad
+ \Gmat_b=(C_{i+j})_{1\le i,j\le b}.
+\]
+The inner product here is linear in the second variable. Denote the negative index of $L$ by $q$, finite since $L$ is a compact perturbation of the identity.
+
+\begin{proposition}\label{index}
+If $\Gmat_b$ has $q$ negative directions, then $P L^{2b+1}P$ is strictly positive on the range of $P$.
+\end{proposition}
+\begin{proof}
+For the form $[u,v]=\langle Lu,v\rangle$, the matrix on $U^2e,\ldots,U^{b+1}e$ is $\Gmat_b$, since $C_j=\langle e,U^{j+1}e\rangle$. The vectors are independent by applying $L^{b+1}$ and using the nonzero off-diagonals. If $f=Pf$ then $y=L^bf$ is form-orthogonal to all of them since
+\[
+ [U^{i+1}e,y]=\langle L^{b-i}e,f\rangle=0,\qquad 1\le i\le b.
+\]
+Let $W$ be a negative subspace of dimension $q$ in their span. Projection to the negative spectral space of $L$ is injective on $W$, hence onto. Subtract from nonzero $y$ the vector $w\in W$ with the same projection. Then $y-w\ne0$ and $0<[y-w,y-w]=[y,y]+[w,w]$, implying $[y,y]>0$.
+\end{proof}
+
+\paragraph{An equivalent smaller test.}
+If $\Gmat_b=A-BB^\top$ with $A$ positive definite and $B$ having $q$ columns, the condition is equivalent to $B^\top A^{-1}B\succ I_q$. Indeed congruence by $A^{-1/2}$ preserves inertia and the nonzero squared singular values of $A^{-1/2}B$ can be read on either side. We will construct the negative subspace itself, avoiding the inversion of $A$.
+
+\newpage
+\section{The signed spectral measure}
+Write $d=2k+1$. Let $t_1<t_2<\cdots$ denote the positive zeros of $\sph_{k-1}=\sph_a$ and let $\sJ=\{\pm t_j:j\ge1\}$.
+
+\paragraph{The compact operator.}
+Relabel indices as $k+i$, $i\ge0$. With $D_i=2(k+i)+1$ and link $w_i=1/\sqrt{D_i D_{i+1}}$,
+\[
+ w_i^2=\frac1{2D_i}-\frac1{2D_{i+1}} .
+\]
+Truncate the two off-diagonals to links $i<N$. Each omitted band has norm at most $(\sum_{i\ge N}w_i^2)^{1/2}$ by Cauchy--Schwarz and the coordinate norm bound. The error is at most $2/\sqrt{2D_N}$. Hence the finite-rank symmetric sections converge in operator norm, giving a compact self-adjoint operator with the asserted rows.
+
+\paragraph{The series and the norm.}
+For real $t$ put $j_n=\sph_n(t)$. We use
+\[
+ j_n=t^n\sum_{i=0}^{\infty}
+ \frac{(-t^2/2)^i}{i!\,(2n+2i+1)!!},\qquad
+ t(j_n+j_{n+2})=(2n+3)j_{n+1}.
+\]
+For $t>0$ this is $\sph_n(t)=\sqrt{\pi/(2t)}J_{n+1/2}(t)$ by substitution of $\Gamma(l+3/2)=(2l+1)!!\sqrt\pi/2^{l+1}$ in the ordinary Bessel series. The recurrence follows by matching coefficients. The series is absolutely convergent, with $|j_n|\le |t|^n\exp(t^2/2)/(2n+1)!!\to0$ at fixed $t$. After removing the leading factor $t^n/(2n+1)!!$, the absolute remainder is at most $(\exp(t^2/2)-1)/(2n+3)$. Thus for $t\ne0$, all sufficiently high orders are nonzero. Two adjacent zeros would propagate upwards, an impossibility.
+
+Define the real quantity
+\[
+ H_n=t^2(j_{n+1}^2-j_n j_{n+2})+t j_n j_{n+1}.
+\]
+Subtracting consecutive expressions and using the recurrence twice gives
+\[
+ H_n-H_{n+1}=(2n+3)j_{n+1}^2.
+\]
+Since $H_n\to0$, the vector $v(t)_j=\sqrt{2j+1}\,\sph_j(t)$, $j\ge k$, has squared norm $H_a$. Direct substitution at the first and interior rows gives
+\begin{equation}\label{forced}
+ (I-t\JJ_k)v(t)=\frac{t}{\sqrt d}\sph_a(t)e .
+\end{equation}
+
+\newpage
+\subsection{Completeness and spectral weights}
+For $t\in\sJ$ we have $H_a=t^2\sph_{a+1}(t)^2$. Thus the signed normalization
+\begin{equation}\label{modes}
+ V_t=\frac{v(t)}{t\sph_{a+1}(t)},\qquad
+ \JJ_k V_t=t^{-1}V_t,\qquad
+ \langle e,V_t\rangle=\frac{\sqrt d}{t}
+\end{equation}
+gives a unit eigenvector and fixes the mass, including its constant.
+
+Conversely any nonzero eigenvector has nonzero first coordinate by propagation along the nonzero links. Pairing it with \eqref{forced} at $t$ reciprocal to its nonzero eigenvalue forces $\sph_a(t)=0$. This also proves simplicity, since two independent vectors at one eigenvalue would have a nontrivial combination with zero first coordinate. At eigenvalue zero one parity vanishes, and the other satisfies $u_{i+2}=-(w_i/w_{i+1})u_i$ in relabeled coordinates. This contradicts square summability unless $u=0$.
+
+\paragraph{Why the modes exhaust the space.}
+Distinct modes are orthogonal. Their closed span has invariant orthogonal complement $K$. If $K$ were nontrivial then $J=\JJ_k|_K$ would be nonzero by the trivial kernel. Take $v$ of maximum norm $M>0$ in the compact closure of the image of its closed unit ball. For unit-ball $u$, $\langle Ju,v\rangle=\langle u,Jv\rangle\le\|Jv\|$. Passing to the closure yields $M^2\le\|Jv\|\le M^2$. Now
+\[
+ \|J^2v\|\le M^3,\qquad \langle J^2v,v\rangle=M^4,
+\]
+so $\|J^2v-M^2v\|^2\le0$. Either $Jv+Mv$ gives a nonzero eigenvector at $M$, or $v$ gives one at $-M$. Both contradict the characterization above. This argument on the real space suffices by complexification.
+
+Parseval applied to $e$ and parity of the defining series give
+\begin{equation}\label{massrule}
+ \sum_{t\in\sJ}\frac d{t^2}=1,\qquad
+ \sum_{t\in\sJ,\ t>0}t^{-2}=\frac1{2d}.
+\end{equation}
+The complete basis is infinite, so parity gives infinitely many positive roots. The mass identity gives only finitely many in each bounded interval. The spectral calculation uses the series itself and requires no prior zero-spacing theorem.
+
+\newpage
+\subsection{The Green form and its sign}
+Fix $x>0$ with $x\notin\sJ$. Put $s_t=t/(t-x)$. By \eqref{massrule} only finitely many roots have $|t|\le2x$. Thus $|s_t|\le2$ except on a finite set, on which each denominator is nonzero. The diagonal multiplier by $s_t$ in the basis \eqref{modes} is a bounded two-sided inverse $U$ of $L=\Lop_k(x)$.
+
+For real $z$ near zero put $y=x/(1-z)$. By \eqref{forced},
+\[
+ (L-zI)v(y)=(1-z)(I-y\JJ_k)v(y)
+             =\frac{x\sph_{k-1}(y)}{\sqrt d}\,e .
+\]
+Since the first coordinate of $v(y)$ is $\sqrt d\,\sph_k(y)$, inversion gives
+\begin{equation}\label{R}
+ R_k(z)=\langle e,(L-zI)^{-1}e\rangle=\frac{d}{x}\frac{\sph_k(y)}{\sph_{k-1}(y)}.
+\end{equation}
+The Taylor coefficients at zero also follow from the operator geometric series when $|z|\|U\|<1$. For $v_t=(1,s_t,\ldots,s_t^{b-1})^\top$ this gives
+\begin{equation}\label{G}
+ \Gmat_b=\sum_{t\in\sJ}\frac d{t^2}s_t^3 v_t v_t^\top,\qquad
+ q=\#\{j:0<t_j<x\}.
+\end{equation}
+Indeed the form on the vector $U^2 Q(U)e$ has one factor $s_t^{-1}$ from $L$ and two factors $s_t^2$, one from each vector. This accounts for the cubic power. Absolute convergence follows from boundedness of the multipliers and \eqref{massrule}. For every real polynomial of degree $<b$,
+\[
+ \frac{Q^\top\Gmat_b Q}{d}=
+ \sum_{s_t>0}\frac{|t|}{|t-x|^3}\, Q(s_t)^2
+ -\sum_{0<t_j<x}\frac{t_j}{(x-t_j)^3}\,Q(s_{t_j})^2 .
+\]
+Here $Q$ on the left denotes its coefficient vector. The positive part of \eqref{G} gives $A$ positive definite, since a nonzero polynomial cannot vanish at infinitely many distinct points. The negative part is $-BB^\top$ with columns $\sqrt{d|s_t|^3/t^2}\,v_t$.
+
+As a check, $\sph_{k-1}'(t)=-\sph_k(t)$ at a root, and $\rd y/\rd z=t^2/x$ at $z=1-x/t$ for the ratio in \eqref{R}. Its residue is $-d/t^2$, as required by \eqref{modes}. The telescoping norm calculation supplies the weights independently.
+
+\newpage
+\subsection{Ordering the roots from the series}\label{rootorder}
+Write $F_n(t)=t^{-n}\sph_n(t)$, continued by its series at zero, and $U_n(t)=t\sph_n(t)$. Differentiating the series gives $F_n'=-tF_{n+1}$. In fact, on $|t|\le M$ the absolute derivatives of the terms with indices $i+1$ are bounded by
+\[
+ \frac{M(M^2/2)^i}{i!\,(2n+2i+3)!!},
+\]
+a summable majorant. The recurrence now yields, for $t>0$,
+\begin{align}
+ U_n'&=(n+1)U_n/t-U_{n+1},&
+ U_{n+1}'&=U_n-(n+1)U_{n+1}/t,\label{coupled}\\
+ U_n''&=-p_n(t)U_n,& p_n(t)&=1-n(n+1)/t^2 .\notag
+\end{align}
+
+\paragraph{Comparison in both directions.}
+Let $f''+pf=g''+qg=0$ on $[\alpha,\beta]$, with $q\ge p$, $f$ positive inside and zero at both ends. Then $g$ has a zero on this closed interval. Otherwise orient $g$ positively. Since $(f'g-fg')'=(q-p)fg\ge0$, the derivative of $f/g$ cannot be positive at one point and negative at a later point. The mean value theorem on the two sides of any interior point forces just that.
+
+For $L>2(n+1)$ take $f(t)=\sin((t-L)/2)$ on $[L,L+2\pi]$ and $g=U_n$. Since $p_n\ge1/4$, there are zeros beyond every cutoff. Local finiteness follows from \eqref{massrule}. This gives a least positive zero and a least successor of every positive zero.
+
+Conversely, between successive positive roots orient $U_n$ positively as $f$. If $p_n\le r^2$ there, $r>0$, a gap shorter than $\pi/r$ would make $g(t)=\cos(r(t-(\alpha+\beta)/2))$ strictly positive on the closed interval. Thus every gap is at least $\pi/r$. With $r=1$ the recursive list tends to infinity and skips no positive zero. Parity gives the negative roots.
+
+\paragraph{First roots.}
+Since $F_n(0)=1/(2n+1)!!>0$, $U_n$ is positive up to its first positive zero $\xi_n$, excluding that zero. By \eqref{coupled},
+$(t^{n+1}U_{n+1})'=t^{n+1}U_n$. The product vanishes at zero and is strictly positive through $\xi_n$. Thus $\xi_n<\xi_{n+1}$.
+
+\newpage
+\subsection{Two discrete comparisons for the first root}\label{trialsection}
+Set $d_n=2n+3$ and $Y_i^{(n)}=\sph_{n+i}(\xi_n)$. The preceding argument gives $Y_0^{(n)}=0$, $Y_i^{(n)}>0$ for every $i\ge1$. For each fixed $n$, $Y_i^{(n)}\to0$ and
+\[
+ Y_i^{(n)}+Y_{i+2}^{(n)}
+   =\frac{d_n+2i}{\xi_n}Y_{i+1}^{(n)} .
+\]
+The spectral description also gives $\xi_n^{-1}=\lambda_{\max}(\JJ_{n+1})$.
+
+\paragraph{Relative bound.}
+For $a<m$ write $W_i=Y_{i+1}^{(a)}Y_i^{(m)}-Y_i^{(a)}Y_{i+1}^{(m)}$. Subtraction gives
+\[
+ W_{i+1}-W_i
+ =\left(\frac{d_a+2i}{\xi_a}-\frac{d_m+2i}{\xi_m}\right)
+       Y_{i+1}^{(a)}Y_{i+1}^{(m)} .
+\]
+If $\xi_a/\xi_m\le d_a/d_m$, these differences are nonnegative and are strictly positive for $i>0$ since $\xi_a<\xi_m$. This contradicts $W_0=0$ and $W_i\to0$. Consequently
+\begin{equation}\label{ratio}
+ \frac{\xi_a}{\xi_m}>\frac{a+3/2}{m+3/2}.
+\end{equation}
+
+\paragraph{Absolute bound by thirteen integer tests.}
+Use the vector with boundary entries $v_0=v_{14}=0$ and interior entries
+\[
+ (53,100,137,162,174,174,164,147,125,100,74,48,23).
+\]
+Direct multiplication verifies for $0\le i\le12$
+\[
+ 1000(325+2i)v_{i+1}<531\cdot325(v_i+v_{i+2}).
+\]
+As $d_m\ge325$ for $m\ge161$, division by $325$ and monotonicity of $1+2i/d_m$ give $(d_m+2i)v_{i+1}<X_m(v_i+v_{i+2})$, where $X_m=531d_m/1000$. If $\xi_m\ge X_m$, replacing $Y^{(a)}$ by $v$ in $W_i$ makes $W_{i+1}-W_i$ strictly positive for $0\le i\le12$. But $W_0=0$ and $W_{13}=-23Y_{14}^{(m)}<0$. We have proved
+\begin{equation}\label{trial}
+ \xi_m<X_m=\frac{531}{500}(m+\tfrac32),\qquad m\ge161 .
+\end{equation}
+
+\newpage
+\subsection{The pure endpoint and the order-three case}\label{pure}
+Let $b=1$, $a=m-1\ge1$, $k=a+1$, $x=\xi_{a+1}$. By Rolle's theorem applied to $F_a$ between its first two positive zeros and $F_a'=-tF_{a+1}$, we have $t_1<x<t_2$. Thus $L=\Lop_k(x)$ is invertible with exactly one negative direction.
+
+\paragraph{A scalar minimum.}
+Write $J=\JJ_k$, $c(t)=U_a(t)/\sqrt d$ and $N(t)=\|v(t)\|^2$ for the vector in \eqref{forced}. The telescoping norm and the recurrence give
+\[
+ N(t)=U_a(t)^2+U_{a+1}(t)^2-2(a+1)\sph_a(t)U_{a+1}(t).
+\]
+Since $U_{a+1}(x)=0$, \eqref{coupled} gives
+\[
+ N(x)=U_a(x)^2>0,\quad N'(x)=0,\quad c'(x)=(a+1)c(x)/x.
+\]
+Put $p=L^{-1}v(x)$ and $\eta=\langle e,p\rangle$. Pairing \eqref{forced} with $p$ gives
+\[
+ \langle v(t),v(x)\rangle=c(t)\eta+(t-x)\langle v(t),Jp\rangle .
+\]
+In particular $c(x)\eta=N(x)$. Expand the following square and use the pairing to eliminate the varying cross term.
+\begin{align*}
+ &\|v(t)-v(x)+(t-x)Jp\|^2\\
+ &\quad=N(t)-2c(t)\eta+N(x)-2(t-x)\langle v(x),Jp\rangle
+            +(t-x)^2\|Jp\|^2 .
+\end{align*}
+The right side has a minimum at $x$. Its derivative gives $x\langle v(x),Jp\rangle=-(a+1)N(x)$. Since $p=v(x)+xJp$,
+\[
+ \langle Lp,p\rangle=-aN(x)<0,\qquad L^2p=c(x)e .
+\]
+Hence $p$ spans the requisite negative line in Proposition~\ref{index}. This gives strict positivity of the cubic compression without differentiating a vector series. Equivalently $C_2=-ad$. For $m=0,1$ no mixed odd split occurs.
+
+\paragraph{Identity for the independent matrix check.}
+At any regular test point, \eqref{coupled} gives $r'=1-2kr/y+r^2$ for $r(y)=\sph_k(y)/\sph_{k-1}(y)$. Thus \eqref{R} yields
+\[
+ (1-z)^2R_k'=d-2k(1-z)R_k+(x^2/d)R_k^2.
+\]
+
+\newpage
+\section{Uniform root estimates for the growing splits}
+In Sections 5--8 assume $m\ge161$, $2\le b\le m/2$, $a=m-b$ and choose a regular test point $x>\xi_m$ as below. Set $D=x-t_1$. We use the following rational constants.
+\begin{equation}\label{constants}
+ \begin{gathered}
+ g=17b/50,\qquad
+ \sigma=\begin{cases}1/10&b\le10,\\1/2&b>10,\end{cases}\\
+ R=\begin{cases}
+ 67/100& b\le30,\\
+ 83/100&31\le b\le62,\\
+ 89/100&b\ge63,
+ \end{cases}
+ \qquad d_0=gR,\qquad p_0=\lfloor d_0\rfloor .
+ \end{gathered}
+\end{equation}
+The scalar $R$ is a frequency bound, distinct from the function $R_k(z)$.
+
+\begin{lemma}\label{spacing}
+There exists $x>\xi_m$ with $\sph_a(x)\ne0$ such that
+\[
+ 0<D<\pi g,\qquad D/x<\sigma,\qquad D/(2d)<\sigma .
+\]
+Successive positive roots of $\sph_a$ are separated by at least $\pi$. If both roots are below $x$ their separation is at least $\pi/R$. In particular $p=q-1\le p_0$.
+\end{lemma}
+\begin{proof}
+The first zero of $\sph_a$ is $t_1=\xi_a$. By \eqref{ratio} and \eqref{trial}, we can choose
+\[
+ \xi_m<x<\min\{X_m,\ \xi_a d_m/d_a,\ t_*\},
+\]
+where $t_*$ is the least positive zero of $\sph_a$ strictly above $\xi_m$. This zero exists by Section~\ref{rootorder}. The choice makes $x$ regular even if $\xi_m$ itself were a zero of $\sph_a$. Because the transfer to shorter lengths uses the odd power itself, it remains valid across poles of the inverse.
+
+We now have $t_1<\xi_m<x$ and
+\[
+ \frac{t_1}{x}>\frac{d_a}{d_m},\qquad
+ \frac D x<\frac{b}{m+3/2},\qquad x<X_m .
+\]
+\newpage
+\noindent
+Therefore $D/x<b/(m+3/2)\le\sigma$ and $D<(531/500)b<\pi g$ using $\pi>3.14$. Also $2d=4a+6$ and $b/(a+3/2)\le\sigma/(1-\sigma)$, so $D/(2d)<(531/2000)\sigma/(1-\sigma)<\sigma$.
+
+The function $u(t)=t\sph_a(t)$ solves
+\[
+ u''+(1-a(a+1)/t^2)u=0 .
+\]
+Apply the comparison of Section~\ref{rootorder} between consecutive positive zeros. The coefficient is at most one everywhere and at most $R^2$ below $x$. For the latter assertion, $x<X_m$ gives the bounds in the table.
+\[
+ \begin{array}{c|c|c}
+ \text{range}&\text{bound on }a&\text{lower bound on }a/x\\ \hline
+ b\le30 & a\ge m-30 & 3/4\\
+ 31\le b\le62 & a\ge m-62 & 14/25\\
+ b\ge63 & a\ge m/2 & 23/50
+ \end{array}
+\]
+For each row $1-(a/x)^2\le R^2$. Hence the asserted spacings follow, and $p\pi/R\le t_q-t_1<D<\pi g$.
+\end{proof}
+
+\paragraph{Distribution of the interpolation degree.}
+Cancel the first $\ell$ roots above $x$, where
+\[
+ \ell=\lceil3b/10\rceil,\qquad h=b-1-p-\ell,\qquad
+ h_0=b-1-p_0-\ell .
+\]
+Here $h\ge h_0\ge0$. For $b\ge6$ use $p_0\le0.303b$ and $\ell\le0.3b+1$. For $b=2,3,4,5$ the four values of $h_0$ are $0,1,1,1$.
+
+For $0\le i\le p$ put $D_i=x-t_{i+1}$ and $u_i=s_{t_{i+1}}=1-x/D_i<0$. Write $\Delta_j=t_{q+1+j}-x$ and $z_j=1+x/\Delta_j$ for $j\ge0$. The surviving positive poles include those from negative Bessel zeros. They all lie in
+\begin{equation}\label{window}
+ [L_0,H_0]=[1/3,\,1+x/(\pi\ell)] .
+\end{equation}
+Indeed $t_1/(t_1+x)>1/3$ and $\Delta_j\ge j\pi$. Every surviving pole is also smaller than each cancelled $z_j$.
+\newpage
+\section{Cardinal polynomials for all negative directions}
+Let $T_h$ be the ordinary Chebyshev polynomial and $\chi(s)=1+2(L_0-s)/(H_0-L_0)$. Define, for $0\le i\le p$,
+\begin{equation}\label{card}
+ Q_i(s)=
+ \prod_{\substack{0\le j\le p\\j\ne i}}\frac{s-u_j}{u_i-u_j}
+ \prod_{j=0}^{\ell-1}\frac{z_j-s}{z_j-u_i}
+ \frac{T_h(\chi(s))}{T_h(\chi(u_i))}.
+\end{equation}
+Each polynomial has degree at most $b-1$. They are cardinal at the negative poles, $Q_i(u_j)=\mathbf 1_{i=j}$, and vanish at the cancelled positive poles. The denominator in the last factor is positive since $\chi(u_i)>1$.
+
+Use the following positive quantities with empty products equal to one:
+\begin{align}
+ \Acap &=\prod_{j=0}^{\ell-1}\frac{3g+2\sigma j}{3g+3j},&
+ \Bcap &=\prod_{j=0}^{p_0-1}\left(1+\frac{d_0-j}{R\ell}\right),\label{AB}\\
+ F_n(d_0)&=\sum_{i=0}^n\frac{(d_0-i)^n}{i!(n-i)!},&
+ \Fcap&=F_{p_0}(d_0),\notag\\
+ \Tcap&=\max\{1,\rho^{h_0}/2\},&
+ \rho&=\begin{cases}9/2& b\le10,\\7/2& b>10.\end{cases}\notag
+\end{align}
+
+\begin{lemma}[Uniform interpolation bound]\label{cardbound}
+Let $M_i$ be the supremum of $|Q_i|$ on the remaining positive poles. Then
+\[
+ \sum_i M_i\le\Acap\Bcap\Fcap/\Tcap .
+\]
+\end{lemma}
+\begin{proof}
+Fix a remaining positive pole $s$. We bound each of the three factors in \eqref{card} independently of $s$. For the negative poles, $j\ne i$, the exact ratio and its bound are
+\[
+ \left|\frac{s-u_j}{u_i-u_j}\right|=
+ \frac{D_i}{|D_i-D_j|}\left(1+\frac{(s-1)D_j}{x}\right)
+ \le\frac{d_0-i}{|i-j|}\left(1+\frac{d_0-j}{R\ell}\right).
+\]
+Indeed $D_j\le D-j\pi/R$, $|D_i-D_j|\ge |i-j|\pi/R$ and $s-1\le x/(\pi\ell)$. The parenthesis on the left is positive also for $s<1$.
+
+\newpage
+\noindent
+The $p$ factors in parentheses on the right are bounded in product by the first $p$ of the decreasing sequence starting at $j=0$. Appending factors through $p_0-1$ only increases this bound. The whole first product in \eqref{card} is therefore bounded by
+\[
+ \Bcap\frac{(d_0-i)^p}{i!(p-i)!}.
+\]
+
+For a cancelled positive pole $z_j$, use $s<z_j$ and $s\ge1/3$. Direct division yields
+\begin{align*}
+ 0\le\frac{z_j-s}{z_j-u_i}
+ &=\frac{1+(1-s)\Delta_j/x}{1+\Delta_j/D_i}\\
+ &\le\frac{1+(2\sigma/3)\Delta_j/D_i}{1+\Delta_j/D_i}
+ \le \frac{3g+2\sigma j}{3g+3j}.
+\end{align*}
+The last fraction follows by monotonicity in $\Delta_j/D_i\ge j/g$. We used the actual ordering of the poles, since the upper endpoint $H_0$ of the enclosure need not lie below each cancelled pole. Multiplication gives $\Acap$.
+
+For the Chebyshev factor the numerator has absolute value at most one by \eqref{window}. At a negative pole
+\[
+ \chi(u_i)\ge1+\frac{2(1-2D_i/(3x))}{D_i/(\pi\ell)+2D_i/(3x)}
+ \ge1+\frac{2(1-2\sigma/3)}{17/15+2\sigma/3}
+ \ge\frac{\rho+\rho^{-1}}{2}.
+\]
+Here $g/\ell\le17/15$. Since $T_h((v+v^{-1})/2)=(v^h+v^{-h})/2$ for $v\ge1$, the denominator is at least $\Tcap$. All these estimates hold uniformly on the remaining poles.
+
+It remains to replace $F_p$ by $F_{p_0}$. If $n+1\le d_0$, then each old summand is multiplied by $(d_0-i)/(n+1-i)\ge1$ when $n$ increases to $n+1$. The new term is nonnegative. Thus $F_p\le\Fcap$, completing the proof.
+\end{proof}
+
+\paragraph{Role of the three factors.}
+The first fixes the independent negative coordinates. Cancellation of the nearest positive poles keeps the remaining positive support in a bounded interval for fixed $m,b$. The last factor suppresses that whole support at once. All three operations fit within the available degree $b-1$.
+
+\newpage
+\section{Bounding the positive part of the form}
+Put $w_* = t_1/D^3$. Every negative weight in \eqref{G} after division by $d$ is at least $w_*$. We need an upper bound on the remaining positive mass divided by $w_*$. Define
+\begin{equation}\label{S}
+ S_0=\frac{g^3}{1-\sigma}\left(\ell^{-3}+\tfrac12\ell^{-2}\right)
+   +\frac{\sigma g^2}{1-\sigma}(\ell^{-2}+\ell^{-1})
+   +\frac{22g}{7}\left(\frac{\sigma}{1-\sigma}\right)^2.
+\end{equation}
+
+\begin{lemma}\label{mass}
+The normalized remaining mass is at most $S$, where $S=S_0$ for $2\le b\le10$ and $S=3b$ for $b\ge11$.
+\end{lemma}
+\begin{proof}
+For $t=x+\Delta_j$, $j\ge\ell$, the weight is $x/\Delta_j^3+1/\Delta_j^2$. Use $\Delta_j\ge\pi j$, $D/\pi\le g$, $x/t_1\le1/(1-\sigma)$ and $D/t_1\le\sigma/(1-\sigma)$. After multiplication by $D^3/t_1$ we obtain the bound $a_3/j^3+a_2/j^2$, where $a_3=g^3/(1-\sigma)$ and $a_2=\sigma g^2/(1-\sigma)$. Put
+\[
+ V(r)=a_3(r^{-3}+\tfrac12 r^{-2})+a_2(r^{-2}+r^{-1}).
+\]
+For $r>0$, subtracting $a_3/r^3+a_2/r^2$ from $V(r)-V(r+1)$ leaves
+\[
+ \frac{a_3(3r+1)}{2r^2(r+1)^3}+\frac{a_2}{r(r+1)^2}\ge0 .
+\]
+Summation from $\ell$ gives the forward bound $V(\ell)$.
+
+For negative Bessel roots the unnormalized weights sum to at most $\sum_{t>0} t^{-2}=1/(2d)$. Thus their normalized sum is at most
+\[
+ D\frac{D}{t_1}\frac{D}{2d}
+ \le\frac{22g}{7}\frac{\sigma^2}{(1-\sigma)^2},
+\]
+using Lemma~\ref{spacing} and $\pi<22/7$. This proves \eqref{S}. When $b\ge11$ we have $\sigma=1/2$, $g=17b/50$ and $\ell\ge3b/10$. With $u=17/15$ these imply
+\[
+ S_0\le 2u^3+u^2+g(u^2+u+22/7)<3b .
+\]
+\end{proof}
+
+\paragraph{Why normalize by the smallest weight bound.}
+The bound must allow $q$ to grow with $m$. Each negative node contributes at least $w_*$ to its own cardinal coordinate. The estimate below uses the sum of the column bounds before squaring. This avoids spending the same positive mass budget separately for each of the $q$ columns.
+\newpage
+\subsection{The decisive scalar inequality}
+For any real coefficients $c_i$, let $Q=\sum_i c_i Q_i$. The negative part of $Q^\top\Gmat_b Q/d$ in absolute value is at least $w_*\sum_i c_i^2$. On the remaining positive support,
+\[
+ |Q(s)|\le\max_i|c_i|\sum_i M_i\le\Big(\sum_i c_i^2\Big)^{1/2}\sum_i M_i .
+\]
+There is no additional factor of $q$ here. By Lemmas~\ref{cardbound} and \ref{mass},
+\begin{equation}\label{cost}
+ \frac{Q^\top\Gmat_b Q}{d w_*}
+ \le(\mathcal E_b-1)\sum_i c_i^2,\qquad
+ \boxed{\displaystyle \mathcal E_b=S\left(\frac{\Acap\Bcap\Fcap}{\Tcap}\right)^2.}
+\end{equation}
+Hence $\mathcal E_b<1$ exhibits $q$ independent negative directions, exactly the index needed in Proposition~\ref{index}. The upper bound is a function of $b$ alone.
+
+\paragraph{The bounded range $2\le b<500$.}
+The following table uses rational arithmetic throughout. Each entry in the last column rounds the maximum upwards.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$b$ & Cases & Maximizing $b$ & Bound on $\mathcal E_b$\\\midrule
+2--10 &9&5&0.790192\\
+11--30 &20&11&0.353078\\
+31--62 &32&32&0.302187\\
+63--499 &437&63&0.500827\\\bottomrule
+\end{tabular}
+\end{center}
+
+For reproducibility the only sum in this test has integer numerator
+\[
+ \sum_{i=0}^{p_0}\binom{p_0}{i}(17b v-5000i)^{p_0},
+ \qquad v=100R,
+\]
+over denominator $5000^{p_0}p_0!$. The other factors are products and powers of rationals from \eqref{AB} and \eqref{S}. The program \texttt{caps.py} evaluates both the rational expressions and their cleared integer versions and requires exact agreement. The Lean proof identifies the cleared expressions with the rational loss and verifies $5\,\mathrm{num}<4\,\mathrm{den}$ for every case by kernel reduction. The appendix records the clearing factors.
+
+\newpage
+\section{Uniform decay for \texorpdfstring{$b\ge500$}{b at least 500}}
+We now prove $\mathcal E_b<1$ without a table. The argument needs the savings from each of the three factors of \eqref{card}.
+
+\paragraph{Negative-pole interpolation.}
+Write $n=p_0$. For $0\le i\le n$ the exponential series gives $(d_0-i)^n/n!\le \exp(d_0-i)$. Summing after multiplication by $\binom ni$ gives
+\begin{equation}\label{expbd}
+ \Fcap\le\exp(d_0)(1+\ee^{-1})^n
+ \le (1+\ee)^{d_0}\le(93/25)^{d_0},
+\end{equation}
+where $\ee=\exp(1)<2.72$. In the second step $n\le d_0$ is essential.
+
+\paragraph{Pairing the factors.}
+For $c_j=1+(d_0-j)/(R\ell)$, reflect $0\le j<n$ to $k=n-1-j$. Then
+\[
+ c_jc_k\le\left(\frac{c_j+c_k}{2}\right)^2
+ \le\left(1+\frac{d_0+2}{2R\ell}\right)^2\le(79/50)^2 .
+\]
+Here $d_0=0.3026b$, $R=0.89$, $\ell\ge0.3b$, and $0.3026b+2\le0.30972b$ when $b\ge500$. Multiplication gives $\Bcap^2\le(79/50)^{2n}$. The term $2$ accounts for the floor.
+
+Since $\sigma=1/2$, write the factors of $\Acap$ as $a_j=(3g+j)/(3g+3j)$. The zeroth factor is one. For $j+k=\ell$, $1\le j,k<\ell$,
+\begin{align*}
+ &11(3g+3j)(3g+3k)-16(3g+j)(3g+k)\\
+ &\hspace{35mm}=g(51\ell-45g)+83jk\ge0 .
+\end{align*}
+Multiplying over all $j$ gives $\Acap^2\le(11/16)^{\ell-1}$. A fixed point of either reflection occurs twice in the squared product, so the argument covers both parities. Finally $h_0\ge0.397b-2$, hence $\Tcap^{-2}\le4(7/2)^{4-0.794b}$.
+
+\newpage
+\subsection{Closing the bound}
+Combine the four estimates with $d_0\le0.303b$:
+\begin{align*}
+ \mathcal E_b
+ &\le12b\,\frac{16}{11}\left(\frac72\right)^4 \eta^b
+ <2700b\,\eta^b,\\
+ \eta &=
+ \left(\frac{93}{25}\frac{79}{50}\right)^{0.606}
+ \left(\frac{11}{16}\right)^{0.3}
+ \left(\frac27\right)^{0.794}.
+\end{align*}
+No logarithm needs numerical evaluation. Raise the desired bound on $\eta$ to power 500. The following two strict inequalities are integer comparisons after clearing denominators:
+\begin{align}
+ \left(\frac{93}{25}\frac{79}{50}\right)^{303}
+ \left(\frac{11}{16}\right)^{150}
+ \left(\frac27\right)^{397}&<\left(\frac{97}{100}\right)^{500},\label{rate}\\
+ 2700\cdot500\left(\frac{97}{100}\right)^{500}&<1.\notag
+\end{align}
+Both are included in the Lean check. Since $(b+1)97/100<b$ for $b\ge500$, the bound decreases from there. This proves $\mathcal E_b<1$ for every remaining $b$.
+
+\begin{corollary}\label{large}
+For $m\ge161$ and every mixed split, the compression of $\Lop_{m-b+1}(\xi_m)^{2b+1}$ to indices $j\ge m+1$ is strictly positive on nonzero vectors. At the regular test point the signed decomposition \eqref{G} satisfies $B^\top A^{-1}B\succ I_q$.
+\end{corollary}
+\begin{proof}
+For $b=1$ use Section~\ref{pure}. For $b\ge2$, \eqref{cost} and the bounds just proved give a $q$-dimensional negative subspace for $\Gmat_b$. Apply Proposition~\ref{index} and the smaller test at the chosen $x$. Transfer the odd-power inequality to $\xi_m$ as in Lemma~\ref{odd}.
+\end{proof}
+
+\paragraph{Why strict positivity is enough.}
+The test has excluded a mixed obstruction even at the first pure zero. It does not assert that $E_m$ is an extended Chebyshev space on a closed interval of that exact length. The pure obstruction is present at equality, as required by the definition using a supremum.
+
+\newpage
+\section{The finite orders and completion of the proof}
+The range $2\le m\le160$ contains 6,400 mixed pairs $(m,b)$. The cubic argument covers 159 of them. First-root bounds and the interpolation estimate cover another 3,790, including every remaining pair for $153\le m\le160$. Local root bounds settle the other 2,451 pairs. All three arguments are verified in Lean.
+
+\subsection{Integer bounds for individual roots}\label{shoot}
+For $2\le n\le160$, choose a grid center $c_n$ from \texttt{RootTable.lean}. We certify
+\[
+ c_n-2<10^4\xi_n<c_n+2 .
+\]
+The centers are trial values. Their accuracy follows from the tests below. Set $M=10^4$, $d_i=2n+3+2i$ and $Y_i=\sph_{n+i}(\xi_n)$. For a nonnegative integer vector $v_0,\ldots,v_{31}$ write
+\[
+ W_i=v_{i+1}Y_i-v_iY_{i+1},\qquad
+ W_{i+1}-W_i=\left(v_i+v_{i+2}-\frac{d_i v_{i+1}}{\xi_n}\right)Y_{i+1}.
+\]
+Recall that $Y_0=0$, $Y_i>0$ for $i>0$ and $Y_i\to0$.
+
+\paragraph{Upper test.}
+For $t=c_n+2$, check $v_0=0$, $v_{30}>0$, $v_{31}=0$ and
+\[
+ M d_i v_{i+1}\le t(v_i+v_{i+2})\quad(0\le i<30).
+\]
+If $t\le M\xi_n$, then $W_i$ is nondecreasing, contradicting $W_0=0$ and $W_{30}<0$.
+
+\paragraph{Lower test.}
+For $t=c_n-2$, check $v_0>0$, $v_{30}=v_{31}$, $2t\le M d_{30}$ and the reverse row inequalities. If $M\xi_n\le t$, then $W_i$ is nonincreasing from $W_0<0$. But $d_i/\xi_n\ge2$ for $i\ge30$, so the differences $Y_{i+1}-Y_i$ are nondecreasing there by the recurrence. They tend to zero and hence are nonpositive. This gives $W_{30}\ge0$, a contradiction.
+
+\newpage
+\paragraph{Generating the test vectors.}
+Start from $v_{30}=10^9$ in both tests and $v_{31}=0$ or $10^9$ respectively. Descend from $i=29$ to 0, setting
+\[
+ v_i=\max\left(0,\left\lfloor\frac{M d_i v_{i+1}+\delta}{t}\right\rfloor-v_{i+2}\right),
+ \qquad \delta=\begin{cases}t-1&\text{upper test},\\0&\text{lower test}.\end{cases}
+\]
+Lean checks every boundary and row inequality on the resulting vectors. The argument does not rely on an error estimate for rounded solutions.
+
+\subsection{First screening by the uniform estimate}\label{residual}
+Take $a=m-b$, $2\le b\le a$, $m\le160$ and put
+\[
+ U=c_m+2,\quad L=c_a-2,\quad D_*=U-L,\quad z=1/\sigma,\quad v=100R .
+\]
+Keep the constants of \eqref{constants}. The predicate \texttt{fits} checks four integer inequalities
+\begin{align*}
+ 50D_* &\le31415\cdot17b,& zD_* &\le U,\\
+ zD_* &\le2(2a+3)M,&
+ (10^4-v^2)U^2 &\le 10^4 a(a+1)M^2 .
+\end{align*}
+If they hold, choose a regular $x$ between $\xi_m$ and $U/M$. Then $x-\xi_a<D_*/M$ and $\pi>3.1415$ give the distance bound. The second test gives the strict relative bound even in case of equality, since $z>1$ and
+\[
+ (z-1)Mx<(z-1)U\le zL<zM\xi_a .
+\]
+Thus $(x-\xi_a)/x<1/z=\sigma$. The third test controls the dimension factor $2d$. The last gives $1-a(a+1)/t^2\le R^2$ throughout $0<t<x$. The proof of Lemma~\ref{spacing} now supplies all required spacings. Sections 6--8 and the transfer argument apply unchanged.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Proof used for $2\le m\le160$ & Pairs\\\midrule
+Cubic compression, $b=1$ &159\\
+Integer root bounds and interpolation, $b\ge2$ &3,790\\
+Local spacing certificates, $b\ge2$, $m\le152$ &2,451\\\midrule
+Total &6,400\\\bottomrule
+\end{tabular}
+\end{center}
+The four tests are sufficient. At $m=152$ only $b=62$ needs a local certificate. Every pair with $b\ge2$ and $153\le m\le160$ passes the screen.
+\newpage
+
+\subsection{A local spacing certificate}\label{local}
+The coefficient $1-a(a+1)/t^2$ increases with $t$. Taking its upper bound at one test length for all gaps loses information near the first root. We instead propagate lower bounds from one zero to the next, using a separate comparison at each proposed endpoint.
+
+Use scaled coordinates throughout the finite check. Put $M=10^4$, $G=31415<M\pi$, $T_i=M t_{i+1}$ for $i\ge0$, and $L_0=c_a-2$. Here $L_i$ denotes a lower bound on a scaled root, independently of the window notation in Section 5. Define the integer test
+\begin{equation}\label{speed}
+ \mathcal S_a(V,H):\qquad H^2V^2\le G^2V^2+H^2 a(a+1)M^2 .
+\end{equation}
+For $V,H>0$, this implies $1-a(a+1)/t^2\le (G/H)^2$ on $0<Mt\le V$.
+
+\begin{lemma}[Local propagation]\label{propagate}
+Suppose $L_i\le T_i$ and $L_{i+1}=L_i+H$, $H>0$. If $\mathcal S_a(L_{i+1},H)$ holds, then $L_{i+1}\le T_{i+1}$.
+\end{lemma}
+\begin{proof}
+Otherwise $T_{i+1}<L_{i+1}$, so Sturm comparison on the true gap gives
+\[
+ T_{i+1}-T_i\ \ge\ M\pi H/G\ >\ H .
+\]
+This contradicts $T_{i+1}<L_i+H\le T_i+H$. The test certifies a lower endpoint without assuming a root in any proposed box.
+\end{proof}
+
+For $2\le a\le152$ the checker verifies forty such steps, starting with the lower bound of Section~\ref{shoot}. The table contains $151\cdot40=6040$ integer comparisons. One can generate its entries by taking the largest passing $H$ between $G$ and $150000$. Maximality is immaterial to the proof. The Lean source stores each row as $\sum_{i=0}^{40}L_i\,10^{7i}$ and checks the extracted entries.
+
+\newpage
+\subsection{Bracketing the poles without counting them}
+For a pair $(a,b)$ reaching the local test, put
+\[
+ X=c_m+2,\qquad Y=c_m-2,\qquad t=L_0,\qquad D=X-t .
+\]
+Choose a regular length $x$ strictly between $\xi_m$ and $X/M$, and write $z=Mx$. Thus $0<Y<z<X$. We check $2D\le Y$. Let $p$ be the unique index with $T_p<z<T_{p+1}$, which exists since $\xi_a<\xi_m$. The negative poles correspond to $i=0,\ldots,p$.
+
+Choose $q_*=33600$ if $\mathcal S_a(X,33600)$ holds, and $q_*=G$ otherwise. Applying the uniform comparison only to roots below $x$ gives
+\[
+ T_j-T_i\ge q_*(j-i) \quad(0\le i<j\le p).
+\]
+Every positive-root gap is at least $G$ in scaled coordinates. The bounds needed in \eqref{card} now follow from the local table. Put $\ell=\lceil3b/10\rceil$ and
+\begin{align*}
+ r_i&=X-L_i,& 0<d_i&=z-T_i\le r_i\le D,\\
+ w_j&=\max\{Gj,L_{p+1+j}-X\},&
+ 0<e_j&=T_{p+1+j}-z,\qquad e_j\ge w_j .
+\end{align*}
+Use $0\le i\le p$ and $0\le j\le\ell$. Set $c=w_\ell>0$. After cancelling the first $\ell$ positive roots above $x$, the forward distances are at least $c+Gj$, $j\ge0$. The reflected roots have distances at least $t+Y+Gj$.
+
+\paragraph{Exhaustiveness.}
+We find an index $n\le21$ with $X\le L_n$ and verify every $0\le p<n$. Since $T_n\ge L_n$, the actual $p$ is among them. For each tested $p$ we check $p+1+\ell\le\min(b,40)$, so $h=b-1-p-\ell\ge0$ and all referenced table entries exist. The largest tested $p$ is 15 and the largest subscript $p+1+\ell$ is 35. Some tested indices never occur.
+
+\paragraph{Example.}
+At $(m,a,b)=(8,4,4)$ we have $X=127909$ and the first five lower bounds are
+\[
+ 81823,\quad115876,\quad148813,\quad181230,\quad213358 .
+\]
+As $X<L_2$ we test $p=0$ and $p=1$. For $p=1$, $\ell=2$, the first surviving forward distance is bounded below by $L_4-X=85449$, improving the uniform $2G=62830$. This shrinks the window used on the next page.
+
+\newpage
+\subsection{Separate bounds for the cardinal columns}
+In \eqref{card} use $u_i=1-z/d_i$ and the cancelled poles $1+z/e_j$. Every surviving positive pole $s$ lies in $[1/3,1+z/c]$ and below each cancelled pole. For the reflected roots the lower endpoint follows from $2T_0\ge z$, a consequence of $2D\le Y$. Define the affine Chebyshev argument using this smaller window,
+\[
+ \chi(s)=1+\frac{2(1/3-s)}{2/3+z/c}.
+\]
+For each $i$ use the rational quantities
+\begin{align*}
+ N_{ij}&=\frac{r_i(c+r_j)}{q_*|i-j|c} &&(0\le j\le p,\ j\ne i),\\
+ P_{ij}&=\frac{r_i(3Y+2w_j)}{3Y(r_i+w_j)} &&(0\le j<\ell),\\
+ A_i&=1+\frac{2(3Y-2r_i)c}{(2c+3X)r_i},\\
+ B_i&=\begin{cases}1& h=0,\\
+       1/\big(A_i(2A_i-1)^{h-1}\big)&h>0.\end{cases}
+\end{align*}
+Then
+\begin{equation}\label{localcolumn}
+ |Q_i(s)|\le M_i^*:=B_i\prod_{j\ne i}N_{ij}\prod_{j<\ell}P_{ij}.
+\end{equation}
+Indeed the negative cross ratio of Section 6 is bounded using $d_i\le r_i$, $|d_i-d_j|\ge q_*|i-j|$ and $s-1\le z/c$. For a cancelled factor,
+\[
+ 0\le\frac{1+(1-s)e_j/z}{1+e_j/d_i}
+ \le\frac{1+(2r_i/3Y)(e_j/d_i)}{1+e_j/d_i}\le P_{ij},
+\]
+since $2r_i/(3Y)\le1$ and $e_j/d_i\ge w_j/r_i$. Finally $\chi(u_i)\ge A_i\ge1$. At $A\ge1$, the recurrence and monotonicity in the degree give $T_{k+1}(A)\ge(2A-1)T_k(A)$ for $k\ge1$. Thus $B_i$ bounds the inverse denominator. The numerator has magnitude at most one.
+
+\newpage
+\subsection{An enclosure of the two infinite tails}\label{localmass}
+The spectral weight from \eqref{G} at a signed root with scaled coordinate $v$ is $dM^2 v/(v-z)^3$, where $d=2a+3$. Divide by
+\[
+ W=dM^2/Z,\qquad Z=D^3/t .
+\]
+Each negative weight has magnitude at least $W$. For the forward roots $v=z+\delta$ the normalized weights satisfy
+\[
+ Z\frac{v}{(v-z)^3}=Z\left(\frac z{\delta^3}+\frac1{\delta^2}\right)
+ \le \frac{ZX}{(c+Gj)^3}+\frac{Z}{(c+Gj)^2}.
+\]
+For the reflected roots $v=-T_j$ they satisfy
+\[
+ Z\frac{T_j}{(T_j+z)^3}\le \frac{Z}{(t+Y+Gj)^2}.
+\]
+Consequently the total normalized mass of the surviving poles is bounded by $S_f+S_r$, where $v_0=t+Y$ and
+\begin{align*}
+ S_f&=\frac{D^3\big[X(2G+c)+2c(G+c)\big]}{2tGc^3},\\
+ S_r&=\frac{D^3(G+v_0)}{tGv_0^2}.
+\end{align*}
+These follow from the telescoping estimate of Section 7 with starting points $c/G$ and $v_0/G$. In particular the reflected mass retains the positive shift by $Y$. No truncation error enters the argument.
+
+\paragraph{Sufficient inequality.}
+By the same column estimate as in \eqref{cost}, the test
+\begin{equation}\label{localcost}
+ (S_f+S_r)\left(\sum_{i=0}^{p}M_i^*\right)^2<1
+\end{equation}
+gives $p+1$ independent negative directions. In Lean the spectral sum is partitioned into negative, cancelled, forward and reflected blocks. Absolute summability and the two bounds above justify the rearrangement and comparison.
+
+\newpage
+\subsection{Integer verification and completion}\label{integercheck}
+Set $K=10^8$ and $[v]=\lfloor Kv\rfloor+1$ for each nonnegative rational upper bound. Keep products in \eqref{localcolumn} as pairs of natural numbers. The checker verifies
+\[
+ R_{a,b,p}:=([S_f]+[S_r])\left(\sum_{i=0}^p[M_i^*]\right)^2<K^3 .
+\]
+This implies \eqref{localcost}. Rounding is applied to each column bound and to the two mass bounds. All intermediate cross products are exact.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Local certificate check & Count\\\midrule
+Pairs reaching the check & 2,451\\
+Pairs using $q_*=33600$ & 2,448\\
+Candidate triples $(m,b,p)$ & 17,147\\
+Failed comparisons & 0\\\bottomrule
+\end{tabular}
+\end{center}
+The largest ratio $R_{a,b,p}/K^3$ in the full scan is $0.990280466770057042817432$ at $(m,a,b,p)=(6,3,3,0)$. In that box every admissible $x$ has $p=1$, so the scan includes an impossible case. For blocks realized by a regular $x\in(\xi_m,X/M)$ in the local test, the maximum is
+\[
+ 0.989027444217645939639200\qquad\text{at }(m,a,b,p)=(14,7,7,2).
+\]
+The ancillary module \texttt{Attainment} proves this assertion as \texttt{Sharp.maximum}. Both numbers concern the rounded bound. As a check on the need for local spacing, replacing the refined bounds by $L_i=L_0+Gi$ while retaining the same rule for $q_*$ leaves 69 pairs undecided. The refined bounds above settle all of them. Appendix~\ref{twostep} uses a sum of squares to reduce the number of refined steps.
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Section~\ref{pure} treats $b=1$. Corollary~\ref{large} handles $m\ge161$. For smaller orders, use Section~\ref{residual} when its hypotheses hold and the local certificates otherwise. Proposition~\ref{index} gives strict positivity at the test point. Transfer gives the required positivity through $\xi_m$.
+
+The direct reduction of Section~\ref{sec:section} excludes every mixed obstruction. Equal lists settle the even splits and reflection exchanges the endpoints. Section~\ref{puremap} gives the pure obstruction exactly at the first root. The zero count of Section~\ref{flag} and the interval argument of Section~\ref{ordinary} now give all three equivalent statements.
+\end{proof}
+
+\newpage
+\subsection{A quantitative interval for the higher odd splits}\label{extra-length}
+The proof tests the odd power at a length greater than $\xi_m$. Keeping track of this length gives a lower bound for the compressed form and an interval beyond $\xi_m$ on which each higher odd split is still nonsingular.
+
+\begin{corollary}[Separation from the critical length]\label{separation}
+Let $2\le b\le a$, $m=a+b$, $n=2b+1$ and $d_j=2j+3$. Let $P$ project onto the coordinates $j\ge m+1$. With $M=10^4$ and $X_m=531d_m/1000$, put
+\[
+ B_{m,b}=
+ \begin{cases}
+ (c_m+2)/M,&4\le m\le160,\\
+ \min\{X_m,\,d_m\xi_a/d_a\},&m\ge161,
+ \end{cases}
+ \qquad
+ \delta_m=
+ \begin{cases}
+ 1/M,&4\le m\le160,\\
+ 2\xi_m/d_m^2,&m\ge161.
+ \end{cases}
+\]
+Then $B_{m,b}>\xi_m+\delta_m$. For every $0<y<B_{m,b}$ and $f=Pf$,
+\begin{equation}\label{coercive}
+ \langle \Lop_{a+1}(y)^n f,f\rangle
+ \ \ge\ 4^{-b}\bigl(1-y/B_{m,b}\bigr)^n\norm{f}^2 .
+\end{equation}
+In particular, for $0<y\le\xi_m+\delta_m$ the split $(2a+1,2b+1)$ is nonsingular and $\tau_{2b+1}(y)\ne0$.
+\end{corollary}
+
+\begin{proof}
+Write $B=B_{m,b}$ and $L(x)=\Lop_{a+1}(x)$. We first check that the argument gives positivity on the tail for \emph{every} regular $x\in(\xi_m,B)$. For $m\le160$, all four tests in Section~\ref{residual} use only the enclosing endpoints. In the local case the tests cover every possible $p$, so Section~\ref{integercheck} applies throughout the same open interval.
+
+For $m\ge161$, the extra cutoff $t_*$ in Lemma~\ref{spacing} serves only to select a regular point. At any regular $x$ in the stated interval we still have $x<X_m$ and $\xi_a/x>d_a/d_m$. Recount the roots below this $x$. The proof gives $p\pi/R\le t_q-t_1<x-\xi_a<\pi g$, hence $p\le p_0$. Sections~6--8 apply with this value of $p$. Constancy of the index as $x$ varies is unnecessary.
+
+\paragraph{Transfer with a remainder.}
+For real $u$ and $c>0$, the derivative of $(u+c)^n-u^n$ has the sign of $|u+c|-|u|$ since $n-1$ is even. The minimum occurs at $u=-c/2$ and equals $2^{1-n}c^n$. For $y<x$ put $r=y/x$. Since $L(y)=rL(x)+(1-r)I$, applying this scalar bound to each mode in \eqref{modes} gives
+\[
+ L(y)^n\succeq r^n L(x)^n+4^{-b}(1-r)^n I .
+\]
+Test on $f=Pf$ and discard the first term on the right, which is nonnegative on this subspace. For fixed $0<y<B$, let regular $x>\max\{y,\xi_m\}$ tend to $B$ from below. Such points exist by \eqref{massrule}, once we establish $B>\xi_m$ below. This proves \eqref{coercive}, even if $L(B)$ is singular.
+
+\newpage
+\paragraph{The finite range.}
+Generating the vectors of Section~\ref{shoot} at $t=c_m$ for the lower test and $t=c_m+1$ for the upper test gives
+\begin{equation}\label{tightgrid}
+ c_m<M\xi_m<c_m+1\qquad(2\le m\le160).
+\end{equation}
+All 318 one-sided tests pass by integer reduction in \texttt{TightGrid.both}. Thus $(c_m+2)/M>\xi_m+1/M$. The original comparisons in Sections~\ref{residual}--\ref{integercheck} retain their wider brackets.
+
+\paragraph{The uniform range.}
+Write $D=d_m\ge325$ and $A=d_a=D-2b$. For the vector $v$ of Section~\ref{trialsection}, direct division in the thirteen tests gives
+\[
+ \min_{0\le i\le12}
+ \left(\frac{531\cdot325(v_i+v_{i+2})}{1000(325+2i)v_{i+1}}-1\right)
+ =\frac{41}{1705000}>\frac{2}{325^2}.
+\]
+The minimum occurs at $i=8$. Replacing $325$ by $D$ in each ratio can only increase it. The discrete comparison therefore works with $X_m/(1+2/D^2)$ in place of $X_m$. It gives $(1+2/D^2)\xi_m<X_m$.
+
+For the other bound, reindex $\JJ_{a+1}$ and $\JJ_{m+1}$ from zero. The ratio of corresponding links is at most
+\[
+ C=\sqrt{\frac{D(D+2)}{A(A+2)}},
+\]
+since $(D+2i)/(A+2i)$ decreases with $i$. The first root mode of $\JJ_{a+1}$ has a positive unit representative $w$ since $\xi_a<\xi_j$ for $j>a$. Comparing link by link gives
+\[
+ \xi_a^{-1}=\langle\JJ_{a+1}w,w\rangle
+ \le C\langle\JJ_{m+1}w,w\rangle\le C/\xi_m .
+\]
+As $A\le D-4$, it follows that
+\[
+ \left(\frac{D\xi_a}{A\xi_m}\right)^2
+ \ge\frac{D(A+2)}{A(D+2)}
+ =1+\frac{4b}{A(D+2)}
+ >1+\frac8{D^2}>\left(1+\frac2{D^2}\right)^2 .
+\]
+This proves $B>\xi_m+\delta_m$ in both ranges. Strict positivity in \eqref{coercive} excludes a mixed obstruction by Section~\ref{sec:section}. The endpoint determinant criterion in Section~2 gives the last assertion.
+\end{proof}
+
+At $0<y\le\xi_m$ the coefficient in \eqref{coercive} exceeds $4^{-b}(c_m+2)^{-n}$ in the finite range and $2/(d_m^2+2)^n$ in the uniform range. These bounds concern the compressed form. They give no uniform conditioning estimate for arbitrary Hermite nodes. The split $(2m+1,1)$ still fails at $\xi_m$.
+
+\newpage
+\section{Consequences and further questions}\label{consequences}
+\subsection{Disconjugacy and the first conjugate point}
+Let $\omega>0$, $N=2m+2$, $D=\dd/\dd x$ and $L_*=\xi_m/\omega$. The real solution space of $\mathcal L=(D^2+\omega^2)^{m+1}$ is
+\[
+ E_{m,\omega}=\{g(\omega\,\cdot):g\in E_m\}.
+\]
+Indeed the roots $\pm\ii\omega$ both have multiplicity $m+1$, and dilation preserves polynomial degree. Each jet of order $j$ acquires the nonzero factor $\omega^j$. Theorem~\ref{main} therefore gives disconjugacy on $I$ precisely when $I$ contains no closed segment of length $L_*$. For $[A,B]$ this means $B-A<L_*$. The first conjugate point to the right of $A$ is $A+L_*$, witnessed by $f_m(\omega(x-A))$ with endpoint orders $(N-1,1)$. At equality either endpoint may be deleted to recover disconjugacy.
+
+\paragraph{Positive weights.}
+On a closed subcritical interval choose $A'<A$ with $B-A'<L_*$. Use the basis $f_m^{(j)}(\omega(x-A'))$, $0\le j<N$. Each initial Wronskian $W_i$ of size $i$ is nonzero on $[A,B]$ by the two-endpoint test at $A'$ and $x$. Choose successive signs to make them positive. With $W_0=1$, put $w_0=W_1$, $w_j=W_{j+1}W_{j-1}/W_j^2$ for $1\le j<N$. This gives the P\'olya factorization
+\[
+ \mathcal L=\Big(\prod_{j=0}^{N-1}w_j\Big)D w_{N-1}^{-1}D\cdots D w_0^{-1}.
+\]
+Indeed, dividing by the first function $h$ and differentiating changes the initial Wronskians to $W_{i+1}/h^{i+1}$ by the triangular product rule. Iteration gives the displayed weights. The product is monic and annihilates the basis, so its coefficients agree by $W_N\ne0$.
+
+\paragraph{Green kernels.}
+For $1\le k<N$ prescribe the first $k$ jets at $A$ and $N-k$ at $B$ to vanish, starting at order zero. Disconjugacy gives uniqueness. For $\mathcal L u=g$ the Green kernel satisfies $(-1)^{N-k}G(x,t)>0$ for interior $x,t$ by Cabada and Saavedra~\cite[Lemma~2.5]{CS}. These are precisely their separated conditions, with continuous coefficients and positive leading coefficient. This gives a sufficient range for the sign, without asserting sharpness for a fixed split or other conditions.
+
+\newpage
+\subsection{Design and quadrature}
+\paragraph{Design.}
+Put $U_m=\RR 1\oplus E_m$. Differentiation preserves $E_m$ and has zero kernel there, since the only constant solution of $(D^2+1)^{m+1}u=0$ is zero. Thus $DU_m=E_m$. The space $U_m$ is smooth, translation invariant and contains constants. Proposition~5 of \cite{CMP} now yields
+\[
+ \ell_{\rm design}(U_m)=\ell(DU_m)=\xi_m .
+\]
+Proposition~6 of \cite{CMP} already identifies this primitive space and gives the upper bound. Theorem~\ref{main} supplies equality in all degrees.
+
+On every closed subcritical interval $U_m$ has a nonvanishing full Wronskian by initial-value uniqueness for $D(D^2+1)^{m+1}$. It is extended Chebyshev by Rolle's theorem. Since its derivative space is extended Chebyshev, Beccari, Casciola and Mazure~\cite[Theorem~2.3]{BCM} gives a normalized totally positive Bernstein basis. Partition of unity and nonnegativity give the convex hull property for generalized B\'ezier curves. Total positivity gives variation diminution of sampled values relative to the coefficients. Normalization requires the augmented space. Spline joins still require compatibility across intervals.
+
+\paragraph{Generalized Gaussian quadrature.}
+Take $A<B$, $B-A<L_*$ and a continuous density $\rho>0$ on $[A,B]$. Write $n=m+1$. There is a unique ordered rule
+\[
+ \int_A^B g(t)\rho(t)\,\dd t=\sum_{i=1}^n \lambda_i g(t_i)
+ \quad(g\in E_{m,\omega}),\qquad
+ A<t_1<\cdots<t_n<B,\quad\lambda_i>0 .
+\]
+The $2n$ basis functions are continuous and their evaluation determinant never vanishes at $2n$ distinct points. This is the Chebyshev hypothesis of the classical Gaussian theorem in Rokhlin~\cite[Definition~2.1 and Theorem~2.1]{Rokhlin}. To see interiority, if an endpoint occurs, prescribe double zeros at interior nodes and simple zeros at occupied endpoints, raising one endpoint order to two if both occur. The $2n-1$ homogeneous conditions admit a nonzero solution. It has constant sign by disconjugacy, contradicting exactness. Two rules agree by interpolation on the union of their nodes.
+
+The sufficient length equals $\xi_m/(2\pi)$ wavelengths. It gives no conditioning estimate. For $m=0$, constant density one on $[0,\pi/\omega]$ still gives the midpoint rule with weight $2/\omega$. Conversely, for $\pi<\omega L<2\pi$ on $[-L/2,L/2]$, cosine has positive integral but is negative near both ends. Adding a suitable multiple of an even nonnegative bump there to density one cancels the cosine moment. Symmetry cancels sine, precluding a positive one-node rule. Thus no common excess works for all densities even in degree zero.
+
+\paragraph{Beyond the common interval.}
+For a fixed density, how far can the rule continue past the critical length? A related question is when the moments determine the rule uniquely. Neither problem enters the proof of Theorem~\ref{main}.
+
+\newpage
+\subsection{Odd moments and the spectral test}
+Write $H_{m,r}$ for either side of \eqref{normaldict}. At $m=4$ the split $(5,5)$ is the first comparison left by the general results of Section~\ref{prior}. Only $r=1$ reaches zero at the critical endpoint. Very small values of the other ratios make numerical tests of equality unreliable.
+\begin{center}
+\includegraphics[width=\linewidth]{figures/02-hankel.pdf}
+\parbox{\linewidth}{\small\textbf{Figure 1.} Normalized determinants at unit frequency. Panel B uses a logarithmic scale above $0.1$ in the displayed units. Panel C omits the exact zero. Values are numerical illustrations.}
+\end{center}
+For integers $\alpha\ge0$, $b\ge1$, put $r=2b+1$ and $m=\alpha+2b$. Equation~\eqref{oddjac} gives $D_r^{(\alpha)}(x)>0$ up to and including $|x|=\xi_m$. For $b\ge2$, Corollary~\ref{separation} and \eqref{normaldict} extend this to
+\[
+ D_{2b+1}^{(\alpha)}(x)>0\qquad (|x|\le \xi_m+\delta_m).
+\]
+Indeed the determinant stays nonzero and has positive value at zero. Throughout the corresponding interval there is a unique monic $P_r$ of degree $r$ such that
+\[
+ \int_{-1}^1 P_r(t)t^j(1-t^2)^\alpha\ee^{\ii xt}\,\dd t=0
+ \qquad (0\le j<r).
+\]
+Indeed the determinant of the coefficient matrix is $D_r^{(\alpha)}(x)$. This asserts solvability at that degree. A sequence through degree $r$ requires the corresponding lower determinants as well. These higher determinantal inequalities of Tur\'an type involve an oscillatory bilinear functional. A positive determinant does not give a positive inner product.
+
+\paragraph{What is formal.}
+The module \texttt{Scaled} verifies the polynomial description, transport of multiplicities, the interval criterion and the scaled odd-moment assertion through $\xi_m$. The extension by $\delta_m$ is proved here on paper. The ODE identification, factorization, Green kernel, design and quadrature arguments are given on paper. The two figures illustrate the argument.
+
+\newpage
+\subsection{How the negative directions are controlled}
+For $(m,a,b)=(14,7,7)$ take the rational test point $x=19.4478$ between $\xi_{14}$ and $X/M=19.4479$. There are three negative poles. We use $p=2$, $\ell=3$, $h=1$ in \eqref{card}. Divide each by the square root of its absolute negative mass $d|u_i|^3/t_{i+1}^2$. The restricted form becomes $-I_3+H_+$, where $H_+$ collects all surviving positive contributions.
+\begin{center}
+\includegraphics[width=\linewidth]{figures/04-spectral.pdf}
+\parbox{\linewidth}{\small\textbf{Figure 2.} A finite view of the spectral measure and the signed terms of \eqref{G}. Panel C shows the interpolation and cancellation constraints. Panel D compares a numerical estimate of $\lambda_{\max}(H_+)$ from the full resolvent with the rounded upper bound of Section~\ref{integercheck}. The latter controls all three directions simultaneously.}
+\end{center}
+The normalized wave of order 14 is negative at $x$. For order 7 the signs at $11.6568,14.6568,17.6568,x$ are $+,-,+,-$. These checks use consecutive partial sums of $\,{}_0F_1(n+3/2;-y^2/4)$ once the alternating terms decrease. Section~\ref{shoot} and gaps of at least $\pi$ give the counts.
+
+The bound below one gives the full negative index and hence strict positivity on the tail by Proposition~\ref{index}. Separate column tests would not suffice.
+
+\paragraph{Future directions.}
+Can \eqref{oddjac} extend to noninteger $\alpha\ge0$? Integration by parts in Section~\ref{dictionary} then loses finite termination. How sharp is the separation in Corollary~\ref{separation} as $b$ and $m$ grow? Can one quantify the size-three gap as well? Unequal frequencies would require a new Fourier reduction and control of the surviving mass.
+\newpage
+
+\appendix
+\section{Reverse implication and integer arithmetic}
+\paragraph{Reverse implication at an invertible $L$.}
+Put $W_0=\operatorname{span}(U^2e,\ldots,U^{b+1}e)$. The form complement of $W_0$ consists precisely of the vectors $L^bf$ with $Pf=f$. Indeed the equations for $f=L^{-b}y$ say that $f$ is orthogonal to $e,Le,\ldots,L^{b-1}e$. Their tridiagonal leading entries are nonzero and they span the first $b$ coordinate directions. Strict positivity on the complement implies $W_0$ is nondegenerate, since a vector in its radical would belong to the complement with zero quadratic value. The ambient space is then the form-orthogonal direct sum of this finite space and its complement. Hence the full negative index is attained in $W_0$, giving the reverse implication by the same congruence as in Section 3.
+
+\paragraph{An optional assertion at the pure zero.}
+The smaller matrix inequality holds at $\xi_m$ itself in all mixed cases by the reverse implication above, provided $\sph_a(\xi_m)\ne0$. For completeness, a positive zero of $\sph_m$ is transcendental. At such a zero $x$ write $U_j=x\sph_j(x)$, $V_j=U_j'(x)$ and $d=V_m\ne0$. Start with $(U_m,V_m)/d=(0,1)$. The identities $U_{j-1}=V_j+jU_j/x$ and $V_{j-1}=jU_{j-1}/x-U_j$ propagate algebraicity of both ratios down to $\sin(x)/d,\cos(x)/d$ if $x$ is algebraic. Their complex combinations $\ee^{\pm\ii x}/d$ have algebraic quotient $\ee^{2\ii x}$, contradicting Hermite--Lindemann. At that zero $\sph_{m-1}\ne0$, and downward recurrence expresses $\sph_a/\sph_{m-1}$ as a nonzero polynomial in $1/x$ over $\mathbb Q$ of degree $m-1-a$. This proves regularity. The critical length proof does not use this assertion.
+
+\paragraph{Exact expressions for the finite comparison.}
+For $2\le b<500$ put $u=17b$, $v=100R$, $w=uv$, $n=p_0=\lfloor w/5000\rfloor$. Write each quantity as a numerator divided by a denominator. The Lean calculation uses the following integer expressions.
+\begin{align*}
+ \Fcap&=\frac{\sum_{i=0}^{n}\binom ni(w-5000i)^n}{5000^n n!},\\
+ \Acap&=\frac{\prod_{j<\ell}(3u+cj)}{\prod_{j<\ell}(3u+150j)},
+       \qquad c=100\sigma,\\
+ \Bcap&=\frac{\prod_{j<n}((u+50\ell)v-5000j)}{(50\ell v)^n},\\
+ \Tcap&=\frac{\max(2^{h_0+1},(2\rho)^{h_0})}{2^{h_0+1}} .
+\end{align*}
+Products start at zero. For $b\le10$ the numerator and denominator for $S$ are
+\[
+ \begin{aligned}
+ N_S&=630u^3(\ell+2)+126u^2\cdot50\ell(\ell+1)+44u\cdot50^2\ell^3,\\
+ D_S&=2\cdot7\cdot81(50\ell)^3 .
+ \end{aligned}
+\]
+For $b>10$ take $N_S=3b$, $D_S=1$. Integer subtractions used here are nonnegative. The reverse binomial update is exact by $\binom ni\,i/(n-i+1)=\binom n{i-1}$.
+
+\newpage
+\section{Counterexample search and verification scope}
+\paragraph{Numerical stress tests.}
+The script \texttt{stress.py} evaluates Bessel zeros numerically and forms the logarithms of products in \eqref{card}. It bounds the Chebyshev numerator by one while retaining the actual denominator. It tests the first $m$ above the finite cutoff for every $2\le b\le80$, then samples unbalanced, intermediate and balanced cases through $m=4096$. The 261 runs included $b=499,500,501$ on both sides of the exponential estimate. No sampled value contradicted the bounds.
+
+The last column below is the base-ten logarithm of the computed partial sum of the positive weighted squares of each cardinal polynomial divided by the magnitude of its own negative weight, summed over the columns. It uses the first $\max(200,2b+50)$ positive roots and their negatives. An omitted tail could change the value. These diagnostics have no role in the proof.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$m$ & $b$ & Negative poles & Degree $h$ & Log partial sum\\\midrule
+161&3&1&1&$-3.56$\\
+161&76&19&34&$-34.24$\\
+1000&499&114&235&$-235.43$\\
+2048&682&126&351&$-425.74$\\
+4096&2048&454&979&$-991.47$\\\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{A boundary check.}
+Positivity of $PLP$ alone would not justify positivity after taking an odd power before compression. For instance, let $L$ be the symmetric tridiagonal $3\times3$ matrix with diagonal one and off-diagonals $-3,-1$. On the last two coordinates $PLP$ is positive semidefinite, but the corresponding compression of $L^3$ has determinant $-45$. The spectral weights and locations in \eqref{G} are substantive inputs.
+
+\paragraph{Key implications.}
+The argument depends on the polynomial map in Section~\ref{sec:section}, the power $s_t^3$ in \eqref{G}, the ordering of cancelled poles in \eqref{card}, and the common mass normalization in \eqref{cost}. In particular, estimating only one negative vector or just the sign of a determinant at the endpoint would not prove the required index.
+
+\newpage
+\subsection{A counterexample to a stronger pivot claim}
+Even below the critical length, a leading pivot of $\Gmat_b$ can vanish. For $m=4$, $b=2$, the first pivot is $C_2$. Exact rational enclosures from \texttt{independent/pivot.py} give
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Point & Lower bound on $10^{10}C_2$ & Upper bound\\\midrule
+$975850098/2^{27}$ & $-1546$ & $-1545$\\
+$975850099/2^{27}$ & $1524$ & $1525$\\\bottomrule
+\end{tabular}
+\end{center}
+At both points $F_2^*<0$ and $F_4^*,\ldots,F_{10}^*>0$. The positive tail from index 10 and the positive pivots down to 5 give $x<\xi_4$. Simplicity and separation by $\pi$ exclude a pole between the two points. Hence $C_2$ vanishes in the bracket. At that zero $C_3=\langle e,U^4 e\rangle>0$, so $\det\Gmat_2=-C_3^2<0$. The matrix remains invertible. Our one-point inertia test avoids assuming nonvanishing of all leading pivots along the interval.
+
+\subsection{The formal conclusion}\label{formal}
+The theorem \texttt{CMP9.critical\_length} takes just the natural number $m$. It gives
+\begin{align*}
+ \ell_m&=\min\{t>0:J_{m+1/2}(t)=0\},\\
+ L\text{ is a good length}&\quad\Longleftrightarrow\quad 0<L<\ell_m .
+\end{align*}
+The predicate \texttt{IsLeast} includes attainment of the minimum. The stronger theorem \texttt{CMP9.cmp} handles every order-connected set of real numbers. It gives the compact subinterval criterion of Definition 1 of \cite{CMP} and equivalence to unique Hermite interpolation. The critical endpoint is included in the separate mixed exclusion \texttt{CMP9.all\_hermite}.
+
+The earlier reduction \texttt{CMP8.cmp\_reduction} takes an explicit hypothesis \texttt{Remaining}. The new theorem \texttt{CMP9.remaining} proves that proposition from integer inequalities and analytic estimates. No certificate hypothesis appears in the all-order conclusions.
+
+\paragraph{Independent formulation.}
+The file \texttt{audit/Textbook.lean} imports only Mathlib. It expresses the zero count by finite sets with positive integer orders and the Bessel zero by convergence of the defining series to zero. The theorem \texttt{Referee.critical\_length\_thm} in \texttt{Correspondence.lean} proves \texttt{Textbook.claim} for every $m$.
+
+\paragraph{The equality case.}
+For positive orders $r+s=2m+2$ at $0,\xi_m$, the kernel is nontrivial precisely when $r=1$ or $s=1$. In particular, among the trailing Wronskians indexed by $m<j\le2m+1$ in Proposition 3 of \cite{CMP}, only $j=2m+1$ vanishes at $\xi_m$. The ancillary Lean proof establishes this for every canonical basis in \texttt{Referee.first\_wronskian}.
+
+\newpage
+\subsection{Definitions used in the formal statement}
+\paragraph{The function space.}
+The predicate \texttt{Trig} takes an actual real function $f$ on the line. It requires real polynomials $p,q$ of degrees $<m+1$ with
+\[
+ f(t)=p(t)\cos t+q(t)\sin t
+\]
+at every real argument. The lemma \texttt{trig\_iff} identifies this with the real functions whose complex lift is a wave with two complex polynomial coefficients. Both implications are checked, including extraction of the real and imaginary polynomial coefficients.
+
+\paragraph{Counting zeros.}
+The inductive predicate \texttt{Zeros} records a finite witness. A witness of size zero needs no nodes. A witness at $x$ of order $k+1$ requires the vanishing of the actual iterated derivatives of orders $0,\ldots,k$. All later nodes must be strictly larger than $x$. Their orders add to the size of the witness. Thus a witness of size $N$ expresses at least $N$ zeros counted with multiplicity. A longer list or a higher-order zero can be truncated at $N$.
+
+The predicate \texttt{GoodLength} requires $L>0$. For every $a\in\RR$ it requires that a member with a witness of size $2m+2$ in $[a,a+L]$ be identically zero. The number \texttt{lengthCMP} is the supremum of exactly these lengths. Lean checks translation, reflection, real interpolation, the reduction by $W_h$, and the obstruction at equality.
+
+\paragraph{The Bessel normalization.}
+The definition \texttt{besselJ} uses the ordinary series, for $t>0$,
+\[
+ \left(\frac t2\right)^{m+1/2}
+ \sum_{k\ge0}\frac{(-t^2/4)^k}{k!\,\Gamma(m+k+3/2)} .
+\]
+The Gamma recurrence gives
+$\Gamma(l+3/2)=(2l+1)!!\,\Gamma(1/2)/2^{l+1}$.
+The sum is $2^{m+1}/\Gamma(1/2)$ times $F_m(t)$ from Section~\ref{rootorder}. Lean proves summability and equivalence of the two zero sets on the positive axis. This proof uses only positivity of $\Gamma(1/2)$ and its recurrence.
+
+\newpage
+\subsection{What the finite checker proves}
+For every $2\le b\le a$ with $a+b\le152$ failing the four tests of Section~\ref{residual}, \texttt{CMP9.checked\_tail} turns a successful local check into a witness $x\ge\xi_{a+b}$ with
+\[
+ \langle\Lop_{a+1}(x)^{2b+1} f,f\rangle>0
+ \qquad(0\ne f=Pf).
+\]
+Here $P$ removes the first $b$ coordinates. The quantifiers range over compact Jacobi realizations with the prescribed basis and rows. The argument does not require a chosen numerical value of $x$. The root brackets give an open interval in which existence of a regular point follows from discreteness.
+
+\paragraph{Verification path.}
+The grid and block comparisons are Boolean functions on natural numbers. Their successful evaluations are proved by kernel reduction. Theorems \texttt{grid\_bound} and \texttt{fromScan} certify that the actual negative block is covered. For a valid block, \texttt{Frame.column\_bound}, \texttt{Frame.sum\_est} and \texttt{Frame.leakage} give \eqref{localcost}. The signed spectral series and finite negative-subspace argument then yield \texttt{Frame.tail}. The theorem \texttt{rows\_done} covers the entire finite index range after the first screening.
+
+\paragraph{Independent arithmetic replay.}
+The script \texttt{finite/local.py} reconstructs the gap table and collects the negative factors with denominator $q_*^p\,i!(p-i)!\,c^p$. It forms the product of all $c+r_j$ and removes the $i$th factor by exact division. This differs from the Lean loop over omitted indices. Its output \texttt{finite/local.csv} reports the largest integer test value for each pair, with common denominator $10^{24}$. The replay reports the counts and the full scan maximum in Section~\ref{integercheck}. Lean proves the strict tests directly. The theorem \texttt{Sharp.maximum} also certifies the maximum over realizable blocks.
+
+\paragraph{Scope.}
+The formal proof of Theorem~\ref{main} uses the direct Fourier map, Sturm bounds and signed spectral measure. It takes no input from Appendices~\ref{extra} and \ref{twostep}.
+
+\paragraph{Quantitative extension.}
+The verification addendum is separate from the main build. In \texttt{Shooting.lean}, \texttt{FiniteShoot.improved} and \texttt{FiniteShoot.room} deduce \eqref{tightgrid} and the finite length margin from the recurrence, signs and decay in Section~\ref{trialsection}. The module \texttt{Power} proves the scalar odd-power inequality. Corollary~\ref{separation} as a whole is a paper proof. Appendix~\ref{twostep} states the scope of the alternative checks.
+
+\newpage
+\subsection{Guide to the Lean sources}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}p{.57\linewidth}@{}}\toprule
+Selected modules & Verified conclusions\\\midrule
+\texttt{FactorJets}, \texttt{PurePhase}, \texttt{BoundaryWave} & Multiplicities, single-phase uniqueness and integration by parts at both endpoints.\\
+\texttt{ClearedColumns}, \texttt{RowTest}, \texttt{HermiteMap} & The image of \eqref{cleared} and the reduction from an invertible Gram matrix.\\
+\texttt{PlaneWave}, \texttt{BesselTransform}, \texttt{PureEndpoint} & Formula \eqref{planewave} and exact singularity criterion for the pure split.\\
+\texttt{AllSplits}, \texttt{HermiteData}, \texttt{RolleStep}, \texttt{CountZeros}, \texttt{RolleFlag} & Interpolation, repeated zeros and the inductive zero count.\\
+\texttt{IntegerShooting}, \texttt{RootTable}, \texttt{FiniteGeometry}, \texttt{CountTable} & Integer certificates, sharper range and residual count.\\
+\texttt{CriticalWindow}, \texttt{Trigonometric}, \texttt{ClassicalCMP} & Real function space, supremum, Gamma series and reduction.\\
+\texttt{GapGrid}, \texttt{IntervalTest}, \texttt{LocalSpacing}, \texttt{PoleFrame} & Local comparison, exhaustive block checks and pole distances.\\
+\texttt{BoxBounds}, \texttt{BoxCheb}, \texttt{BoxCardinal} & Products, Chebyshev factor and interpolation.\\
+\texttt{BoxMass}, \texttt{SeriesLoss}, \texttt{Location}, \texttt{BoxCompression} & Infinite tail estimates and positivity of the compressed odd power.\\
+\texttt{TablePiece0}--\texttt{17}, \texttt{TableDone}, \texttt{FullCMP} & Kernel evaluation, all finite cases and the closed-interval theorem.\\
+\texttt{Intervals}, \texttt{Unisolvence} & General intervals and unique solutions for arbitrary data.\\\bottomrule
+\end{tabular}
+\end{center}
+
+{\small
+\paragraph{Build and replay.}
+Lean 4.19.0 compiled 138 core modules with warnings treated as errors. The 771 axiom reports use only propositional extensionality, classical choice and quotient soundness. The same kernel replayed 142 modules including \texttt{Textbook}, \texttt{GramBridge}, \texttt{Correspondence} and \texttt{Endpoints}. Separate checks cover the Wronskian and sharper bounds, 17 Hankel modules and six modules for Section~\ref{hlproof}.
+
+\paragraph{Independent replay.}
+Lean4Lean rechecked these 142 modules plus \texttt{Challenge} and \texttt{Solution} (144). The semantic audit adds \texttt{PublishedCMP}, \texttt{BasisAudit} and \texttt{CheckPublished} (147 distinct modules). It derives an alternative statement from the same proof. See \texttt{INDEPENDENT.md} at the repository root.
+
+\paragraph{Inspection.}
+See \texttt{anc/README.txt} for build commands. The path \texttt{audit/Textbook.lean} is relative to \texttt{anc/Proof/CMP-Referee-9.4/}. After importing \texttt{Statement}, run
+\par\noindent\texttt{\#print CMP9.interpolation\_theorem}\\
+\texttt{\#print axioms CMP9.interpolation\_theorem}\par}
+
+\newpage
+\section{Independent matrix checks}\label{extra}
+\subsection{Schur pivots and the Green matrix}
+The computations here check the spectral result by a different route. They are independent of the local spacing table and are outside the Lean proof.
+For reproducibility we retain all 6,400 calculations. The inputs are positive dyadics $x=N/2^{28}$, one per $m$. The following test establishes $x>\xi_m$. The root grid in Section~\ref{shoot} has no role in establishing this sign.
+
+\paragraph{Tail enclosure.}
+Let $K>x$ be an integer with $K>m$. The operator on indices $\ge K+1$ is positive definite since the off-diagonal row sums of $x\JJ_{K+1}$ are bounded strictly below one. Start with $0\le R_{K+1}(0)\le2$. To see the upper bound, truncate farther out, where the last inverse entry is one. Every squared coupling along this tail is $<1/4$, so descending Schur inversion preserves $[0,2]$. Truncations extended by the identity converge in operator norm by decay of the off-diagonals. Their inverses converge since the limiting tail is invertible.
+
+Descend from $j=K$ to $m-\lfloor m/2\rfloor+1$ by
+\begin{equation}\label{recur}
+ R_j(0)=\left(1-\frac{x^2}{(2j+1)(2j+3)}R_{j+1}(0)\right)^{-1}.
+\end{equation}
+The denominator is the scalar Schur pivot of $\Lop_j(x)$ over the next tail. Its sign equals the sign of $R_j(0)$. Require all pivots at $j\ge m+2$ positive and the pivot at $m+1$ negative. Then $\Lop_{m+1}(x)$ has a negative direction, which proves $x>\xi_m$. For each $k=m-b+1$, the number of negative signs from $k$ through $m+1$ equals $\indneg \Lop_k(x)$ by congruence.
+
+\paragraph{Forming the finite matrix.}
+Set $C_{-1}=0,\ C_0=R_k(0)$. The differential equation of Section~\ref{pure} gives
+\begin{align}
+ (i+1)C_{i+1}={}&d\mathbf 1_{i=0}+(2i-2k)C_i
+ +(2k-i+1)C_{i-1}\notag\\
+ &+\frac{x^2}{d}\sum_{j=0}^i C_jC_{i-j}.\label{riccati}
+\end{align}
+Calculate through $C_{2b}$, form $\Gmat_b$ from $C_2,\ldots,C_{2b}$, and count its negative pivots by symmetric elimination. Require equality to the negative count just obtained for $\Lop_k(x)$.
+\newpage
+\subsection{Replaying the interval calculation}
+The file \texttt{finite/certify.py} is the first verifier. The run uses the first 159 rows of \texttt{finite/proposals.csv}. A reader can reproduce the calculation using only integer arithmetic as follows.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item Use a dyadic scale $2^P$ with $P=\max(128,4m)$ initially and $K=2(\lfloor x\rfloor+1)+P/2+10$. Verify $K>m$, $K>2x$ and $P\ge56$.
+\item Enclose the recurrence \eqref{recur} starting with the full tail interval $[0,2]$. Keep every coefficient of \eqref{riccati} as an interval. Store endpoints as scaled integers. Addition and integer multiplication are exact. Take minima and maxima of endpoint products with outward rounding. For a reciprocal reverse the endpoints and round outwards, requiring an interval disjoint from zero.
+\item Update a symmetric matrix at pivot $i$ by $H_{jk}\gets H_{jk}-H_{ij}H_{ik}/H_{ii}$ for $k\ge j>i$. Record a sign only if its interval is strictly on one side of zero. If a sign or reciprocal is unresolved, restart the row with twice the precision. Reject any violated sign condition or index mismatch. A run reaching the precision limit without success fails.
+\end{enumerate}
+The run gave 6,400 successful index comparisons and no unresolved cases. The complete sequences of signs are in \texttt{finite/verified.csv}. The independent implementation below agrees on all recorded signs.
+
+\newpage
+\subsection{Independent check of the finite ranges}
+A second program, \texttt{independent/verify.cpp}, uses the proposed dyadics as its only numerical inputs. It evaluates
+$F_j^*(x)=(2j+1)!!\,\sph_j(x)/x^j$ from the series, bounding the alternating remainder by its first omitted term once term magnitudes decrease. The tail starting at $\lfloor x\rfloor+2$ is positive by row sums. The ratios $R_j(0)=F_j^*/F_{j-1}^*$ then determine the Jacobi signs.
+
+With $v_j(z)=F_j^*(x/(1-z))$ the normalized Bessel equation gives
+\[
+ (1-z)^4v_j''+2j(1-z)^3v_j'+x^2v_j=0,\qquad
+ v_j'(0)=-\frac{x^2}{2j+3}F_{j+1}^*(x).
+\]
+Through degree $2b$, divide $v_{a+1}$ by $(1-z)v_a$ to obtain \eqref{R}. Use the moment functional $\Lambda(t^i)=C_{i+2}$ and monic orthogonalization. For polynomials $P_0=1$, $P_{j+1}=(t-\alpha_j)P_j-\beta_jP_{j-1}$ set $g_{ji}=\Lambda(P_jt^i)$, $N_j=g_{jj}$. Pairing with $t^{j-1}$ and $t^j$ gives
+\[
+ \beta_j=N_j/N_{j-1},\qquad
+ \alpha_j=g_{j,j+1}/N_j-g_{j-1,j}/N_{j-1},
+\]
+omitting terms from earlier rows when $j=0$. Lower moments vanish by induction. Unit triangular congruence makes the $N_j$ the same pivots as symmetric elimination when they are nonzero.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Input & Pairs & Signs & Index failures\\\midrule
+Original $2\le m\le160$ &6,400&354,160&0\\
+Shifted by $2^{-10}$ &6,400&354,160&0\\
+Overlap $161\le m\le250$ &9,225&979,215&0\\\bottomrule
+\end{tabular}
+\end{center}
+The original inputs agree sign by sign. Shifting changed 44 signs in 22 pairs, preserving each index. Both programs use integer enclosures. In the second program midpoint and radius rounding use two guard units to cover both truncations. The extra ranges check sensitivity and agreement with the analytic result. For the 2,451 pairs using the local certificate, the original inputs give 136,555 matching signs. The formal argument for these pairs is in Sections~\ref{local}--\ref{integercheck}.
+
+
+\newpage
+\subsection{Counting poles at the certificate endpoints}\label{schurcount}
+The comparison in Section~\ref{integercheck} accepts blocks that may never occur. To distinguish them, one can count roots directly at the endpoints of each bracket. The following check uses the spectral identification of Section~4 and real Schur pivots. It avoids evaluation of Bessel functions and does not use the shooting vectors.
+
+\paragraph{Enclosing the pivots.}
+For $x=N/M>0$ take $s=2(\lfloor x\rfloor+1)+24$. The row sums give $\norm{x\JJ_{s+1}}<1/2$. Thus $\Lop_{s+1}(x)$ is positive definite and its first inverse entry lies in $[2/3,2]$. The reciprocal of that entry is the initial pivot $P_{s+1}$, for which the wider interval $[1/2,2]$ suffices. Descend from $j=s$ to the desired starting index $k$ by
+\[
+ P_j=1-\frac{x^2}{(2j+1)(2j+3)P_{j+1}} .
+\]
+This is \eqref{recur} in reciprocal form. On each side of zero the right side increases with $P_{j+1}$. Write $U=2^{112}$ and suppose $P_{j+1}\in[l/U,h/U]$ with $0\notin[l,h]$. For $F=M^2(2j+1)(2j+3)$ the integer endpoints for $UP_j$ are
+\[
+ U+\left\lfloor\frac{-(NU)^2}{Fl}\right\rfloor,\qquad
+ U-\left\lfloor\frac{(NU)^2}{Fh}\right\rfloor .
+\]
+These round outwards for either sign of the pivot. Reject any enclosure containing zero. Each step splits off a scalar by congruence, so the number of negative pivots is $\indneg\Lop_k(x)$. By \eqref{modes} this is the number of positive zeros of $\sph_{k-1}$ strictly below $x$. A successful descent also proves regularity there.
+
+\paragraph{Root brackets and lower endpoints.}
+At $k=m+1$ the counts at $c_m/M$ and $(c_m+1)/M$ were zero and one for each $2\le m\le160$, independently confirming \eqref{tightgrid}. At $k=a+1$ the count at $L_i/M$ was at most $i$ at each of the 6,040 stored endpoints with $i>0$. Consequently $L_i<T_i$ at these endpoints, independently of the propagation proof.
+
+\paragraph{Which blocks occur?}
+For each of the 6,400 mixed pairs the counts at $(c_m-2)/M$ and $(c_m+2)/M$ agree for $k=a+1$. Monotonicity therefore fixes $q$ throughout the bracket. Among the 2,451 local pairs, restricting to $p=q-1$ lowers the worst bound in 472 cases. At $(m,a,b)=(6,3,3)$ the count is two, excluding $p=0$. At $(14,7,7)$ it is three, giving the realizable maximum in Section~\ref{integercheck}. The program \texttt{independent.py} in the verification addendum performs these checks. The original proof covers all candidate blocks without this count.
+
+\newpage
+\section{A finite comparison with two refined gaps}\label{twostep}
+The original proof records forty lower bounds beyond the first root at each of 151 orders. One can dispense with this table and the preliminary screen at the price of testing more blocks. This appendix describes a separate check of the finite range. The proof of Theorem~\ref{main} uses Section~\ref{integercheck}.
+
+\subsection{A formula for the lower bounds}
+Use the centers $c_j$ and the original width in Section~\ref{shoot}. For $2\le a\le158$ put $r=\min(a,7)$ and
+\[
+ H_1=31100+700r,\qquad H_2=31100+440r .
+\]
+Set $L_0=c_a-2$, $L_1=L_0+H_1$ and
+\[
+ L_i=L_1+H_2+(i-2)G\qquad(i\ge2),\qquad G=31415 .
+\]
+The two tests $\mathcal S_a(L_j,H_j)$ for $j=1,2$ hold at each of the 157 orders, giving 314 integer comparisons. Lemma~\ref{propagate} proves the first two steps and the universal gap $M\pi>G$ proves the rest. This covers all $a=m-b\le160-2$ with no cutoff on $i$.
+
+\subsection{A joint estimate for the columns}
+For a fixed candidate $p$, construct the cardinal polynomials and the bounds $M_i^*$ as in \eqref{localcolumn}, now using these $L_i$. At any surviving pole $s$, the Cauchy--Schwarz inequality gives
+\[
+ \left|\sum_{i=0}^p z_i Q_i(s)\right|^2
+ \le \norm{z}_2^2\sum_{i=0}^p |Q_i(s)|^2
+ \le \norm{z}_2^2\sum_{i=0}^p(M_i^*)^2 .
+\]
+Each negative weight has magnitude at least $W$ from Section~\ref{localmass}, and at its node the polynomial takes the value $z_i$. The cancelled terms vanish. Summing the remaining positive terms, the form is bounded above by
+\[
+ W\norm{z}_2^2\left((S_f+S_r)\sum_{i=0}^p(M_i^*)^2-1\right).
+\]
+Thus it suffices to check, with the same rounding $[v]=\lfloor Kv\rfloor+1$,
+\begin{equation}\label{twoscore}
+ \widetilde R_{a,b,p}=([S_f]+[S_r])\sum_{i=0}^p[M_i^*]^2<K^3 .
+\end{equation}
+Indeed $(S_f+S_r)\sum_i(M_i^*)^2\le\widetilde R_{a,b,p}/K^3$. The cardinal conditions then give $p+1$ independent negative directions.
+
+\newpage
+\subsection{Exhaustive comparison and verification scope}
+For $4\le m\le160$ and $2\le b\le\lfloor m/2\rfloor$, set $a=m-b$, $X=c_m+2$, $Y=c_m-2$ and $D=X-L_0$. The following enumeration uses no stored gap rows.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Check $0<L_0<X$ and $2D\le Y$. Use $q_*=33600$ if $\mathcal S_a(X,33600)$ holds and $q_*=G$ otherwise.
+\item Take the first $n$ with $L_n\ge X$. It exists by linear growth. For every $0\le p<n$, require $p+1+\ell\le b$, where $\ell=\lceil3b/10\rceil$. These checks give $h=b-1-p-\ell\ge0$.
+\item Compute $r_i,w_j,c$ as in Section~9.4 and test \eqref{twoscore} for each such $p$. Since $T_n\ge L_n\ge X$, the enumeration includes the actual block. There is no need to infer $p$ from an approximate root.
+\end{enumerate}
+The last two rows give upper bounds for the maximum score divided by $K^3$, rounded upwards. Section~\ref{schurcount} identifies the realizable blocks.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Section~9 & Two refined gaps\\\midrule
+Pairs covered with $b\ge2$ &6,241&6,241\\
+Pairs using local estimates &2,451&6,241\\
+Refined gap tests &6,040&314\\
+Blocks tested &17,147&58,691\\
+Failed strict comparisons &0&0\\
+Maximum ratio, all blocks &0.990281&0.990281\\
+Maximum ratio, realizable blocks &0.989028&0.948080\\\bottomrule
+\end{tabular}
+\end{center}
+Both scans attain their largest ratio at $(m,a,b,p)=(6,3,3,0)$, which is unrealizable. The two-step maximum over realizable blocks is $0.948079531460363523149460$ at $(14,7,7,2)$. If one keeps only $H_1$ and uses $G$ thereafter, the sufficient inequality fails, for example, at $(m,b)=(10,5)$ and $(14,7)$. This does not imply singularity of either split.
+
+\paragraph{Reproduction.}
+In the verification addendum, \texttt{independent.py} and the compiled \texttt{TwoStep.lean} agree on the exhaustive block count and the full maximum. Lean's kernel checks the 314 speed tests and the two indicated individual scores. The module \texttt{FiniteCS} proves the joint estimate and its implication for tail positivity under explicit spectral hypotheses. The exhaustive two-step run is a computation outside the kernel. The alternative has no end-to-end formalization.
+
+\newpage
+\section*{Acknowledgments}
+The author thanks Dr.~Uri Itai for reviewing the mathematical argument and for helpful comments that led to revisions of the proof.
+
+\begin{thebibliography}{15}\fontsize{10}{12}\selectfont
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}\setlength{\baselineskip}{11.5pt}
+\bibitem{CMP} J.~M. Carnicer, E. Mainar and J.~M. Pe\~na. Spherical Bessel functions and critical lengths. \emph{Rev. Real Acad. Cienc. Exactas F\'is. Nat. Ser. A Mat.} \textbf{117}, article 29 (2023). \doi{10.1007/s13398-022-01365-8}. See Definition 1, Propositions 3--4, Theorem 1 and the conjecture in Section 4.
+\bibitem{KR} O. Kounchev and H. Render. On the critical length conjecture for spherical Bessel functions in CAGD. \arxiv{2505.09964v1} (15 May 2025). See Corollary 21.
+\bibitem{Kiss} A.~F. Celsus, A. Dea\~no, D. Huybrechs and A. Iserles. The kissing polynomials and their Hankel determinants. \emph{Trans. Math. Appl.} \textbf{6}, tnab005 (2022). \doi{10.1093/imatrm/tnab005}.
+\bibitem{EP} Anonymous. Positivity and recurrence formulas for oscillatory Gegenbauer Hankel determinants. Evidence Press, version 0.2.0-candidate (4 November 2026). \doi{10.5281/zenodo.23941908}. See the \href{https://evidencepress.org/releases/oscillatory-gegenbauer-even-hankel-positivity/}{release record}, Theorem 1.1 and Corollary 8.3.
+\bibitem{Lommel} F. \v Stampach and P. \v S\v tov\'i\v cek. Orthogonal polynomials associated with Coulomb wave functions. \emph{J. Math. Anal. Appl.} \textbf{419}, 231--254 (2014). \doi{10.1016/j.jmaa.2014.04.049}. Equation numbers refer to \arxiv{1403.8083}.
+\bibitem{Cycloidal} J.~M. Carnicer, E. Mainar and J.~M. Pe\~na. Critical lengths of cycloidal spaces are zeros of Bessel functions. \emph{Calcolo} \textbf{54}, 1521--1531 (2017). \doi{10.1007/s10092-017-0239-y}.
+\bibitem{AKR} J.~M. Aldaz, O. Kounchev and H. Render. Bernstein operators for exponential polynomials. \emph{Constr. Approx.} \textbf{29}, 345--367 (2009). \doi{10.1007/s00365-008-9010-6}. Theorem numbering follows \arxiv{0805.1618}.
+\bibitem{MCM} G.~V. Milovanovi\'c, A.~S. Cvetkovi\'c and Z.~M. Marjanovi\'c. Orthogonal polynomials for the oscillatory-Gegenbauer weight. \emph{Publ. Inst. Math. (Beograd) (N.S.)} \textbf{84}(98), 49--60 (2008). \doi{10.2298/PIM0898049M}.
+\bibitem{LZ} S. Lyu and X. Zhou. Recurrence coefficients of oscillatory Gegenbauer-type orthogonal polynomials. \arxiv{2607.19797v2} (2026).
+\bibitem{DX} D.~K. Dimitrov and Y. Xu. Wronskians of Fourier and Laplace transforms. \emph{Trans. Amer. Math. Soc.} \textbf{372}, 4107--4125 (2019). \doi{10.1090/tran/7809}. See also \arxiv{1606.05011}.
+\bibitem{Collins} B. Collins. Product of random projections, Jacobi ensembles and universality problems arising from free probability. \emph{Probab. Theory Relat. Fields} \textbf{133}, 315--344 (2005). \doi{10.1007/s00440-005-0428-5}. See \arxiv{math/0406560}.
+\bibitem{Novak} J. Novak. Topological expansion of oscillatory BGW and HCIZ integrals at strong coupling. \arxiv{2203.10746} (2022). See (1.2) and Theorem 1.2.
+\bibitem{CS} A. Cabada and L. Saavedra. The eigenvalue characterization for the constant sign Green's functions of $(k,n-k)$ problems. \arxiv{1504.02229v2} (2015).
+\bibitem{BCM} C.~V. Beccari, G. Casciola and M.-L. Mazure. Critical length: an alternative approach. \arxiv{1904.09253} (2019).
+\bibitem{Rokhlin} V. Rokhlin. A procedure for the design of apparata for the measurement and generation of band-limited signals. Yale University, Department of Computer Science, \href{https://www.cs.yale.edu/publications/techreports/tr1196.pdf}{Technical Report 1196} (March 2000).
+\end{thebibliography}
+\end{document}

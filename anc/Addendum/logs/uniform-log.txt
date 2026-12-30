@@ -1,0 +1,14 @@
+Equation (4.4) at z = 0: 9 exact Schur/Bessel series agree through x^24
+Section 4.4: 13 strict trial-vector inequalities passed
+Minimum relative trial slack at d_m = 325: 41/1705000
+Section 5: three spacing comparisons at m = 161 passed
+b =   2.. 10: peak at b =  5, upper bound 790192/1000000
+b =  11.. 30: peak at b = 11, upper bound 353078/1000000
+b =  31.. 62: peak at b = 32, upper bound 302187/1000000
+b =  63..499: peak at b = 63, upper bound 500827/1000000
+Section 7: all 498 rational losses agree with the cleared integers
+Section 8: both integer comparisons in (8.2), prefactor and decay passed
+Section 9: 159 root-bracket tests, 6040 gap tests and 17147 block tests passed
+Pairs: 159 cubic (analytical) + 3790 screened + 2451 local = 6400
+Maximum over scanned blocks, including unrealizable blocks: 990280466770057042817432 / 1000000000000000000000000
+All arithmetic checks passed. No Lean build is run by this script.

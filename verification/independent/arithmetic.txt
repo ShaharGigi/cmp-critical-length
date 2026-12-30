@@ -1,0 +1,21 @@
+Jacobi inertia verified both endpoints of all 159 first-root brackets.
+6400 pairs. Count changes inside closed root brackets: 0
+Direct inertia tests passed at all 6040 stored gap endpoints.
+Short variant: two explicit gaps certified for all 157 orders 2..158.
+fits 3790
+flat fails 69
+max p 15
+max subscript 35
+original 2451
+original blocks 17147
+redundant worst 472
+refined 2448
+short 6241
+short blocks 58691
+short max p 25
+short max subscript 50
+Peak original 0.990280466770057042817432 at (m,a,b,p) = (6, 3, 3, 0)
+Peak original realized 0.989027444217645939639200 at (m,a,b,p) = (14, 7, 7, 2)
+Peak short 0.990280466770057042817432 at (m,a,b,p) = (6, 3, 3, 0)
+Peak short realized 0.948079531460363523149460 at (m,a,b,p) = (14, 7, 7, 2)
+All strict comparisons passed.

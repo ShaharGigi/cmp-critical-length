@@ -1,0 +1,4 @@
+'FiniteCS.rounded_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCS.relative_screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCS.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCS.odd_compare' depends on axioms: [propext, Classical.choice, Quot.sound]

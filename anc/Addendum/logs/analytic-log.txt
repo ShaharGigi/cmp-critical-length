@@ -1,0 +1,15 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Imports
+Inertia
+Interpolate
+FiniteCS
+'FiniteCS.row_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCS.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCS.positive_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+RatioChecks
+'FiniteCS.rounded_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCS.relative_screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCS.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCS.odd_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Power
+'FiniteCS.odd_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

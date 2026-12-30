@@ -1,0 +1,3 @@
+same 6400 cases, 354160 signs, 0 changed, 0 changed counts, max q 20 precision (256, 3792)
+offset 6400 cases, 354160 signs, 44 changed, 0 changed counts, max q 20 precision (256, 3792)
+extra 9225 cases, 979215 signs, max q 30

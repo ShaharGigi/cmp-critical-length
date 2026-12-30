@@ -1,0 +1,4 @@
+'publishedCMP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublishedCMP.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublishedCMP.uniqueThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublishedCMP.independentForm' depends on axioms: [propext, Classical.choice, Quot.sound]

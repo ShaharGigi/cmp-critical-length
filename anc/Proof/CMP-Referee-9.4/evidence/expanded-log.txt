@@ -1,0 +1,54 @@
+theorem CMP9.interpolation_theorem : ∀ (m : ℕ),
+  ∃ L,
+    IsLeast
+        {x |
+          0 < x ∧
+            (x / 2) ^ (↑m + 1 / 2) * ∑' (k : ℕ), (-x ^ 2 / 4) ^ k / ↑k.factorial / Real.Gamma (↑m + ↑k + 3 / 2) = 0}
+        L ∧
+      ∀ (I : Set ℝ),
+        I.OrdConnected →
+          ((∀ (s : Finset ℝ) (w : ℝ → ℕ),
+              (∀ t ∈ s, t ∈ I) →
+                (∀ t ∈ s, 0 < w t) →
+                  ∑ t ∈ s, w t = 2 * m + 2 →
+                    ∀ (y : (t : { x // x ∈ s }) × Fin (w ↑t) → ℝ),
+                      ∃! f,
+                        (∃ p q,
+                            p.degree < ↑(m + 1) ∧
+                              q.degree < ↑(m + 1) ∧
+                                ∀ (t : ℝ), f t = Polynomial.eval t p * Real.cos t + Polynomial.eval t q * Real.sin t) ∧
+                          ∀ (j : (t : { x // x ∈ s }) × Fin (w ↑t)), iteratedDeriv (↑j.snd) f ↑j.fst = y j) ↔
+            ¬∃ a, Set.Icc a (a + L) ⊆ I) :=
+fun m => Exists.intro (CMP8.lengthCMP m) ⟨(CMP9.cmp m).left, fun x h => CMP9.hermite_criterion m h⟩
+theorem CMP9.critical_length : ∀ (m : ℕ),
+  IsLeast {t | 0 < t ∧ CMP8.besselJ m t = 0} (CMP8.lengthCMP m) ∧
+    ∀ (L : ℝ), CMP8.GoodLength m L ↔ 0 < L ∧ L < CMP8.lengthCMP m :=
+fun m => CMP9.cmp_all m
+theorem CMP9.all_hermite : ∀ {a b : ℕ} {x : ℝ},
+  1 ≤ b → b ≤ a → 0 < x → x ≤ CMP7.xi (a + b) → CMP8.Free (a + b + 1) (2 * a + 1) (2 * b + 1) x :=
+fun {a b} {x} hb ha hx hu => CMP8.mixed_all CMP9.small hb ha hx hu
+def CMP8.GoodLength : ℕ → ℝ → Prop :=
+fun m L => 0 < L ∧ ∀ (a : ℝ) (f : CMP8.RF), CMP8.Trig m f → CMP8.Zeros f (Set.Icc a (a + L)) (2 * m + 2) → f = 0
+def CMP8.lengthCMP : ℕ → ℝ :=
+fun m => sSup {L | CMP8.GoodLength m L}
+def CMP8.besselJ : ℕ → ℝ → ℝ :=
+fun m x => (x / 2) ^ (↑m + 1 / 2) * ∑' (k : ℕ), CMP8.besselTerm m x k
+def CMP8.besselTerm : ℕ → ℝ → ℕ → ℝ :=
+fun m x k => (-x ^ 2 / 4) ^ k / ↑k.factorial / Real.Gamma (↑m + ↑k + 3 / 2)
+def CMP8.Trig : ℕ → CMP8.RF → Prop :=
+fun m f =>
+  ∃ p q,
+    p.degree < ↑(m + 1) ∧
+      q.degree < ↑(m + 1) ∧ ∀ (t : ℝ), f t = Polynomial.eval t p * Real.cos t + Polynomial.eval t q * Real.sin t
+inductive CMP8.Zeros : CMP8.RF → Set ℝ → ℕ → Prop
+number of parameters: 1
+constructors:
+CMP8.Zeros.nil : ∀ {f : CMP8.RF} (S : Set ℝ), CMP8.Zeros f S 0
+CMP8.Zeros.cons : ∀ {f : CMP8.RF} {S : Set ℝ} {x : ℝ} {k m : ℕ},
+  x ∈ S → CMP8.jets (k + 1) x f → CMP8.Zeros f (S ∩ Set.Ioi x) m → CMP8.Zeros f S (k + 1 + m)
+def CMP8.jets : ℕ → ℝ → CMP8.RF → Prop :=
+fun n x f => ∀ i < n, iteratedDeriv i f x = 0
+'CMP9.interpolation_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.critical_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.all_hermite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

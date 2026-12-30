@@ -1,0 +1,3 @@
+3 analytic dependencies match original Lean sources byte for byte.
+23 arithmetic modules match byte for byte. Extracted RootTable matches regeneration.
+TwoStep matches regeneration.

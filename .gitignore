@@ -1,0 +1,6 @@
+/main.*
+!/main.tex
+.lake/
+__pycache__/
+*.olean
+*.ilean

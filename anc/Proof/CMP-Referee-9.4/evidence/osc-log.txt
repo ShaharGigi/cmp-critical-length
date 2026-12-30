@@ -1,0 +1,94 @@
+def Osc.generator : ℕ → ℝ → ℝ :=
+fun m x => x ^ (m + 1) * CMP6.sph x m
+def Osc.jetsReal : ℕ → ℕ → ℝ → ℝ :=
+fun m r x => (Matrix.of fun i j => iteratedDeriv (↑i + ↑j) (Osc.generator m) x).det
+def Osc.moments : ℕ → (r : ℕ) → ℝ → Osc.Sq r :=
+fun a r x i j => ∫ (t : ℝ) in -1 ..1, CMP6.Fourier.kernel x t * ((1 - ↑t ^ 2) ^ a * ↑t ^ (↑i + ↑j))
+def Osc.D : ℕ → ℕ → ℝ → ℂ :=
+fun a r x => Matrix.det (Osc.moments a r x)
+def Osc.constant : ℕ → ℕ → ℂ :=
+fun m r => Matrix.det (Osc.fall (2 * m + 1) r) / ↑(CMP6.odd m) ^ r
+def Osc.S : ℕ → ℕ → Polynomial ℤ :=
+fun m x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → Polynomial ℤ) x with
+      | 0 => fun x => 0
+      | 1 => fun x => 1
+      | 2 => fun x => 2 * ↑m
+      | k.succ.succ.succ => fun x => (2 * ↑m - (↑k + 1)) * x.1 - Polynomial.X ^ 2 * (x.2.1 + (↑k + 1) * x.2.2.1))
+      f
+def Osc.symbolic : ℕ → (r : ℕ) → Matrix (Fin r) (Fin r) (Polynomial ℤ) :=
+fun m r i j => Osc.S m (↑i + ↑j)
+def Osc.HermiteLindemann : Prop :=
+∀ {a : ℂ}, a ≠ 0 → IsAlgebraic ℤ a → Transcendental ℤ (Complex.exp a)
+def Osc.candidates : ℕ → Set ℝ :=
+fun m => ⋃ r ∈ Set.Icc 7 (m + 1), {x | r % 2 = 1 ∧ (Polynomial.map (algebraMap ℤ ℝ) (Osc.symbolic m r).det).IsRoot x}
+def Osc.realB : ℝ → ℝ :=
+fun x => (Polynomial.aeval x) (Osc.symbolic 18 9).det
+Osc.D0_pos (a r : ℕ) : 0 < (Osc.D a r 0).re
+Osc.constant_ne {m r : ℕ} (hr : r ≤ m + 1) : Osc.constant m r ≠ 0
+Osc.exact_identity (m r : ℕ) (hr : r ≤ m + 1) (x : ℝ) :
+  Osc.tau m r x = Osc.constant m r * ↑x ^ (r * (2 * m + 2 - r)) * (Osc.D (m + 1 - r) r x / Osc.D (m + 1 - r) r 0)
+Osc.real_dictionary (m r : ℕ) (hr : r ≤ m + 1) {x : ℝ} (hx : x ≠ 0) :
+  ↑(Osc.jetsReal m r x) / (Osc.constant m r * ↑x ^ (r * (2 * m + 2 - r))) =
+    Osc.D (m + 1 - r) r x / Osc.D (m + 1 - r) r 0
+Osc.removable (m r : ℕ) (hr : r ≤ m + 1) :
+  Filter.Tendsto (fun x => ↑(Osc.jetsReal m r x) / (Osc.constant m r * ↑x ^ (r * (2 * m + 2 - r)))) (nhdsWithin 0 {0}ᶜ)
+    (nhds 1)
+Osc.odd_hankel {x : ℝ} (a b : ℕ) (hb : 1 ≤ b) {L : ℝ} (hL : IsLeast {t | 0 < t ∧ CMP8.besselJ (a + 2 * b) t = 0} L)
+  (hx : |x| ≤ L) : 0 < (Osc.D a (2 * b + 1) x).re ∧ (Osc.D a (2 * b + 1) x).im = 0
+Osc.even_hankel (a r : ℕ) (hr : 2 ≤ r) (he : r % 2 = 0) (x : ℝ) : 0 < (Osc.D a r x).re ∧ (Osc.D a r x).im = 0
+Osc.first_zero {m r : ℕ} (hr : 2 ≤ r) (hm : r ≤ m + 1) : Osc.jetsReal m r (CMP7.xi m) ≠ 0
+Osc.just_before {m r : ℕ} (hr : 2 ≤ r) (hm : r ≤ m + 1) {x : ℝ} (hx : 0 < x) (hu : x ≤ CMP7.xi m) :
+  Osc.jetsReal m r x ≠ 0
+Osc.changedEntry {m r : ℕ} (hr : 2 ≤ r) (hm : r ≤ m + 1) (A : Osc.Sq r)
+  (ha : ∀ (i j : Fin r), A i j = if ↑i + ↑j = 0 then 0 else ↑((2 * m + 1).descFactorial (↑i + ↑j))) : Matrix.det A ≠ 0
+Osc.simple (m : ℕ) {x : ℝ} (hx : 0 < x) (hz : CMP6.sph x m = 0) : deriv (Osc.phi m) x ≠ 0
+Osc.det_nonzero {m r : ℕ} (hr : 2 ≤ r) (hm : r ≤ m + 1) : (Osc.symbolic m r).det ≠ 0
+Osc.scaled {m : ℕ} {x : ℝ} (hx : 0 < x) (hz : CMP6.sph x m = 0) (n : ℕ) :
+  ↑x ^ n * iteratedDeriv n (Osc.phi m) x = ↑x * deriv (Osc.phi m) x * (Osc.val x) (Osc.S m n)
+Osc.scaled_det {m : ℕ} {x : ℝ} (hx : 0 < x) (hz : CMP6.sph x m = 0) (r : ℕ) :
+  ↑x ^ (r * (r - 1)) * Osc.tau m r x = (↑x * deriv (Osc.phi m) x) ^ r * (Osc.val x) (Osc.symbolic m r).det
+Osc.root_trans {m : ℕ} {x : ℝ} (HL : Osc.HermiteLindemann) (hx : 0 < x) (hz : CMP6.sph x m = 0) : Transcendental ℤ ↑x
+Osc.all_transcendental {m r : ℕ} {x : ℝ} (hx : 0 < x) (hz : CMP6.sph x m = 0) (hr : 2 ≤ r) (hm : r ≤ m + 1)
+  (ht : Transcendental ℤ ↑x) : Osc.tau m r x ≠ 0
+Osc.three_formula (m : ℕ) (x : ℝ) : (Osc.val x) (Osc.symbolic m 3).det = 4 * ↑m * (↑m - 1)
+Osc.five_formula (m : ℕ) (x : ℝ) :
+  (Osc.val x) (Osc.symbolic m 5).det = -256 * ↑m ^ 3 * (↑m - 2) * (↑m - 1) * ↑(Osc.cost (↑m) x)
+Osc.elementary {m r : ℕ} {x : ℝ} (hx : 0 < x) (hz : CMP8.besselJ m x = 0) (hr : 2 ≤ r) (hm : r ≤ m + 1)
+  (he : r % 2 = 0 ∨ r ≤ 5) : Osc.jetsReal m r x ≠ 0
+Osc.necessary {m r : ℕ} {x : ℝ} (hx : 0 < x) (hz : CMP8.besselJ m x = 0) (hr : 2 ≤ r) (hm : r ≤ m + 1)
+  (h : Osc.jetsReal m r x = 0) : CMP7.xi m < x ∧ r % 2 = 1 ∧ 7 ≤ r ∧ IsAlgebraic ℤ ↑x
+Osc.noncoincidence {m r : ℕ} {x : ℝ} (HL : Osc.HermiteLindemann) (hx : 0 < x) (hz : CMP8.besselJ m x = 0) (hr : 2 ≤ r)
+  (hm : r ≤ m + 1) : Osc.jetsReal m r x ≠ 0
+Osc.finite_candidates (m : ℕ) : (Osc.candidates m).Finite
+Osc.candidate {m r : ℕ} {x : ℝ} (hx : 0 < x) (hz : CMP8.besselJ m x = 0) (hr : 2 ≤ r) (hm : r ≤ m + 1)
+  (h : Osc.jetsReal m r x = 0) : x ∈ Osc.candidates m
+Osc.eventual (m : ℕ) :
+  ∃ L, ∀ (x : ℝ), L < x → 0 < x → CMP8.besselJ m x = 0 → ∀ (r : ℕ), 2 ≤ r → r ≤ m + 1 → Osc.jetsReal m r x ≠ 0
+Osc.extra_zeros : (∃ x ∈ Set.Ioo 7 8, Osc.realB x = 0) ∧ ∃ x ∈ Set.Ioo 11 12, Osc.realB x = 0
+'Osc.D0_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.constant_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.exact_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.real_dictionary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.removable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.odd_hankel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.even_hankel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.just_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.changedEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.det_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.scaled_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.root_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.all_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.three_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.five_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.noncoincidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.finite_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Osc.extra_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]

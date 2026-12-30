@@ -1,0 +1,11 @@
+Scaled.olean  checked 13  skipped 0
+Modules 1  checked 13  unsafe/partial skipped 0
+Of the skipped records, 0 are unsafe axiom records
+Scaled.criterion  #[propext, Quot.sound, Classical.choice]
+Scaled.closed  #[propext, Quot.sound, Classical.choice]
+Scaled.dilation  #[propext, Quot.sound, Classical.choice]
+Scaled.jets_iff  #[propext, Quot.sound, Classical.choice]
+Scaled.push  #[propext, Quot.sound, Classical.choice]
+Scaled.pull  #[propext, Quot.sound, Classical.choice]
+Scaled.moments  #[propext, Quot.sound, Classical.choice]
+Scaled.polynomials  #[propext, Quot.sound, Classical.choice]

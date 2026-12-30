@@ -1,0 +1,422 @@
+name = "cmpintervals"
+version = "0.1.0"
+defaultTargets = ["Check"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "Imports"
+
+[[lean_lib]]
+name = "Transfer"
+
+[[lean_lib]]
+name = "Estimates"
+
+[[lean_lib]]
+name = "Slit"
+
+[[lean_lib]]
+name = "Combined"
+
+[[lean_lib]]
+name = "Width"
+
+[[lean_lib]]
+name = "Gap"
+
+[[lean_lib]]
+name = "Check"
+
+[[lean_lib]]
+name = "Leakage"
+
+[[lean_lib]]
+name = "Quant"
+
+[[lean_lib]]
+name = "Spacing"
+
+[[lean_lib]]
+name = "Rigidity"
+
+[[lean_lib]]
+name = "Expansion"
+
+[[lean_lib]]
+name = "Critical"
+
+[[lean_lib]]
+name = "Flip"
+
+[[lean_lib]]
+name = "Transition"
+
+[[lean_lib]]
+name = "Edge"
+
+[[lean_lib]]
+name = "Cells"
+
+[[lean_lib]]
+name = "Inertia"
+
+[[lean_lib]]
+name = "Narrow"
+
+[[lean_lib]]
+name = "Ten"
+
+[[lean_lib]]
+name = "OrderFive"
+
+[[lean_lib]]
+name = "Cubic"
+
+[[lean_lib]]
+name = "Caps"
+
+[[lean_lib]]
+name = "Envelopes"
+
+[[lean_lib]]
+name = "Factors"
+
+[[lean_lib]]
+name = "Interpolate"
+
+[[lean_lib]]
+name = "Threshold"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Pairs"
+
+[[lean_lib]]
+name = "AllLoss"
+
+[[lean_lib]]
+name = "Cheb"
+
+[[lean_lib]]
+name = "Products"
+
+[[lean_lib]]
+name = "Cardinal"
+
+[[lean_lib]]
+name = "Mass"
+
+[[lean_lib]]
+name = "Assembly"
+
+[[lean_lib]]
+name = "RootData"
+
+[[lean_lib]]
+name = "Balls"
+
+[[lean_lib]]
+name = "Spherical"
+
+[[lean_lib]]
+name = "Lommel"
+
+[[lean_lib]]
+name = "CompactMode"
+
+[[lean_lib]]
+name = "Jacobi"
+
+[[lean_lib]]
+name = "Resolution"
+
+[[lean_lib]]
+name = "Green"
+
+[[lean_lib]]
+name = "Sections"
+
+[[lean_lib]]
+name = "Legendre"
+
+[[lean_lib]]
+name = "FourierStep"
+
+[[lean_lib]]
+name = "Compression"
+
+[[lean_lib]]
+name = "PolySpan"
+
+[[lean_lib]]
+name = "Concrete"
+
+[[lean_lib]]
+name = "Finish"
+
+[[lean_lib]]
+name = "RootMass"
+
+[[lean_lib]]
+name = "Geometry"
+
+[[lean_lib]]
+name = "Jets"
+
+[[lean_lib]]
+name = "Endpoint"
+
+[[lean_lib]]
+name = "LegNorm"
+
+[[lean_lib]]
+name = "LegBasis"
+
+[[lean_lib]]
+name = "LegDensity"
+
+[[lean_lib]]
+name = "Physical"
+
+[[lean_lib]]
+name = "FourierConclusion"
+
+[[lean_lib]]
+name = "Check6"
+
+[[lean_lib]]
+name = "BesselODE"
+
+[[lean_lib]]
+name = "SturmComparison"
+
+[[lean_lib]]
+name = "RootGaps"
+
+[[lean_lib]]
+name = "RootOrder"
+
+[[lean_lib]]
+name = "FirstRoots"
+
+[[lean_lib]]
+name = "TrialVector"
+
+[[lean_lib]]
+name = "RootBlocks"
+
+[[lean_lib]]
+name = "ConcreteGeometry"
+
+[[lean_lib]]
+name = "Growing"
+
+[[lean_lib]]
+name = "CubicFlux"
+
+[[lean_lib]]
+name = "CubicSquare"
+
+[[lean_lib]]
+name = "CubicPower"
+
+[[lean_lib]]
+name = "AnalyticRange"
+
+[[lean_lib]]
+name = "EndpointShift"
+
+[[lean_lib]]
+name = "MixedEndpoint"
+
+[[lean_lib]]
+name = "SectionTheorem"
+
+[[lean_lib]]
+name = "PhasePolynomial"
+
+[[lean_lib]]
+name = "IndependentJets"
+
+[[lean_lib]]
+name = "MixedGram"
+
+[[lean_lib]]
+name = "Check7"
+
+[[lean_lib]]
+name = "FactorJets"
+
+[[lean_lib]]
+name = "PurePhase"
+
+[[lean_lib]]
+name = "BoundaryWave"
+
+[[lean_lib]]
+name = "ClearedColumns"
+
+[[lean_lib]]
+name = "RowTest"
+
+[[lean_lib]]
+name = "HermiteMap"
+
+[[lean_lib]]
+name = "PlaneWave"
+
+[[lean_lib]]
+name = "BesselTransform"
+
+[[lean_lib]]
+name = "PureEndpoint"
+
+[[lean_lib]]
+name = "WaveSpace"
+
+[[lean_lib]]
+name = "AllSplits"
+
+[[lean_lib]]
+name = "HermiteData"
+
+[[lean_lib]]
+name = "RolleStep"
+
+[[lean_lib]]
+name = "CountZeros"
+
+[[lean_lib]]
+name = "RolleFlag"
+
+[[lean_lib]]
+name = "CriticalWindow"
+
+[[lean_lib]]
+name = "Trigonometric"
+
+[[lean_lib]]
+name = "IntegerShooting"
+
+[[lean_lib]]
+name = "RootTable"
+
+[[lean_lib]]
+name = "FiniteGeometry"
+
+[[lean_lib]]
+name = "CountTable"
+
+[[lean_lib]]
+name = "ClassicalCMP"
+
+[[lean_lib]]
+name = "Check8"
+
+[[lean_lib]]
+name = "GapGrid"
+
+[[lean_lib]]
+name = "IntervalTest"
+
+[[lean_lib]]
+name = "LocalSpacing"
+
+[[lean_lib]]
+name = "PoleFrame"
+
+[[lean_lib]]
+name = "BoxBounds"
+
+[[lean_lib]]
+name = "BoxCheb"
+
+[[lean_lib]]
+name = "BoxCardinal"
+
+[[lean_lib]]
+name = "BoxMass"
+
+[[lean_lib]]
+name = "SeriesLoss"
+
+[[lean_lib]]
+name = "Location"
+
+[[lean_lib]]
+name = "BoxCompression"
+
+[[lean_lib]]
+name = "TablePiece0"
+
+[[lean_lib]]
+name = "TablePiece1"
+
+[[lean_lib]]
+name = "TablePiece2"
+
+[[lean_lib]]
+name = "TablePiece3"
+
+[[lean_lib]]
+name = "TablePiece4"
+
+[[lean_lib]]
+name = "TablePiece5"
+
+[[lean_lib]]
+name = "TablePiece6"
+
+[[lean_lib]]
+name = "TablePiece7"
+
+[[lean_lib]]
+name = "TablePiece8"
+
+[[lean_lib]]
+name = "TablePiece9"
+
+[[lean_lib]]
+name = "TablePiece10"
+
+[[lean_lib]]
+name = "TablePiece11"
+
+[[lean_lib]]
+name = "TablePiece12"
+
+[[lean_lib]]
+name = "TablePiece13"
+
+[[lean_lib]]
+name = "TablePiece14"
+
+[[lean_lib]]
+name = "TablePiece15"
+
+[[lean_lib]]
+name = "TablePiece16"
+
+[[lean_lib]]
+name = "TablePiece17"
+
+[[lean_lib]]
+name = "TableDone"
+
+[[lean_lib]]
+name = "FullCMP"
+
+[[lean_lib]]
+name = "Intervals"
+
+[[lean_lib]]
+name = "Unisolvence"
+
+[[lean_lib]]
+name = "Statement"

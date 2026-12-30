@@ -1,0 +1,10 @@
+All 54 row groups cover 4..152 exactly once, plus one grid group.
+All 159 root boxes pass an alternating-series check, plus the order-one seed.
+All 6040 stored steps pass. Each one-unit increase fails the same comparison.
+2451 pairs, 17147 blocks, 2448 use the stronger gap.
+Both ends have the same pole count for 2451 of 2451 pairs.
+In 472 pairs, the upper-end block beats the worst scanned bound.
+All-block maximum 0.990280466770057042817432 row (6, 3, 3, 2, 1, 1, 637945453419096079095688, 990280466770057042817432)
+Upper-end maximum 0.9890274442176459396392 row (14, 7, 7, 3, 2, 2, 989027444217645939639200, 989027444217645939639200)
+m=6, a=b=3: (6, 3, 3, 2, 1, 1, 637945453419096079095688, 990280466770057042817432)
+Distinct exact sign evaluations 6618

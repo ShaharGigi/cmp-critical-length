@@ -1,0 +1,171 @@
+Imports.olean  checked 0  skipped 0
+Transfer.olean  checked 8  skipped 0
+Estimates.olean  checked 10  skipped 0
+Slit.olean  checked 14  skipped 0
+Leakage.olean  checked 3  skipped 0
+Combined.olean  checked 32  skipped 0
+Width.olean  checked 7  skipped 0
+Gap.olean  checked 2  skipped 0
+Quant.olean  checked 6  skipped 0
+Spacing.olean  checked 2  skipped 0
+Rigidity.olean  checked 4  skipped 0
+Expansion.olean  checked 13  skipped 5
+Critical.olean  checked 5  skipped 0
+Flip.olean  checked 5  skipped 4
+Transition.olean  checked 5  skipped 0
+Edge.olean  checked 12  skipped 0
+Cells.olean  checked 13  skipped 35
+Inertia.olean  checked 9  skipped 0
+Narrow.olean  checked 9  skipped 0
+Ten.olean  checked 13  skipped 0
+OrderFive.olean  checked 21  skipped 19
+Cubic.olean  checked 9  skipped 0
+Caps.olean  checked 56  skipped 22
+Envelopes.olean  checked 7  skipped 0
+Factors.olean  checked 9  skipped 0
+Interpolate.olean  checked 3  skipped 0
+Threshold.olean  checked 12  skipped 0
+Bridge.olean  checked 67  skipped 18
+Pairs.olean  checked 31  skipped 0
+AllLoss.olean  checked 19  skipped 0
+Cheb.olean  checked 21  skipped 8
+Products.olean  checked 38  skipped 0
+Cardinal.olean  checked 32  skipped 6
+Mass.olean  checked 16  skipped 0
+Assembly.olean  checked 17  skipped 0
+RootData.olean  checked 12  skipped 0
+Balls.olean  checked 9  skipped 0
+Spherical.olean  checked 34  skipped 9
+Lommel.olean  checked 25  skipped 4
+CompactMode.olean  checked 1  skipped 0
+Excluded unsafe axiom record LinearMap.id._at.CMP6.Jacobi.L._spec_1
+Jacobi.olean  checked 32  skipped 8
+Resolution.olean  checked 12  skipped 0
+Excluded unsafe axiom record Finset.sum._at.CMP6.Jacobi.eval._spec_1
+Excluded unsafe axiom record Multiset.sum._at.CMP6.Jacobi.eval._spec_2
+Green.olean  checked 22  skipped 10
+Sections.olean  checked 34  skipped 0
+Legendre.olean  checked 33  skipped 10
+FourierStep.olean  checked 24  skipped 0
+Compression.olean  checked 34  skipped 5
+PolySpan.olean  checked 17  skipped 0
+Concrete.olean  checked 43  skipped 0
+Excluded unsafe axiom record Finset.sum._at.CMP6.mix._spec_1
+Finish.olean  checked 9  skipped 9
+RootMass.olean  checked 11  skipped 3
+Geometry.olean  checked 59  skipped 6
+Jets.olean  checked 13  skipped 2
+Endpoint.olean  checked 14  skipped 0
+Repeated identical theorem CMP6.Fourier.primitive.eq_1
+Repeated identical theorem CMP6.Fourier.moment.eq_1
+LegNorm.olean  checked 18  skipped 0
+Excluded unsafe axiom record CMP6.Fourier.cut._elambda_1
+LegBasis.olean  checked 25  skipped 7
+LegDensity.olean  checked 11  skipped 0
+Physical.olean  checked 4  skipped 0
+FourierConclusion.olean  checked 6  skipped 0
+Check6.olean  checked 0  skipped 0
+BesselODE.olean  checked 16  skipped 0
+SturmComparison.olean  checked 16  skipped 0
+RootGaps.olean  checked 2  skipped 0
+RootOrder.olean  checked 18  skipped 2
+FirstRoots.olean  checked 16  skipped 0
+TrialVector.olean  checked 12  skipped 17
+RootBlocks.olean  checked 14  skipped 0
+ConcreteGeometry.olean  checked 8  skipped 0
+Growing.olean  checked 11  skipped 0
+CubicFlux.olean  checked 7  skipped 0
+CubicSquare.olean  checked 7  skipped 0
+CubicPower.olean  checked 5  skipped 0
+AnalyticRange.olean  checked 20  skipped 0
+EndpointShift.olean  checked 25  skipped 0
+MixedEndpoint.olean  checked 17  skipped 0
+SectionTheorem.olean  checked 11  skipped 0
+PhasePolynomial.olean  checked 17  skipped 5
+Excluded unsafe axiom record Multiset.sum._at.CMP7.Pev._spec_8
+Excluded unsafe axiom record RingHom.id._at.CMP7.Pev._spec_2
+Excluded unsafe axiom record Polynomial.sum._at.CMP7.Pev._spec_4
+Excluded unsafe axiom record Polynomial.eval._at.CMP7.Pev._spec_1
+Excluded unsafe axiom record Polynomial.coeff._at.CMP7.Pev._spec_6
+Excluded unsafe axiom record Finset.sum._at.CMP7.Pev._spec_7
+Excluded unsafe axiom record Polynomial.support._at.CMP7.Pev._spec_5
+Excluded unsafe axiom record Polynomial.definition.«_@».Mathlib.Algebra.Polynomial.Eval.Defs._hyg.134._at.CMP7.Pev._spec_3
+IndependentJets.olean  checked 14  skipped 24
+MixedGram.olean  checked 14  skipped 0
+Check7.olean  checked 0  skipped 0
+FactorJets.olean  checked 23  skipped 8
+PurePhase.olean  checked 21  skipped 0
+BoundaryWave.olean  checked 16  skipped 0
+ClearedColumns.olean  checked 21  skipped 0
+RowTest.olean  checked 10  skipped 0
+HermiteMap.olean  checked 16  skipped 0
+PlaneWave.olean  checked 8  skipped 0
+BesselTransform.olean  checked 8  skipped 0
+PureEndpoint.olean  checked 10  skipped 0
+WaveSpace.olean  checked 14  skipped 0
+AllSplits.olean  checked 23  skipped 0
+HermiteData.olean  checked 19  skipped 0
+RolleStep.olean  checked 25  skipped 0
+CountZeros.olean  checked 25  skipped 0
+RolleFlag.olean  checked 26  skipped 0
+CriticalWindow.olean  checked 18  skipped 0
+Trigonometric.olean  checked 14  skipped 0
+IntegerShooting.olean  checked 31  skipped 22
+RootTable.olean  checked 25  skipped 183
+FiniteGeometry.olean  checked 19  skipped 0
+CountTable.olean  checked 7  skipped 7
+ClassicalCMP.olean  checked 22  skipped 0
+Check8.olean  checked 0  skipped 0
+GapGrid.olean  checked 2  skipped 308
+IntervalTest.olean  checked 42  skipped 57
+LocalSpacing.olean  checked 30  skipped 3
+PoleFrame.olean  checked 50  skipped 4
+BoxBounds.olean  checked 29  skipped 3
+BoxCheb.olean  checked 13  skipped 0
+BoxCardinal.olean  checked 24  skipped 0
+BoxMass.olean  checked 20  skipped 0
+SeriesLoss.olean  checked 7  skipped 0
+Repeated identical theorem CMP9.pos.eq_1
+Location.olean  checked 11  skipped 0
+BoxCompression.olean  checked 12  skipped 0
+TablePiece0.olean  checked 2  skipped 0
+TablePiece1.olean  checked 24  skipped 0
+TablePiece2.olean  checked 8  skipped 0
+TablePiece3.olean  checked 6  skipped 0
+TablePiece4.olean  checked 6  skipped 0
+TablePiece5.olean  checked 6  skipped 0
+TablePiece6.olean  checked 4  skipped 0
+TablePiece7.olean  checked 4  skipped 0
+TablePiece8.olean  checked 4  skipped 0
+TablePiece9.olean  checked 4  skipped 0
+TablePiece10.olean  checked 4  skipped 0
+TablePiece11.olean  checked 4  skipped 0
+TablePiece12.olean  checked 4  skipped 0
+TablePiece13.olean  checked 4  skipped 0
+TablePiece14.olean  checked 4  skipped 0
+TablePiece15.olean  checked 4  skipped 0
+TablePiece16.olean  checked 6  skipped 0
+TablePiece17.olean  checked 12  skipped 0
+TableDone.olean  checked 110  skipped 0
+FullCMP.olean  checked 23  skipped 0
+Intervals.olean  checked 9  skipped 0
+Unisolvence.olean  checked 17  skipped 0
+Statement.olean  checked 1  skipped 0
+Check.olean  checked 0  skipped 0
+Textbook.olean  checked 7  skipped 0
+GramBridge.olean  checked 15  skipped 0
+Correspondence.olean  checked 27  skipped 0
+Endpoints.olean  checked 49  skipped 3
+Modules 142  checked 2291  unsafe/partial skipped 836
+Of the skipped records, 13 are unsafe axiom records
+CMP9.cmp  #[propext, Quot.sound, Classical.choice]
+CMP9.critical_length  #[propext, Quot.sound, Classical.choice]
+CMP9.all_hermite  #[propext, Quot.sound, Classical.choice]
+CMP9.interpolation_theorem  #[propext, Quot.sound, Classical.choice]
+Referee.critical_length_thm  #[propext, Quot.sound, Classical.choice]
+Referee.gram_iff_free  #[propext, Quot.sound, Classical.choice]
+Referee.endpoint_classification  #[propext, Quot.sound, Classical.choice]
+Referee.mixed_real_iff  #[propext, Quot.sound, Classical.choice]
+Referee.arbitrary_set  #[propext, Quot.sound, Classical.choice]
+Referee.realization  #[propext, Quot.sound, Classical.choice]
+Referee.all_tail  #[propext, Quot.sound, Classical.choice]

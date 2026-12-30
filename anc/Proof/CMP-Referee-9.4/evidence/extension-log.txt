@@ -1,0 +1,22 @@
+Checking Textbook.lean
+Checking GramBridge.lean
+Checking Correspondence.lean
+Checking Endpoints.lean
+Checking Attainment.lean
+Checking Surface.lean
+'CMP9.cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.critical_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.all_hermite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.interpolation_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.critical_length_thm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.arbitrary_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.gram_iff_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.mixed_real_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.endpoint_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.all_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.order_three_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.actual_block_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.order_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]

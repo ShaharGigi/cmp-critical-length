@@ -1,0 +1,5 @@
+anc/** -text
+*.sh text eol=lf
+*.pdf binary
+
+verification/** -text

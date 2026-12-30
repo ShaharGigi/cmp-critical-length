@@ -1,0 +1,21 @@
+771 distinct Lean results, 143 added in revision 9
+6040 local gap steps, 2451 pairs, 17147 blocks, 2448 pairs use the 3.36 bound
+Maximum certified ratio 0.990280466770057042817432 at (m,a,b,p) (6, 3, 3, 0)
+Replacing the local table by 3.1415 steps leaves 69 unresolved pairs
+Finite range: 6400 pairs, 6241 with b >= 2, 159 cubic cross-checks
+318 integer root bounds checked, 3790 splits fit, 2451 remaining, 136555 matching signs
+
+same 6400 cases, 354160 signs, 0 changed, 0 changed counts, max q 20 precision (256, 3792)
+offset 6400 cases, 354160 signs, 44 changed, 0 changed counts, max q 20 precision (256, 3792)
+extra 9225 cases, 979215 signs, max q 30
+
+487925049/67108864 -1546 -1545 units of 10^-10
+975850099/134217728 1524 1525 units of 10^-10
+decimal display only 7.270649805665016 7.270649813115597
+
+2 10 5 0.790191882389
+11 30 11 0.353077483529
+31 62 32 0.302186646148
+63 499 63 0.500826441636
+eta 0.966778535945403 start 0.3282471028321895
+All recorded checks passed.

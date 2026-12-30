@@ -1,0 +1,13 @@
+Mathlib.Algebra.Group.UniqueProds.VectorSpace
+Mathlib.Algebra.MonoidAlgebra.Basic
+Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+Mathlib.Analysis.Complex.Polynomial.Basic
+Mathlib.FieldTheory.Normal.Closure
+Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart
+Mathlib.RingTheory.Algebraic.Integral
+Mathlib.RingTheory.Localization.Integral
+Mathlib.RingTheory.Polynomial.RationalRoot
+Mathlib.RingTheory.Trace.Basic
+Mathlib.Tactic.Ring
+Mathlib.Topology.Algebra.Order.Floor
+OscResults

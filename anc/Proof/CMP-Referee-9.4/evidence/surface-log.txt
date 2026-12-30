@@ -1,0 +1,165 @@
+theorem CMP9.cmp : ∀ (m : ℕ),
+  IsLeast {t | 0 < t ∧ CMP8.besselJ m t = 0} (CMP8.lengthCMP m) ∧
+    ∀ (S : Set ℝ),
+      S.OrdConnected → (CMP9.EC m S ↔ ¬∃ a, Set.Icc a (a + CMP8.lengthCMP m) ⊆ S) ∧ (CMP9.Hermite m S ↔ CMP9.EC m S) :=
+fun m =>
+  ⟨(CMP9.critical_length m).left, fun S h =>
+    ⟨CMP9.interval_criterion m h,
+      Eq.mpr (id (congrArg (fun _a => _a ↔ CMP9.EC m S) (propext (CMP9.hermite_criterion m h))))
+        (Eq.mpr
+          (id
+            (congrArg (fun _a => (¬∃ a, Set.Icc a (a + CMP8.lengthCMP m) ⊆ S) ↔ _a)
+              (propext (CMP9.interval_criterion m h))))
+          Iff.rfl)⟩⟩
+theorem CMP9.critical_length : ∀ (m : ℕ),
+  IsLeast {t | 0 < t ∧ CMP8.besselJ m t = 0} (CMP8.lengthCMP m) ∧
+    ∀ (L : ℝ), CMP8.GoodLength m L ↔ 0 < L ∧ L < CMP8.lengthCMP m :=
+fun m => CMP9.cmp_all m
+theorem CMP9.all_hermite : ∀ {a b : ℕ} {x : ℝ},
+  1 ≤ b → b ≤ a → 0 < x → x ≤ CMP7.xi (a + b) → CMP8.Free (a + b + 1) (2 * a + 1) (2 * b + 1) x :=
+fun {a b} {x} hb ha hx hu => CMP8.mixed_all CMP9.small hb ha hx hu
+theorem CMP9.interpolation_theorem : ∀ (m : ℕ),
+  ∃ L,
+    IsLeast
+        {x |
+          0 < x ∧
+            (x / 2) ^ (↑m + 1 / 2) * ∑' (k : ℕ), (-x ^ 2 / 4) ^ k / ↑k.factorial / Real.Gamma (↑m + ↑k + 3 / 2) = 0}
+        L ∧
+      ∀ (I : Set ℝ),
+        I.OrdConnected →
+          ((∀ (s : Finset ℝ) (w : ℝ → ℕ),
+              (∀ t ∈ s, t ∈ I) →
+                (∀ t ∈ s, 0 < w t) →
+                  ∑ t ∈ s, w t = 2 * m + 2 →
+                    ∀ (y : (t : { x // x ∈ s }) × Fin (w ↑t) → ℝ),
+                      ∃! f,
+                        (∃ p q,
+                            p.degree < ↑(m + 1) ∧
+                              q.degree < ↑(m + 1) ∧
+                                ∀ (t : ℝ), f t = Polynomial.eval t p * Real.cos t + Polynomial.eval t q * Real.sin t) ∧
+                          ∀ (j : (t : { x // x ∈ s }) × Fin (w ↑t)), iteratedDeriv (↑j.snd) f ↑j.fst = y j) ↔
+            ¬∃ a, Set.Icc a (a + L) ⊆ I) :=
+fun m => Exists.intro (CMP8.lengthCMP m) ⟨(CMP9.cmp m).left, fun x h => CMP9.hermite_criterion m h⟩
+def CMP8.Remaining : Prop :=
+∀ (a b : ℕ), 2 ≤ b → b ≤ a → a + b ≤ 152 → CMP8.fits a b = false → ∃ x, CMP7.xi (a + b) ≤ x ∧ CMP7.TailPositive a b x
+theorem CMP9.remaining : CMP8.Remaining :=
+fun a b hb ha hm hf =>
+  let_fun hh :=
+    CMP8.from_runs
+      (CMP9.rows_done (a + b) (Decidable.byContradiction fun a_1 => CMP9.remaining._proof_1 a b hb ha a_1) hm) hb
+      (Decidable.byContradiction fun a_1 => CMP9.remaining._proof_2 a b ha a_1);
+  CMP9.checked_tail hb ha hm
+    (Eq.mp
+      (congrArg (fun x => x = true)
+        (Eq.trans
+          (congr (congrArg or (Eq.trans (congrArg (fun x => CMP8.fits x b) (Nat.add_sub_cancel a b)) hf))
+            (congrArg (fun x => CMP9.verify x b) (Nat.add_sub_cancel a b)))
+          (Bool.false_or (CMP9.verify a b))))
+      hh)
+def CMP7.TailPositive : ℕ → ℕ → ℝ → Prop :=
+fun a b u =>
+  ∀ (A : CMP6.Jacobi a CMP7.SeqSpace),
+    IsCompactOperator ⇑A.J →
+      ∀ (f : CMP7.SeqSpace), f ≠ 0 → (∀ i < b, inner (A.e i) f = 0) → 0 < inner ((A.L u ^ (2 * b + 1)) f) f
+def CMP8.Free : ℕ → ℕ → ℕ → ℝ → Prop :=
+fun n L R y => ∀ (p q : Polynomial ℂ), CMP8.low n p → CMP8.low n q → CMP8.both L R y (CMP8.wave p q) → p = 0 ∧ q = 0
+def CMP8.jets : ℕ → ℝ → CMP8.RF → Prop :=
+fun n x f => ∀ i < n, iteratedDeriv i f x = 0
+inductive CMP8.Zeros : CMP8.RF → Set ℝ → ℕ → Prop
+number of parameters: 1
+constructors:
+CMP8.Zeros.nil : ∀ {f : CMP8.RF} (S : Set ℝ), CMP8.Zeros f S 0
+CMP8.Zeros.cons : ∀ {f : CMP8.RF} {S : Set ℝ} {x : ℝ} {k m : ℕ},
+  x ∈ S → CMP8.jets (k + 1) x f → CMP8.Zeros f (S ∩ Set.Ioi x) m → CMP8.Zeros f S (k + 1 + m)
+def CMP8.lengthCMP : ℕ → ℝ :=
+fun m => sSup {L | CMP8.GoodLength m L}
+def CMP8.GoodLength : ℕ → ℝ → Prop :=
+fun m L => 0 < L ∧ ∀ (a : ℝ) (f : CMP8.RF), CMP8.Trig m f → CMP8.Zeros f (Set.Icc a (a + L)) (2 * m + 2) → f = 0
+def Textbook.space : ℕ → (ℝ → ℝ) → Prop :=
+fun m f =>
+  ∃ p q,
+    p.natDegree ≤ m ∧
+      q.natDegree ≤ m ∧ ∀ (x : ℝ), f x = Polynomial.eval x p * Real.cos x + Polynomial.eval x q * Real.sin x
+def Textbook.term : ℕ → ℝ → ℕ → ℝ :=
+fun m x k => (-1) ^ k * (x / 2) ^ (↑m + 1 / 2 + 2 * ↑k) / (↑k.factorial * Real.Gamma (↑m + 1 / 2 + ↑k + 1))
+def Textbook.zeroBound : ℕ → Set ℝ → Prop :=
+fun m I =>
+  ∀ (f : ℝ → ℝ),
+    Textbook.space m f →
+      f ≠ 0 →
+        ∀ (s : Finset ℝ) (w : ℝ → ℕ),
+          (∀ t ∈ s, t ∈ I) →
+            (∀ t ∈ s, 0 < w t) → (∀ t ∈ s, ∀ j < w t, iteratedDeriv j f t = 0) → ∑ t ∈ s, w t ≤ 2 * m + 1
+def Textbook.interpolation : ℕ → Set ℝ → Prop :=
+fun m I =>
+  ∀ (s : Finset ℝ) (w : ℝ → ℕ),
+    (∀ t ∈ s, t ∈ I) →
+      (∀ t ∈ s, 0 < w t) →
+        ∑ t ∈ s, w t = 2 * m + 2 →
+          ∀ (data : (t : { x // x ∈ s }) × Fin (w ↑t) → ℝ),
+            ∃! f,
+              Textbook.space m f ∧ ∀ (j : (t : { x // x ∈ s }) × Fin (w ↑t)), iteratedDeriv (↑j.snd) f ↑j.fst = data j
+def Textbook.length : ℕ → ℝ :=
+fun m => sSup {d | 0 < d ∧ ∀ (a : ℝ), Textbook.zeroBound m (Set.Icc a (a + d))}
+def Textbook.claim : ℕ → Prop :=
+fun m =>
+  (∀ (x : ℝ), 0 < x → Summable (Textbook.term m x)) ∧
+    IsLeast {x | 0 < x ∧ HasSum (Textbook.term m x) 0} (Textbook.length m) ∧
+      ∀ (I : Set ℝ),
+        I.OrdConnected →
+          (Textbook.zeroBound m I ↔ ¬∃ a, Set.Icc a (a + Textbook.length m) ⊆ I) ∧
+            (Textbook.interpolation m I ↔ Textbook.zeroBound m I)
+Referee.critical_length_thm (m : ℕ) : Textbook.claim m
+Referee.arbitrary_set {m : ℕ} {S : Set ℝ} : Textbook.interpolation m S ↔ Textbook.zeroBound m S
+Referee.gram_iff_free {r s u v : ℕ} {y : ℝ} (hy : 0 < y) (σ : CMP8.Idx r s ≃ CMP8.Idx u v) :
+  (CMP7.gram (CMP7.family r s y) (CMP7.family u v y) σ).det ≠ 0 ↔ CMP8.Free (r + s) (r + u) (s + v) y
+Referee.mixed_real_iff {x : ℝ} (a b : ℕ) (hx : 0 < x) :
+  (CMP7.mixed a b x).det ≠ 0 ↔
+    ∀ (f : ℝ → ℝ),
+      Textbook.space (a + b) f →
+        (∀ j < 2 * a + 1, iteratedDeriv j f 0 = 0) → (∀ j < 2 * b + 1, iteratedDeriv j f x = 0) → f = 0
+Referee.endpoint_classification {m r s : ℕ} (he : r + s = 2 * m + 2) :
+  (∀ (f : ℝ → ℝ),
+      Textbook.space m f →
+        (∀ j < r, iteratedDeriv j f 0 = 0) → (∀ j < s, iteratedDeriv j f (Textbook.length m) = 0) → f = 0) ↔
+    r ≠ 1 ∧ s ≠ 1
+Referee.realization (a b : ℕ) : ∃ A, IsCompactOperator ⇑A.J ∧ ∃ f, f ≠ 0 ∧ ∀ i < b, inner (A.e i) f = 0
+Referee.all_tail {a b : ℕ} {x : ℝ} (hb : 1 ≤ b) (ha : b ≤ a) (hx : 0 < x) (hu : x ≤ CMP7.xi (a + b)) :
+  CMP7.TailPositive a b x
+Referee.order_three_gap (a : ℕ) (ha : 4 ≤ a) : CMP7.xi a < CMP7.xi (a + 3) ∧ CMP7.xi (a + 3) < CMP7.root a 1
+Referee.actual_block_six {x : ℝ} {p : ℕ} (hx : CMP7.xi 6 ≤ x) (hu : x ≤ ↑(CMP8.hi 6) / 10000) (hl : CMP7.root 3 p < x)
+  (hr : x < CMP7.root 3 (p + 1)) : p = 1
+Referee.order_fourteen : CMP7.root 7 2 < CMP7.xi 14 ∧ ↑(CMP8.hi 14) / 10000 < CMP7.root 7 3
+def Sharp.Occurs : ℕ → ℕ → ℕ → Prop :=
+fun a b p =>
+  2 ≤ b ∧
+    b ≤ a ∧
+      a + b ≤ 160 ∧
+        CMP8.fits a b = false ∧
+          ∃ x, CMP7.xi (a + b) < x ∧ x < ↑(CMP8.hi (a + b)) / 10000 ∧ CMP7.root a p < x ∧ x < CMP7.root a (p + 1)
+def Sharp.value : ℕ → ℕ → ℕ → ℕ :=
+fun a b p =>
+  let X := CMP8.hi (a + b);
+  let Y := CMP8.lo (a + b);
+  let c := CMP9.w a X p (Audit.l b);
+  CMP9.massCap X Y (CMP8.lo a) c * CMP9.addUp (fun i => (CMP9.column a b X Y p i).cap) (p + 1) ^ 2
+theorem Sharp.maximum : IsGreatest {v | ∃ a b p, Sharp.Occurs a b p ∧ v = Sharp.value a b p} 989027444217645939639200 :=
+⟨Exists.intro 7 (Exists.intro 7 (Exists.intro 2 ⟨Sharp.attain, Eq.symm Referee.six_scores.right.right⟩)), fun ⦃a⦄ a_1 =>
+  Exists.casesOn a_1 fun a_2 h =>
+    Exists.casesOn h fun b h => Exists.casesOn h fun p h => And.casesOn h fun h right => Eq.symm right ▸ Sharp.upper h⟩
+'CMP9.cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.critical_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.all_hermite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.interpolation_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CMP9.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.critical_length_thm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.arbitrary_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.gram_iff_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.mixed_real_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.endpoint_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.all_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.order_three_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.actual_block_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.order_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+replaying BasisAudit
+adding defnDecl PublishedCMP.expansion
+adding thmDecl _private.BasisAudit.0.PublishedCMP.represent
+adding thmDecl PublishedCMP.expansion.eq_1
+adding thmDecl PublishedCMP.zeros._proof_1
+adding defnDecl PublishedCMP.basisSpace
+adding defnDecl PublishedCMP.violation
+adding thmDecl PublishedCMP.basis
+adding thmDecl PublishedCMP.zeros

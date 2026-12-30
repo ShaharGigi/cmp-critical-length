@@ -1,0 +1,60 @@
+All 159 proposed centers match exact bisection to the preceding grid point.
+GapGrid.lean: identical
+TablePiece0.lean: identical
+TablePiece1.lean: identical
+TablePiece2.lean: identical
+TablePiece3.lean: identical
+TablePiece4.lean: identical
+TablePiece5.lean: identical
+TablePiece6.lean: identical
+TablePiece7.lean: identical
+TablePiece8.lean: identical
+TablePiece9.lean: identical
+TablePiece10.lean: identical
+TablePiece11.lean: identical
+TablePiece12.lean: identical
+TablePiece13.lean: identical
+TablePiece14.lean: identical
+TablePiece15.lean: identical
+TablePiece16.lean: identical
+TablePiece17.lean: identical
+TableDone.lean: identical
+All 54 row groups cover 4..152 exactly once, plus one grid group.
+All 159 root boxes pass an alternating-series check, plus the order-one seed.
+All 6040 stored steps pass. Each one-unit increase fails the same comparison.
+2451 pairs, 17147 blocks, 2448 use the stronger gap.
+Both ends have the same pole count for 2451 of 2451 pairs.
+In 472 pairs, the upper-end block beats the worst scanned bound.
+All-block maximum 0.990280466770057042817432 row (6, 3, 3, 2, 1, 1, 637945453419096079095688, 990280466770057042817432)
+Upper-end maximum 0.9890274442176459396392 row (14, 7, 7, 3, 2, 2, 989027444217645939639200, 989027444217645939639200)
+m=6, a=b=3: (6, 3, 3, 2, 1, 1, 637945453419096079095688, 990280466770057042817432)
+Distinct exact sign evaluations 6618
+2 10 (5, 1, 2, 1, 67) 0.7901918823893205
+11 30 (11, 2, 4, 4, 67) 0.35307748352864576
+31 62 (32, 9, 10, 12, 83) 0.30218664614778107
+63 499 (63, 19, 19, 24, 89) 0.5008264416361026
+large-b exponential test passed
+6040 local gap steps, 2451 pairs, 17147 blocks, 2448 pairs use the 3.36 bound
+Maximum certified ratio 0.990280466770057042817432 at (m,a,b,p) (6, 3, 3, 0)
+Replacing the local table by 3.1415 steps leaves 69 unresolved pairs
+through 10 25 cases; 128 bits; 0.08 s
+through 20 100 cases; 256 bits; 0.1 s
+through 30 225 cases; 256 bits; 0.12 s
+through 40 400 cases; 320 bits; 0.23 s
+through 50 625 cases; 800 bits; 0.45 s
+through 60 900 cases; 480 bits; 1.01 s
+through 70 1225 cases; 1120 bits; 2.67 s
+through 80 1600 cases; 640 bits; 4.95 s
+through 90 2025 cases; 1440 bits; 9.1 s
+through 100 2500 cases; 800 bits; 16.42 s
+through 110 3025 cases; 1760 bits; 34.71 s
+through 120 3600 cases; 1920 bits; 84.12 s
+through 130 4225 cases; 2080 bits; 101.06 s
+through 140 4900 cases; 2240 bits; 187.71 s
+through 150 5625 cases; 2400 bits; 319.01 s
+through 160 6400 cases; 2560 bits; 458.15 s
+same 6400 cases, 354160 signs, 0 changed, 0 changed counts, max q 20 precision (256, 3792)
+offset 6400 cases, 354160 signs, 44 changed, 0 changed counts, max q 20 precision (256, 3792)
+extra 9225 cases, 979215 signs, max q 30
+318 integer root bounds checked, 3790 splits fit, 2451 remaining, 136555 matching signs
+Regenerated files match the original manifest.
